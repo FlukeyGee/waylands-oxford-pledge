@@ -29,12 +29,14 @@
     --red: #ef4444;
     --red-soft: rgba(239, 68, 68, 0.14);
     --navy: #0f1b33;
-    --gold-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    --gold-border: #f59e0b;
-    --silver-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    --silver-border: #94a3b8;
-    --bronze-bg: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    --gold-bg: linear-gradient(135deg, #fef9c3 0%, #fde68a 45%, #fffbeb 100%);
+    --gold-border: #d97706;
+    --silver-bg: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 48%, #f8fafc 100%);
+    --silver-border: #64748b;
+    --bronze-bg: linear-gradient(135deg, #ffedd5 0%, #fdba74 42%, #fff7ed 100%);
     --bronze-border: #c2410c;
+    --lowest-bg: linear-gradient(135deg, #fef2f2 0%, #fee2e2 55%, #ffffff 100%);
+    --lowest-border: #ef4444;
     --logo-word: #475569;
     --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
   }
@@ -55,12 +57,14 @@
     --red: #f87171;
     --red-soft: rgba(248, 113, 113, 0.16);
     --navy: #0c1629;
-    --gold-bg: linear-gradient(135deg, rgba(245,158,11,0.16) 0%, rgba(17,28,47,0.96) 100%);
-    --gold-border: rgba(245, 158, 11, 0.65);
-    --silver-bg: linear-gradient(135deg, rgba(148,163,184,0.18) 0%, rgba(17,28,47,0.96) 100%);
-    --silver-border: rgba(203, 213, 225, 0.55);
-    --bronze-bg: linear-gradient(135deg, rgba(217,119,6,0.18) 0%, rgba(17,28,47,0.96) 100%);
-    --bronze-border: rgba(234, 88, 12, 0.6);
+    --gold-bg: linear-gradient(135deg, rgba(245,158,11,0.30) 0%, rgba(180,83,9,0.14) 55%, rgba(17,28,47,0.96) 100%);
+    --gold-border: rgba(251, 191, 36, 0.85);
+    --silver-bg: linear-gradient(135deg, rgba(226,232,240,0.28) 0%, rgba(148,163,184,0.16) 55%, rgba(17,28,47,0.96) 100%);
+    --silver-border: rgba(226, 232, 240, 0.82);
+    --bronze-bg: linear-gradient(135deg, rgba(234,88,12,0.30) 0%, rgba(154,52,18,0.16) 55%, rgba(17,28,47,0.96) 100%);
+    --bronze-border: rgba(251, 146, 60, 0.82);
+    --lowest-bg: linear-gradient(135deg, rgba(239,68,68,0.22) 0%, rgba(127,29,29,0.14) 55%, rgba(17,28,47,0.96) 100%);
+    --lowest-border: rgba(248, 113, 113, 0.78);
     --logo-word: #cbd5e1;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   }
@@ -92,16 +96,8 @@
     gap: 10px;
     margin-bottom: 12px;
   }
-  .brand-left {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .brand-logo-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .brand-left { display: flex; flex-direction: column; gap: 2px; }
+  .brand-logo-wrap { display: flex; align-items: center; gap: 8px; }
   .brand-sub {
     font-size: 11px;
     font-weight: 600;
@@ -122,9 +118,7 @@
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
-  .live-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-  }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 
   /* 4-Icon Action Bar */
   .action-bar {
@@ -135,17 +129,13 @@
   }
   .icon-btn {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    padding: 9px 6px;
+    padding: 12px 6px;
     border-radius: 14px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 11px;
-    font-weight: 700;
     cursor: pointer;
     transition: transform 0.12s, border-color 0.12s;
   }
@@ -155,7 +145,7 @@
     border-color: rgba(16, 185, 129, 0.35);
     color: var(--green);
   }
-  .icon-btn svg { width: 20px; height: 20px; display: block; }
+  .icon-btn svg { width: 24px; height: 24px; display: block; }
 
   /* Controls Row: Month | Week | GP RG */
   .controls-row {
@@ -164,10 +154,7 @@
     gap: 8px;
     margin-bottom: 10px;
   }
-  .select-wrap {
-    flex: 1;
-    position: relative;
-  }
+  .select-wrap { flex: 1; position: relative; }
   select.pill-select {
     width: 100%;
     appearance: none;
@@ -208,10 +195,7 @@
     border-radius: 9px;
     cursor: pointer;
   }
-  .profile-toggle button.active {
-    background: var(--accent);
-    color: #fff;
-  }
+  .profile-toggle button.active { background: var(--accent); color: #fff; }
 
   /* Stacked Full-Width Segmented Bars */
   .seg-bar {
@@ -236,14 +220,8 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .seg-bar button.active-dark {
-    background: var(--text);
-    color: var(--bg);
-  }
-  .seg-bar button.active-blue {
-    background: var(--accent);
-    color: #fff;
-  }
+  .seg-bar button.active-dark { background: var(--text); color: var(--bg); }
+  .seg-bar button.active-blue { background: var(--accent); color: #fff; }
 
   /* Site Summary Card */
   .site-card {
@@ -254,29 +232,14 @@
     margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
-  .site-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 4px;
-  }
+  .site-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
   .site-label { font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.05em; }
   .site-pot { font-size: 18px; font-weight: 900; color: var(--green); }
-  .site-mid {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 10px;
-  }
+  .site-mid { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
   .site-cars { font-size: 26px; font-weight: 900; }
   .site-cars span { font-size: 14px; font-weight: 600; color: var(--text-muted); }
   .site-mode-tag { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .bar-track {
-    height: 9px;
-    border-radius: 999px;
-    background: var(--surface-3);
-    overflow: hidden;
-  }
+  .bar-track { height: 9px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
   .bar-fill {
     height: 100%;
     border-radius: 999px;
@@ -295,27 +258,14 @@
     color: #fff;
     margin-bottom: 12px;
   }
-  .banner-cell + .banner-cell {
-    border-left: 1px solid rgba(148,163,184,0.2);
-    padding-left: 14px;
-  }
+  .banner-cell + .banner-cell { border-left: 1px solid rgba(148,163,184,0.2); padding-left: 14px; }
   .banner-k { font-size: 10px; font-weight: 800; color: #94a3b8; letter-spacing: 0.05em; }
   .banner-v { font-size: 16px; font-weight: 900; margin-top: 2px; }
   .banner-v span { font-size: 11.5px; font-weight: 600; color: #10b981; }
 
   /* Winner Grid */
-  .winner-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .winner-tile {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 11px 12px;
-  }
+  .winner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .winner-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 11px 12px; }
   .winner-tile.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; }
   .winner-tile.orange { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: none; }
   .winner-tile.danger { background: var(--red-soft); border-color: rgba(239,68,68,0.35); }
@@ -332,17 +282,14 @@
     margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
-  .exec-card.rank-1 { background: var(--gold-bg); border-color: var(--gold-border); }
-  .exec-card.rank-2 { background: var(--silver-bg); border-color: var(--silver-border); }
-  .exec-card.rank-3 { background: var(--bronze-bg); border-color: var(--bronze-border); }
+  .exec-card.rank-1 { background: var(--gold-bg); border: 2px solid var(--gold-border); }
+  .exec-card.rank-2 { background: var(--silver-bg); border: 2px solid var(--silver-border); }
+  .exec-card.rank-3 { background: var(--bronze-bg); border: 2px solid var(--bronze-border); }
+  .exec-card.lowest-card { background: var(--lowest-bg); border: 2px solid var(--lowest-border); }
+  .lowest-card .rank-badge { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+  .lowest-card .exec-callout { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); }
 
-  .exec-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+  .exec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .exec-id { display: flex; align-items: center; gap: 8px; }
   .rank-badge {
     min-width: 34px; height: 28px; padding: 0 8px;
@@ -351,9 +298,9 @@
     font-size: 12px; font-weight: 900;
     background: var(--surface-3); color: var(--text);
   }
-  .rank-1 .rank-badge { background: #f59e0b; color: #fff; }
-  .rank-2 .rank-badge { background: #94a3b8; color: #0f172a; }
-  .rank-3 .rank-badge { background: #c2410c; color: #fff; }
+  .rank-1 .rank-badge { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 2px 8px rgba(245,158,11,0.4); }
+  .rank-2 .rank-badge { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; box-shadow: 0 2px 8px rgba(148,163,184,0.45); }
+  .rank-3 .rank-badge { background: linear-gradient(135deg, #ea580c, #9a3412); color: #fff; box-shadow: 0 2px 8px rgba(234,88,12,0.4); }
   .exec-name { font-size: 16.5px; font-weight: 900; }
   .flip-btn {
     border: 1px solid var(--border);
@@ -365,12 +312,11 @@
     font-weight: 800;
     cursor: pointer;
   }
-  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-  .badge-pill {
-    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-  }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .badge-pill { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
   .badge-amber { background: var(--amber-soft); color: var(--amber); }
   .badge-green { background: var(--green-soft); color: var(--green); }
+  .badge-muted { background: var(--surface-3); color: var(--text-muted); }
 
   .pot-strip {
     display: flex;
@@ -402,12 +348,7 @@
   .kpi-sub { font-size: 9.5px; font-weight: 500; color: var(--text-muted); }
 
   /* Unified Neutral 4-Box Activity Strip with Thin Bottom Accent */
-  .act-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 10px;
-  }
+  .act-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
   .act-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -443,6 +384,8 @@
     font-weight: 700;
   }
   .rank-1 .exec-callout { background: rgba(245, 158, 11, 0.16); border-color: rgba(245,158,11,0.3); }
+  .rank-2 .exec-callout { background: rgba(148, 163, 184, 0.18); border-color: rgba(148,163,184,0.35); }
+  .rank-3 .exec-callout { background: rgba(234, 88, 12, 0.16); border-color: rgba(234,88,12,0.35); }
 
   /* Dark Navy Coaching Back */
   .coach-back {
@@ -470,13 +413,7 @@
   .coach-box-v { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
 
   /* Table View */
-  .table-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th {
     background: var(--surface-2);
@@ -516,12 +453,7 @@
     overflow-y: auto;
     box-shadow: 0 20px 50px rgba(0,0,0,0.45);
   }
-  .sheet-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .sheet-title { font-size: 17px; font-weight: 900; }
   .close-btn {
     width: 32px; height: 32px; border-radius: 50%;
@@ -529,70 +461,65 @@
     background: var(--surface-2); color: var(--text);
     font-size: 16px; cursor: pointer;
   }
-  .share-platforms {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 12px 0;
-  }
+  .share-platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
   .plat-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 14px 10px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 14px 10px; border-radius: 16px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
   }
   .plat-btn.active { border-color: var(--accent); background: var(--accent-soft); }
   .email-preview {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    margin: 10px 0;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; margin: 10px 0;
   }
-  .btn-row-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
+  .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .btn-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .btn-solid {
-    border: none;
-    border-radius: 12px;
-    padding: 10px 8px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    background: var(--surface-3);
-    color: var(--text);
+    border: none; border-radius: 12px; padding: 11px 8px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer;
+    background: var(--surface-3); color: var(--text);
   }
   .btn-solid.blue { background: var(--accent); color: #fff; }
   .btn-solid.green { background: var(--green); color: #fff; }
+  .btn-solid.red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+
+  /* Form Inputs inside Entry & Settings */
+  .section-lbl {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-muted); margin: 14px 0 8px;
+  }
+  .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .field-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .field-box {
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px;
+  }
+  .field-box label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+  .field-box input {
+    width: 100%; background: transparent; border: none; color: var(--text);
+    font-size: 15px; font-weight: 800; outline: none; padding: 0;
+  }
+
+  .entry-exec-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px 12px; margin-bottom: 8px;
+  }
+  .entry-exec-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .entry-exec-name { font-size: 14px; font-weight: 800; }
+  .dayoff-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .dayoff-btn.active { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.45); }
+  .entry-exec-body { margin-top: 10px; }
+
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    border: 1px solid rgba(255,255,255,0.16);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-    z-index: 200;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200;
   }
   .toast.show { opacity: 1; }
 </style>
@@ -603,7 +530,6 @@
   <div class="top-brand-row">
     <div class="brand-left">
       <div class="brand-logo-wrap">
-        <!-- Official Waylands Chevron + Wordmark SVG -->
         <svg width="132" height="26" viewBox="0 0 180 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Waylands">
           <path d="M5 24L13 10L18 18L10 32L5 24Z" fill="#1e3a8a"/>
           <path d="M16 10L24 24L19 32L11 18L16 10Z" fill="#2563eb"/>
@@ -617,15 +543,13 @@
 
   <!-- 4-Icon Action Bar -->
   <div class="action-bar">
-    <button class="icon-btn" onclick="openShareHub()" title="Share">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <button class="icon-btn" onclick="openShareHub()" title="Share" aria-label="Share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
         <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
       </svg>
-      Share
     </button>
-    <button class="icon-btn primary" onclick="openDailyEntry()" title="Add Entry">
-      <!-- Custom side-profile car + integrated plus badge SVG -->
+    <button class="icon-btn primary" onclick="openDailyEntry()" title="Add Entry" aria-label="Add Entry">
       <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 16v-3l2.2-4.2A2 2 0 0 1 7 7.7h8.2a2 2 0 0 1 1.7 1L19.5 13H22a2 2 0 0 1 2 2v1"/>
         <circle cx="7.5" cy="16.5" r="2.2"/><circle cx="18.5" cy="16.5" r="2.2"/>
@@ -634,35 +558,27 @@
         <line x1="22.5" y1="3.4" x2="22.5" y2="7.6" stroke="#fff" stroke-width="1.8"/>
         <line x1="20.4" y1="5.5" x2="24.6" y2="5.5" stroke="#fff" stroke-width="1.8"/>
       </svg>
-      Add
     </button>
-    <button class="icon-btn" onclick="openCoachHub()" title="Coach">
-      <!-- Whistle icon SVG -->
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <button class="icon-btn" onclick="openCoachHub()" title="Coach" aria-label="Coach">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="9.5" cy="14" r="5.5"/>
         <path d="M13.5 10.5L21 8v3l-6.2 2.2"/>
-        <circle cx="9.5" cy="14" r="1.4" fill="currentColor" stroke="none"/>
+        <circle cx="9.5" cy="14" r="1.4" fill="#fbbf24" stroke="none"/>
         <path d="M9.5 5.5v1.5M5.5 7l1 1M13.5 7l-1 1"/>
       </svg>
-      Coach
     </button>
-    <button class="icon-btn" onclick="openSettings()" title="Settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <button class="icon-btn" onclick="openSettings()" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
       </svg>
-      Settings
     </button>
   </div>
 
   <!-- Month | Week | GP RG -->
   <div class="controls-row">
-    <div class="select-wrap">
-      <select id="monthSelect" class="pill-select" onchange="onMonthChange()"></select>
-    </div>
-    <div class="select-wrap" style="max-width:104px;">
-      <select id="weekSelect" class="pill-select" onchange="render()"></select>
-    </div>
+    <div class="select-wrap"><select id="monthSelect" class="pill-select" onchange="onMonthChange()"></select></div>
+    <div class="select-wrap" style="max-width:104px;"><select id="weekSelect" class="pill-select" onchange="render()"></select></div>
     <div class="profile-toggle">
       <button id="btnGP" onclick="setProfile('GP')">GP</button>
       <button id="btnRG" onclick="setProfile('RG')">RG</button>
@@ -701,7 +617,6 @@
     </div>
     <div class="share-platforms">
       <button class="plat-btn" onclick="shareWhatsAppImageOnly()">
-        <!-- Authentic WhatsApp SVG -->
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
           <circle cx="16" cy="16" r="14" fill="#25D366"/>
           <path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.6 24.5l4.4-1.2A8.4 8.4 0 1 0 16 7.5Z" fill="#fff"/>
@@ -710,7 +625,6 @@
         WhatsApp
       </button>
       <button class="plat-btn active" id="outlookPlatBtn" onclick="toggleOutlookComposer(true)">
-        <!-- Authentic Outlook SVG -->
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
           <rect x="11" y="6" width="16" height="20" rx="2" fill="#0078D4"/>
           <path d="M11 11l8 5 8-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
@@ -736,37 +650,66 @@
   </div>
 </div>
 
-<!-- Settings Modal -->
+<!-- Full Settings Modal -->
 <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('settingsModal')">
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-title">Settings</div>
       <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
     </div>
-    <p style="font-size:12.5px;color:var(--text-muted);margin-top:0;">Appearance</p>
-    <div class="seg-bar cols-3" style="margin-bottom:14px;">
+
+    <div class="section-lbl" style="margin-top:0;">Appearance</div>
+    <div class="seg-bar cols-3" style="margin-bottom:10px;">
       <button id="thDark" onclick="setTheme('dark')">Dark</button>
       <button id="thLight" onclick="setTheme('light')">Light</button>
       <button id="thAuto" onclick="setTheme('auto')">Auto</button>
     </div>
-    <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;">Manager Profile (Saved on this device)</p>
-    <div class="seg-bar cols-2" style="margin-bottom:14px;">
+
+    <div class="section-lbl">Manager Profile (Saved on this device)</div>
+    <div class="seg-bar cols-2" style="margin-bottom:10px;">
       <button id="setGP" onclick="setProfile('GP')">Gareth (GP)</button>
       <button id="setRG" onclick="setProfile('RG')">Rich (RG)</button>
+    </div>
+
+    <div class="section-lbl">Targets &amp; 200 Club</div>
+    <div class="field-grid cols-3">
+      <div class="field-box"><label>Wk Cars/Exec</label><input id="tgtWkCars" type="number" min="1" /></div>
+      <div class="field-box"><label>PPU Target £</label><input id="tgtPpu" type="number" min="0" step="10" /></div>
+      <div class="field-box"><label>Fin Pen %</label><input id="tgtFin" type="number" min="0" max="100" /></div>
+      <div class="field-box"><label>Site Renewals</label><input id="tgtRenewals" type="number" min="0" /></div>
+      <div class="field-box"><label>90d 200 Club</label><input id="tgt200Club" type="number" min="1" /></div>
+      <div class="field-box"><label>Buffer Cars</label><input id="tgtBuffer" type="number" min="0" /></div>
+    </div>
+
+    <div class="section-lbl">Brought Into Month (Carryover)</div>
+    <div id="bimContainer" class="field-grid"></div>
+
+    <div class="section-lbl">Manager PIN &amp; Data Controls</div>
+    <div class="field-grid">
+      <div class="field-box"><label>PIN (Default 2027)</label><input id="pinInput" type="password" inputmode="numeric" placeholder="2027" /></div>
+      <div style="display:flex;align-items:stretch;">
+        <button class="btn-solid green" style="width:100%;" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+    <div class="btn-row-2" style="margin-top:8px;">
+      <button class="btn-solid" onclick="loadDemoData()">Load Demo Data</button>
+      <button class="btn-solid red" onclick="resetMonthData()">Reset Figures</button>
     </div>
   </div>
 </div>
 
-<!-- Daily Entry Modal -->
+<!-- Full Working Daily Showroom Entry Modal -->
 <div id="entryModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('entryModal')">
   <div class="sheet">
     <div class="sheet-head">
-      <div class="sheet-title" id="entryTitle">Daily Showroom Entry</div>
+      <div class="sheet-title">Daily Showroom Entry</div>
       <button class="close-btn" onclick="closeModal('entryModal')">×</button>
     </div>
-    <p id="entryRange" style="font-size:12px;color:var(--text-muted);margin-top:0;"></p>
-    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;font-size:13px;">
-      Quick-entry showroom sync ready. Connect Firebase Firestore or use local storage to update daily deals, F&amp;I pot, appointments, enquiries, and CitNOW video metrics.
+    <p id="entryRange" style="font-size:12px;color:var(--text-muted);margin:0 0 10px;"></p>
+    <div id="entryFormContainer"></div>
+    <div class="btn-row-2" style="margin-top:12px;position:sticky;bottom:0;background:var(--surface);padding-top:8px;">
+      <button class="btn-solid" onclick="closeModal('entryModal')">Cancel</button>
+      <button class="btn-solid green" onclick="saveDailyEntry()">Save All Entries</button>
     </div>
   </div>
 </div>
@@ -785,14 +728,26 @@
 <div id="toast" class="toast"></div>
 
 <script>
-const EXECS = [
-  { id: 'nabeel', name: 'Nabeel Akhtar', wkCars: 4, wkTgt: 3, wkPot: 2450, finPct: 28, pps: 2.0, deals: 4, dealsTgt: 3, appts: 9, apptsTgt: 6, enq: 16, enqTgt: 12, prod: 8, prodTgt: 6, mtdCars: 15, mtdPot: 9350, pledgeHit: 136, enqToAppt: 56, apptToDeal: 44, citNow: 88, winning: 'Volume & Product', workOn: 'Keep Finance % High' },
-  { id: 'tim', name: 'Tim Dunstone', wkCars: 3, wkTgt: 3, wkPot: 1950, finPct: 35, pps: 2.3, deals: 3, dealsTgt: 3, appts: 7, apptsTgt: 6, enq: 12, enqTgt: 12, prod: 7, prodTgt: 6, mtdCars: 14, mtdPot: 9100, pledgeHit: 108, enqToAppt: 58, apptToDeal: 43, citNow: 92, winning: 'PPU & PPS Leader', workOn: 'Enquiry Volume' },
-  { id: 'mia', name: 'Mia Lipscombe', wkCars: 3, wkTgt: 3, wkPot: 1900, finPct: 30, pps: 2.0, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 13, enqTgt: 12, prod: 6, prodTgt: 6, mtdCars: 12, mtdPot: 7500, pledgeHit: 100, enqToAppt: 46, apptToDeal: 50, citNow: 81, winning: 'Clinical Closing', workOn: 'CitNOW Consistency' },
-  { id: 'artur', name: 'Artur', wkCars: 3, wkTgt: 3, wkPot: 1620, finPct: 24, pps: 1.9, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 11, enqTgt: 12, prod: 5, prodTgt: 6, mtdCars: 11, mtdPot: 5970, pledgeHit: 100, enqToAppt: 55, apptToDeal: 50, citNow: 74, winning: 'Steady Weekly Hit', workOn: 'Product Attachment' },
-  { id: 'haseeb', name: 'Haseeb Rashid', wkCars: 2, wkTgt: 3, wkPot: 1020, finPct: 50, pps: 2.0, deals: 2, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 10, mtdPot: 5210, pledgeHit: 67, enqToAppt: 55, apptToDeal: 50, citNow: 68, winning: 'Finance Pen (50%)', workOn: 'F&I PPU & Deals' },
-  { id: 'nick', name: 'Nick Stacey', wkCars: 2, wkTgt: 3, wkPot: 1000, finPct: 22, pps: 2.0, deals: 2, dealsTgt: 3, appts: 5, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 9, mtdPot: 4500, pledgeHit: 67, enqToAppt: 50, apptToDeal: 40, citNow: 65, winning: 'PPS Standard', workOn: 'Daily Appointments' }
+const DEFAULT_EXECS = [
+  { id: 'nabeel', name: 'Nabeel Akhtar', wkCars: 4, wkTgt: 3, wkPot: 2450, finPct: 28, pps: 2.0, deals: 4, dealsTgt: 3, appts: 9, apptsTgt: 6, enq: 16, enqTgt: 12, prod: 8, prodTgt: 6, mtdCars: 15, mtdPot: 9350, pledgeHit: 136, enqToAppt: 56, apptToDeal: 44, citNow: 88, winning: 'Volume & Product', workOn: 'Keep Finance % High', bimCars: 0, dayOff: false },
+  { id: 'tim', name: 'Tim Dunstone', wkCars: 3, wkTgt: 3, wkPot: 1950, finPct: 35, pps: 2.3, deals: 3, dealsTgt: 3, appts: 7, apptsTgt: 6, enq: 12, enqTgt: 12, prod: 7, prodTgt: 6, mtdCars: 14, mtdPot: 9100, pledgeHit: 108, enqToAppt: 58, apptToDeal: 43, citNow: 92, winning: 'PPU & PPS Leader', workOn: 'Enquiry Volume', bimCars: 0, dayOff: false },
+  { id: 'mia', name: 'Mia Lipscombe', wkCars: 3, wkTgt: 3, wkPot: 1900, finPct: 30, pps: 2.0, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 13, enqTgt: 12, prod: 6, prodTgt: 6, mtdCars: 12, mtdPot: 7500, pledgeHit: 100, enqToAppt: 46, apptToDeal: 50, citNow: 81, winning: 'Clinical Closing', workOn: 'CitNOW Consistency', bimCars: 0, dayOff: false },
+  { id: 'artur', name: 'Artur', wkCars: 3, wkTgt: 3, wkPot: 1620, finPct: 24, pps: 1.9, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 11, enqTgt: 12, prod: 5, prodTgt: 6, mtdCars: 11, mtdPot: 5970, pledgeHit: 100, enqToAppt: 55, apptToDeal: 50, citNow: 74, winning: 'Steady Weekly Hit', workOn: 'Product Attachment', bimCars: 0, dayOff: false },
+  { id: 'haseeb', name: 'Haseeb Rashid', wkCars: 2, wkTgt: 3, wkPot: 1020, finPct: 50, pps: 2.0, deals: 2, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 10, mtdPot: 5210, pledgeHit: 67, enqToAppt: 55, apptToDeal: 50, citNow: 68, winning: 'Finance Pen (50%)', workOn: 'F&I PPU & Deals', bimCars: 0, dayOff: false },
+  { id: 'nick', name: 'Nick Stacey', wkCars: 2, wkTgt: 3, wkPot: 1000, finPct: 22, pps: 2.0, deals: 2, dealsTgt: 3, appts: 5, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 9, mtdPot: 4500, pledgeHit: 67, enqToAppt: 50, apptToDeal: 40, citNow: 65, winning: 'PPS Standard', workOn: 'Daily Appointments', bimCars: 0, dayOff: false }
 ];
+
+const DEFAULT_TARGETS = { wkCars: 3, ppu: 600, fin: 20, renewals: 4, club200: 48, buffer: 5, pin: '2027' };
+
+function loadStored(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+
+let EXECS = loadStored('waylands_execs_v6', JSON.parse(JSON.stringify(DEFAULT_EXECS)));
+let TARGETS = loadStored('waylands_targets_v6', Object.assign({}, DEFAULT_TARGETS));
 
 let state = {
   profile: localStorage.getItem('waylands_manager_profile') || 'GP',
@@ -808,11 +763,10 @@ let state = {
 function getWeeksForMonth(year, monthIdx) {
   const weeks = [];
   const lastDay = new Date(year, monthIdx + 1, 0).getDate();
-  let start = 1;
-  let wkNum = 1;
+  let start = 1, wkNum = 1;
   while (start <= lastDay) {
     const startDate = new Date(year, monthIdx, start);
-    const dayOfWeek = startDate.getDay(); // 0=Sun..6=Sat
+    const dayOfWeek = startDate.getDay();
     const daysToSun = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
     const end = Math.min(lastDay, start + daysToSun);
     const mShort = startDate.toLocaleString('en-GB', { month: 'short' });
@@ -826,20 +780,16 @@ function getWeeksForMonth(year, monthIdx) {
 function populateMonths() {
   const sel = document.getElementById('monthSelect');
   sel.innerHTML = '';
-  const months = [];
   for (let y = 2026; y <= 2027; y++) {
     const mStart = y === 2026 ? 11 : 0;
     for (let m = mStart; m < 12; m++) {
       const d = new Date(y, m, 1);
-      months.push({ val: `${y}-${m}`, text: d.toLocaleString('en-GB', { month: 'short', year: 'numeric' }) });
+      const opt = document.createElement('option');
+      opt.value = `${y}-${m}`;
+      opt.textContent = d.toLocaleString('en-GB', { month: 'short', year: 'numeric' });
+      sel.appendChild(opt);
     }
   }
-  months.forEach(m => {
-    const opt = document.createElement('option');
-    opt.value = m.val;
-    opt.textContent = m.text;
-    sel.appendChild(opt);
-  });
   sel.value = '2027-0';
   populateWeeks();
 }
@@ -889,14 +839,11 @@ function syncControls() {
   document.getElementById('btnRG').classList.toggle('active', state.profile === 'RG');
   document.getElementById('setGP').classList.toggle('active-blue', state.profile === 'GP');
   document.getElementById('setRG').classList.toggle('active-blue', state.profile === 'RG');
-
   document.getElementById('modeWeek').classList.toggle('active-dark', state.mode === 'week');
   document.getElementById('modeMonth').classList.toggle('active-dark', state.mode === 'month');
   document.getElementById('mode90').classList.toggle('active-dark', state.mode === '90d');
-
   document.getElementById('layoutCards').classList.toggle('active-blue', state.layout === 'cards');
   document.getElementById('layoutTable').classList.toggle('active-blue', state.layout === 'table');
-
   ['Dark','Light','Auto'].forEach(n => {
     document.getElementById('th' + n).classList.toggle('active-blue', state.theme === n.toLowerCase());
   });
@@ -918,14 +865,33 @@ function statusClass(val, tgt) {
   return 'low';
 }
 
+function get200ClubBadge(cars90) {
+  const goal = Number(TARGETS.club200) || 48;
+  const buf = Number(TARGETS.buffer) || 5;
+  const gap = goal - cars90;
+  if (gap <= 0) {
+    return `<span class="badge-pill badge-green">★ 200 Club</span>`;
+  } else if (gap <= buf) {
+    return `<span class="badge-pill badge-amber">${gap} to 200 Club</span>`;
+  } else {
+    return `<span class="badge-pill badge-muted">${gap} to 200 Club</span>`;
+  }
+}
+
 function render() {
   syncControls();
+  const sorted = [...EXECS].sort((a, b) => b.wkCars - a.wkCars || b.wkPot - a.wkPot);
   const modeLabel = state.mode === 'week' ? 'WEEK' : state.mode === 'month' ? 'MONTH' : '90 DAY FORM SUMMARY';
   const mult = state.mode === 'week' ? 1 : state.mode === 'month' ? 4 : 12;
-  const totalCars = EXECS.reduce((a, e) => a + e.wkCars * mult, 0);
-  const totalTgt = EXECS.reduce((a, e) => a + e.wkTgt * mult, 0);
-  const totalPot = EXECS.reduce((a, e) => a + e.wkPot * mult, 0);
-  const pct = Math.min(100, Math.round((totalCars / totalTgt) * 100));
+  const totalCars = sorted.reduce((a, e) => a + e.wkCars * mult + (state.mode === 'month' ? (e.bimCars || 0) : 0), 0);
+  const totalTgt = sorted.reduce((a, e) => a + (TARGETS.wkCars || e.wkTgt) * mult, 0);
+  const totalPot = sorted.reduce((a, e) => a + e.wkPot * mult, 0);
+  const pct = Math.min(100, Math.round((totalCars / Math.max(1, totalTgt)) * 100));
+  const avgFin = Math.round(sorted.reduce((a, e) => a + e.finPct, 0) / sorted.length);
+  const hero = [...sorted].sort((a, b) => (b.wkPot / Math.max(1, b.wkCars)) - (a.wkPot / Math.max(1, a.wkCars)))[0];
+  const heroPpu = Math.round(hero.wkPot / Math.max(1, hero.wkCars));
+  const laggard = sorted[sorted.length - 1];
+  const laggardGap = Math.max(0, (TARGETS.wkCars || laggard.wkTgt) - laggard.wkCars);
 
   let html = `
     <div class="site-card">
@@ -943,34 +909,34 @@ function render() {
     <div class="site-dark-banner">
       <div class="banner-cell">
         <div class="banner-k">SITE RENEWALS</div>
-        <div class="banner-v">5 / 4 <span>• Target Hit!</span></div>
+        <div class="banner-v">5 / ${TARGETS.renewals} <span>• ${5 >= TARGETS.renewals ? 'Target Hit!' : 'In Progress'}</span></div>
       </div>
       <div class="banner-cell">
         <div class="banner-k">SITE FINANCE PEN</div>
-        <div class="banner-v">28% <span>/ 20% tgt</span></div>
+        <div class="banner-v">${avgFin}% <span>/ ${TARGETS.fin}% tgt</span></div>
       </div>
     </div>
 
     <div class="winner-grid">
       <div class="winner-tile blue">
         <div class="wt-label">⚡ Week Winner</div>
-        <div class="wt-name">Nabeel Akhtar</div>
-        <div class="wt-sub">4 Cars • Won on 8 Prod</div>
+        <div class="wt-name">${sorted[0].name}</div>
+        <div class="wt-sub">${sorted[0].wkCars} Cars • Won on ${sorted[0].prod} Prod</div>
       </div>
       <div class="winner-tile orange">
         <div class="wt-label">🏆 Monthly Top Dog</div>
-        <div class="wt-name">Nabeel Akhtar</div>
-        <div class="wt-sub">15 Cars • £9,350</div>
+        <div class="wt-name">${sorted[0].name}</div>
+        <div class="wt-sub">${sorted[0].mtdCars} Cars • £${sorted[0].mtdPot.toLocaleString()}</div>
       </div>
       <div class="winner-tile">
         <div class="wt-label">💰 F&amp;I Hero</div>
-        <div class="wt-name">Tim Dunstone</div>
-        <div class="wt-sub">£650 PPU</div>
+        <div class="wt-name">${hero.name}</div>
+        <div class="wt-sub">£${heroPpu} PPU</div>
       </div>
       <div class="winner-tile danger">
         <div class="wt-label">🔥 Catch-Up Zone</div>
-        <div class="wt-name">Nick Stacey</div>
-        <div class="wt-sub">1 to target</div>
+        <div class="wt-name">${laggard.name}</div>
+        <div class="wt-sub">${laggardGap} to target</div>
       </div>
     </div>
   `;
@@ -978,9 +944,9 @@ function render() {
   if (state.layout === 'table') {
     html += `<div class="table-wrap"><table>
       <thead><tr><th>#</th><th>Exec</th><th>Cars</th><th>F&amp;I Pot</th><th>PPU</th><th>PPS</th></tr></thead><tbody>`;
-    EXECS.forEach((e, i) => {
-      const cars = e.wkCars * mult;
-      const tgt = e.wkTgt * mult;
+    sorted.forEach((e, i) => {
+      const cars = e.wkCars * mult + (state.mode === 'month' ? (e.bimCars || 0) : 0);
+      const tgt = (TARGETS.wkCars || e.wkTgt) * mult;
       const pot = e.wkPot * mult;
       const ppu = Math.round(pot / Math.max(1, cars));
       html += `<tr>
@@ -994,10 +960,12 @@ function render() {
     });
     html += `</tbody></table></div>`;
   } else {
-    EXECS.forEach((e, i) => {
+    const lowestId = sorted.length > 0 ? sorted[sorted.length - 1].id : null;
+  sorted.forEach((e, i) => {
       const rank = i + 1;
-      const cars = e.wkCars * mult;
-      const tgt = e.wkTgt * mult;
+      const isLowest = e.id === lowestId && rank > 3;
+      const cars = e.wkCars * mult + (state.mode === 'month' ? (e.bimCars || 0) : 0);
+      const tgt = (TARGETS.wkCars || e.wkTgt) * mult;
       const pot = e.wkPot * mult;
       const ppu = Math.round(pot / Math.max(1, cars));
       const dCls = statusClass(e.deals, e.dealsTgt);
@@ -1005,6 +973,7 @@ function render() {
       const qCls = statusClass(e.enq, e.enqTgt);
       const pCls = statusClass(e.prod, e.prodTgt);
       const shortPrefix = state.mode === 'week' ? 'WK' : state.mode === 'month' ? 'MTD' : '90D';
+      const clubBadge = state.mode === '90d' ? get200ClubBadge(e.wkCars * 12) : '';
 
       if (state.flipped[e.id]) {
         html += `
@@ -1036,10 +1005,10 @@ function render() {
         </div>`;
       } else {
         const callout = rank === 1
-          ? `👑 Leading Tim by 1 car • £500 pot`
-          : `🎯 Chasing ${EXECS[i-1].name.split(' ')[0]}: £${(EXECS[i-1].wkPot - e.wkPot) * mult} pot behind`;
+          ? `👑 Leading ${sorted[1].name.split(' ')[0]} by ${e.wkCars - sorted[1].wkCars} car${e.wkCars-sorted[1].wkCars===1?'':'s'} • £${(e.wkPot-sorted[1].wkPot)*mult} pot`
+          : `🎯 Chasing ${sorted[i-1].name.split(' ')[0]}: £${(sorted[i-1].wkPot - e.wkPot) * mult} pot behind`;
         html += `
-        <div class="exec-card rank-${rank}">
+        <div class="exec-card rank-${rank}${isLowest ? ' lowest-card' : ''}">
           <div class="exec-head">
             <div class="exec-id">
               <div class="rank-badge">#${rank}</div>
@@ -1049,7 +1018,8 @@ function render() {
           </div>
           <div class="pill-row">
             ${e.pps >= 2.0 ? `<span class="badge-pill badge-amber">★ 2.0+ PPS</span>` : ''}
-            ${ppu >= 600 ? `<span class="badge-pill badge-green">£600+ Club</span>` : ''}
+            ${ppu >= TARGETS.ppu ? `<span class="badge-pill badge-green">£${TARGETS.ppu}+ Club</span>` : ''}
+            ${clubBadge}
           </div>
           <div class="pot-strip">
             <div class="pot-strip-lbl">${shortPrefix} F&amp;I POT</div>
@@ -1064,7 +1034,7 @@ function render() {
             </div>
             <div class="kpi-cell">
               <div class="kpi-lbl">F&amp;I PPU</div>
-              <div class="kpi-val" style="color:${ppu>=600?'var(--green)':'var(--amber)'}">£${ppu}</div>
+              <div class="kpi-val" style="color:${ppu>=TARGETS.ppu?'var(--green)':'var(--amber)'}">£${ppu}</div>
               <div class="kpi-sub">Fin ${e.finPct}%</div>
             </div>
             <div class="kpi-cell">
@@ -1091,6 +1061,122 @@ function render() {
   document.getElementById('appContent').innerHTML = html;
 }
 
+/* Daily Showroom Entry */
+function openDailyEntry() {
+  const sel = document.getElementById('weekSelect');
+  const range = sel.options[sel.selectedIndex]?.dataset?.range || '';
+  document.getElementById('entryRange').textContent = `${sel.options[sel.selectedIndex]?.text || ''} • ${range}`;
+  const cont = document.getElementById('entryFormContainer');
+  cont.innerHTML = EXECS.map(e => `
+    <div class="entry-exec-card" id="ec-${e.id}">
+      <div class="entry-exec-head">
+        <div class="entry-exec-name">${e.name}</div>
+        <button type="button" class="dayoff-btn ${e.dayOff ? 'active' : ''}" onclick="toggleDayOff('${e.id}', this)">Day Off / Hol</button>
+      </div>
+      <div class="entry-exec-body" style="display:${e.dayOff ? 'none' : 'block'};">
+        <div class="field-grid cols-3" style="margin-bottom:0;">
+          <div class="field-box"><label>Cars</label><input data-id="${e.id}" data-f="wkCars" type="number" min="0" value="${e.wkCars}"/></div>
+          <div class="field-box"><label>F&amp;I Pot £</label><input data-id="${e.id}" data-f="wkPot" type="number" min="0" step="50" value="${e.wkPot}"/></div>
+          <div class="field-box"><label>Fin %</label><input data-id="${e.id}" data-f="finPct" type="number" min="0" max="100" value="${e.finPct}"/></div>
+          <div class="field-box"><label>Deals</label><input data-id="${e.id}" data-f="deals" type="number" min="0" value="${e.deals}"/></div>
+          <div class="field-box"><label>Appts</label><input data-id="${e.id}" data-f="appts" type="number" min="0" value="${e.appts}"/></div>
+          <div class="field-box"><label>Enq</label><input data-id="${e.id}" data-f="enq" type="number" min="0" value="${e.enq}"/></div>
+          <div class="field-box"><label>Prod</label><input data-id="${e.id}" data-f="prod" type="number" min="0" value="${e.prod}"/></div>
+          <div class="field-box"><label>CitNOW %</label><input data-id="${e.id}" data-f="citNow" type="number" min="0" max="100" value="${e.citNow}"/></div>
+          <div class="field-box"><label>PPS</label><input data-id="${e.id}" data-f="pps" type="number" min="0" step="0.1" value="${e.pps}"/></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('entryModal').classList.add('open');
+}
+
+function toggleDayOff(id, btn) {
+  const exec = EXECS.find(x => x.id === id);
+  if (!exec) return;
+  exec.dayOff = !exec.dayOff;
+  btn.classList.toggle('active', exec.dayOff);
+  const body = btn.closest('.entry-exec-card').querySelector('.entry-exec-body');
+  body.style.display = exec.dayOff ? 'none' : 'block';
+}
+
+function saveDailyEntry() {
+  document.querySelectorAll('#entryFormContainer input[data-id]').forEach(inp => {
+    const exec = EXECS.find(x => x.id === inp.dataset.id);
+    if (exec) exec[inp.dataset.f] = Number(inp.value) || 0;
+  });
+  EXECS.forEach(e => {
+    const tgt = TARGETS.wkCars || e.wkTgt;
+    e.pledgeHit = Math.round((e.wkCars / Math.max(1, tgt)) * 100);
+  });
+  localStorage.setItem('waylands_execs_v6', JSON.stringify(EXECS));
+  closeModal('entryModal');
+  render();
+  showToast('Daily entries saved');
+}
+
+/* Settings */
+function openSettings() {
+  syncControls();
+  document.getElementById('tgtWkCars').value = TARGETS.wkCars;
+  document.getElementById('tgtPpu').value = TARGETS.ppu;
+  document.getElementById('tgtFin').value = TARGETS.fin;
+  document.getElementById('tgtRenewals').value = TARGETS.renewals;
+  document.getElementById('tgt200Club').value = TARGETS.club200;
+  document.getElementById('tgtBuffer').value = TARGETS.buffer;
+  document.getElementById('pinInput').value = '';
+  document.getElementById('bimContainer').innerHTML = EXECS.map(e => `
+    <div class="field-box"><label>${e.name.split(' ')[0]} BIM Cars</label><input data-bim="${e.id}" type="number" min="0" value="${e.bimCars || 0}"/></div>
+  `).join('');
+  document.getElementById('settingsModal').classList.add('open');
+}
+
+function saveSettings() {
+  TARGETS.wkCars = Number(document.getElementById('tgtWkCars').value) || 3;
+  TARGETS.ppu = Number(document.getElementById('tgtPpu').value) || 600;
+  TARGETS.fin = Number(document.getElementById('tgtFin').value) || 20;
+  TARGETS.renewals = Number(document.getElementById('tgtRenewals').value) || 4;
+  TARGETS.club200 = Number(document.getElementById('tgt200Club').value) || 48;
+  TARGETS.buffer = Number(document.getElementById('tgtBuffer').value) || 5;
+  const newPin = document.getElementById('pinInput').value.trim();
+  if (newPin) TARGETS.pin = newPin;
+  document.querySelectorAll('#bimContainer input[data-bim]').forEach(inp => {
+    const exec = EXECS.find(x => x.id === inp.dataset.bim);
+    if (exec) exec.bimCars = Number(inp.value) || 0;
+  });
+  localStorage.setItem('waylands_targets_v6', JSON.stringify(TARGETS));
+  localStorage.setItem('waylands_execs_v6', JSON.stringify(EXECS));
+  closeModal('settingsModal');
+  render();
+  showToast('Settings & targets saved');
+}
+
+function loadDemoData() {
+  EXECS = JSON.parse(JSON.stringify(DEFAULT_EXECS));
+  TARGETS = Object.assign({}, DEFAULT_TARGETS);
+  localStorage.setItem('waylands_execs_v6', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_targets_v6', JSON.stringify(TARGETS));
+  closeModal('settingsModal');
+  render();
+  showToast('Demo data restored');
+}
+
+function resetMonthData() {
+  const entered = prompt(`Enter manager PIN to reset figures:`);
+  if (entered !== TARGETS.pin) {
+    showToast('Incorrect PIN');
+    return;
+  }
+  EXECS.forEach(e => {
+    e.wkCars = 0; e.wkPot = 0; e.deals = 0; e.appts = 0; e.enq = 0; e.prod = 0; e.pledgeHit = 0; e.bimCars = 0;
+  });
+  localStorage.setItem('waylands_execs_v6', JSON.stringify(EXECS));
+  closeModal('settingsModal');
+  render();
+  showToast('Figures reset to 0');
+}
+
+/* Share Hub */
 function getEmailText() {
   const sender = state.profile === 'GP' ? 'Gareth' : 'Rich';
   const period = state.shareMode === 'week' ? 'the week' : state.shareMode === 'month' ? 'the month' : 'the 90 Day Form';
@@ -1102,12 +1188,10 @@ function getEmailText() {
     : `Sales Pledge Oxford — Focus (${period})`;
   return { subj, body };
 }
-
 function updateEmailPreview() {
   const { subj, body } = getEmailText();
   document.getElementById('emailPreview').textContent = `Subject: ${subj}\n\n${body}`;
 }
-
 function openShareHub() {
   state.shareMode = state.mode;
   state.shareLayout = state.layout;
@@ -1115,18 +1199,9 @@ function openShareHub() {
   updateEmailPreview();
   document.getElementById('shareModal').classList.add('open');
 }
-function openSettings() { syncControls(); document.getElementById('settingsModal').classList.add('open'); }
 function openCoachHub() { document.getElementById('coachModal').classList.add('open'); }
-function openDailyEntry() {
-  const sel = document.getElementById('weekSelect');
-  const range = sel.options[sel.selectedIndex]?.dataset?.range || '';
-  document.getElementById('entryRange').textContent = `${sel.options[sel.selectedIndex]?.text || ''} • ${range}`;
-  document.getElementById('entryModal').classList.add('open');
-}
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function toggleOutlookComposer(show) {
-  document.getElementById('outlookComposer').style.display = show ? 'block' : 'none';
-}
+function toggleOutlookComposer(show) { document.getElementById('outlookComposer').style.display = show ? 'block' : 'none'; }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -1134,10 +1209,7 @@ function showToast(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2200);
 }
-
-function shareWhatsAppImageOnly() {
-  showToast('Image-only PNG ready for WhatsApp');
-}
+function shareWhatsAppImageOnly() { showToast('Image-only PNG ready for WhatsApp'); }
 function copyReportImage() { showToast('Report image copied'); }
 function downloadReportImage() {
   const now = new Date();
@@ -1152,7 +1224,6 @@ function sendOutlookEmail() {
   window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
 
-// Service Worker registration for PWA
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
