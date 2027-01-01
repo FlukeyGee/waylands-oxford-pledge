@@ -102,6 +102,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 10px;
     }
@@ -109,6 +110,7 @@
       display: flex;
       align-items: center;
       gap: 11px;
+      flex: 1 1 250px;
       min-width: 0;
     }
     .brand-badge {
@@ -161,16 +163,17 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+      margin-left: auto;
     }
     .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.1);
       color: #cbd5e1;
       white-space: nowrap;
     }
@@ -689,7 +692,8 @@
     .ptile.p-green .ptile-val { color: #047857; }
     .ptile.p-amber .ptile-val { color: #b45309; }
     .ptile.p-red   .ptile-val { color: #b91c1c; }
-    .ptile-val .den { font-size: 12px; font-weight: 700; opacity: 0.72; }
+    .ptile-val .den { font-size: 11.5px; font-weight: 700; color: #64748b; margin-left: 1px; }
+    .tpill-den { font-size: 10.5px; font-weight: 700; color: #64748b; margin-left: 1px; }
 
     /* Card Footer & Chase Strip */
     .card-meta-row {
@@ -1065,16 +1069,16 @@
             <div class="brand-title-row">
               <span class="brand-title">SALES PLEDGE OXFORD</span>
               <span class="tracker-pill">2027 TRACKER</span>
+              <div class="sync-pill" title="Firebase Live Sync">
+                <span id="syncDot" class="sync-dot"></span>
+                <span id="syncLabel">Local</span>
+              </div>
             </div>
             <div id="lastAddedText" class="last-added">Last added: Gareth • Thu 31 Dec 17:40</div>
           </div>
         </div>
 
         <div class="hero-right">
-          <div class="sync-pill" title="Firebase Live Sync">
-            <span id="syncDot" class="sync-dot"></span>
-            <span id="syncLabel">Local</span>
-          </div>
           <div id="headerActions" class="header-actions">
             <button class="icon-btn gold" onclick="openShareHub()" title="Share Board (WhatsApp, Outlook & PNG)">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1259,7 +1263,10 @@
       </div>
 
       <div style="margin-bottom:14px;">
-        <div style="font-size:12px;font-weight:900;color:var(--navy);margin-bottom:6px;">Sales Execs (Alphabetical) — Monthly Car &amp; Pot Targets</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:900;color:var(--navy);">Sales Execs (Alphabetical) — Monthly Car &amp; Pot Targets</span>
+          <button class="btn btn-outline btn-sm" type="button" onclick="addNewExec()">+ Add Exec</button>
+        </div>
         <div id="settingsExecList"></div>
       </div>
 
@@ -1269,9 +1276,13 @@
         <button class="btn btn-gold" onclick="enterTeamPreview()">Preview Team View</button>
       </div>
 
-      <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+      <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
         <button class="btn btn-danger btn-sm" onclick="startJan2027Fresh()">Start Jan 2027 Fresh</button>
-        <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Download Backup</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Download Backup</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('restoreFileInput').click()">Restore Backup</button>
+          <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="restoreBackupJSON(event)" />
+        </div>
       </div>
     </div>
   </div>
@@ -1479,6 +1490,7 @@
     function isExecLocked() { return ui.teamMode || ui.previewMode; }
     function alphaExecs() { return [...appData.execs].sort((a, b) => a.name.localeCompare(b.name)); }
     function fmtMoney(n) { return '£' + Math.round(n || 0).toLocaleString('en-GB'); }
+    function plural(n, one, many) { return `${n} ${Number(n) === 1 ? one : many}`; }
     function fmtK(n) { return '£' + ((n || 0) / 1000).toFixed(1) + 'k'; }
     function pct(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; }
     function pClass(a, t) {
@@ -1664,7 +1676,8 @@
     }
 
     function populateSelectors() {
-      const mKeys = Object.keys(appData.months).sort();
+      const all2027 = Object.keys(MONTH_LABELS).filter((k) => k.startsWith('2027-'));
+      const mKeys = Array.from(new Set([...Object.keys(appData.months || {}), ...all2027])).sort();
       const mEl = document.getElementById('monthSelect');
       mEl.innerHTML = mKeys.map((k) => `<option value="${k}">${MONTH_LABELS[k] || k}</option>`).join('');
       mEl.value = mKeys.includes(appData.activeMonth) ? appData.activeMonth : mKeys[mKeys.length - 1];
@@ -1695,10 +1708,15 @@
       const sitePotTgt = ui.scope === 'week' ? totPCars * appData.settings.targetPPU : (ui.scope === 'month' ? appData.settings.sitePotTarget : appData.settings.sitePotTarget * mCount);
       const siteRenTgt = ui.scope === 'week' ? Math.max(1, Math.round(appData.settings.siteRenewalsTarget / 4)) : (ui.scope === 'month' ? appData.settings.siteRenewalsTarget : appData.settings.siteRenewalsTarget * mCount);
 
+      const totalDays = ui.scope === '90d'
+        ? getRollingMonths(ym, 3).reduce((s, m) => s + getDaysInMonth(m), 0)
+        : (ui.scope === 'week' ? 7 : getDaysInMonth(ym));
       const elapsedDays = ui.scope === '90d'
         ? getRollingMonths(ym, 3).reduce((s, m) => s + getElapsedDays(m), 0)
         : (ui.scope === 'week' ? 7 : getElapsedDays(ym));
       const dailyActual = Math.round(totPot / Math.max(1, elapsedDays));
+      const remDays = Math.max(1, totalDays - elapsedDays);
+      const needPerDay = Math.max(0, Math.round((sitePotTgt - totPot) / remDays));
 
       const targetPct = pct(totCars, siteCarTgt);
       const targetPillCls = targetPct >= 100 ? 'pill-green' : (targetPct >= 75 ? 'pill-amber' : 'pill-red');
@@ -1714,7 +1732,10 @@
         <div class="kpi-card">
           <div class="kpi-lbl">Site F&amp;I Pot</div>
           <div class="kpi-big c-green">${fmtMoney(totPot)}</div>
-          <div class="kpi-foot">Tgt ${fmtK(sitePotTgt)} • <span class="c-amber">${fmtMoney(dailyActual)}/day</span></div>
+          <div class="kpi-foot">
+            Tgt ${fmtK(sitePotTgt)} • <span class="${dailyActual >= Math.round(sitePotTgt / Math.max(1, totalDays)) ? 'c-green' : 'c-amber'}">${fmtMoney(dailyActual)}/day</span>
+            ${ui.scope === 'month' && totPot < sitePotTgt ? `<br/>Need <strong style="color:var(--navy);">${fmtMoney(needPerDay)}/day</strong>` : ''}
+          </div>
         </div>
         <div class="kpi-card">
           <div class="kpi-lbl">Site Avg F&amp;I PPU</div>
@@ -1756,12 +1777,12 @@
         <div class="winner-card winner-blue">
           <div class="winner-tag">⚡ WEEK ${wk} WINNER</div>
           <div class="winner-name">${wkWin ? wkWin.name : '—'}</div>
-          <div class="winner-sub">${wkWin ? `${wkWin.cars} Cars • Won on ${wkWin.products} Prod` : 'No entries yet'}</div>
+          <div class="winner-sub">${wkWin ? `${plural(wkWin.cars, 'Car', 'Cars')} • Won on ${wkWin.products} Prod` : 'No entries yet'}</div>
         </div>
         <div class="winner-card winner-gold">
           <div class="winner-tag">${topDogTitle}</div>
           <div class="winner-name">${topDog ? topDog.name : '—'}</div>
-          <div class="winner-sub">${topDog ? `${topDog.cars} Cars • ${fmtMoney(topDog.pot)}` : 'No entries yet'}</div>
+          <div class="winner-sub">${topDog ? `${plural(topDog.cars, 'Car', 'Cars')} • ${fmtMoney(topDog.pot)}` : 'No entries yet'}</div>
         </div>
       `;
 
@@ -1781,7 +1802,7 @@
         : `<div class="mini-card">
              <div class="mini-tag" style="color:#0284c7;">🔄 RENEWAL LEADER</div>
              <div class="mini-name">${renHero ? renHero.name : '—'}</div>
-             <div class="mini-val">${renHero ? `${renHero.renewals} Renewals` : '—'}</div>
+             <div class="mini-val">${renHero ? `${plural(renHero.renewals, 'Renewal', 'Renewals')}` : '—'}</div>
            </div>`;
 
       document.getElementById('miniGrid').innerHTML = `
@@ -1922,8 +1943,8 @@
         if (r.ppu >= appData.settings.targetPPU) clubPills.push(`<span class="club-pill club-ppu">£${appData.settings.targetPPU}+ Club</span>`);
 
         const footLeft = ui.scope === 'week'
-          ? `MTD: ${r.mtdCars} Cars • ${fmtMoney(r.mtdPot)}`
-          : `${r.renewals} Renewals`;
+          ? `MTD: ${plural(r.mtdCars, 'Car', 'Cars')} • ${fmtMoney(r.mtdPot)}`
+          : plural(r.renewals, 'Renewal', 'Renewals');
 
         return `
           <div class="exec-card rank-${rank}">
@@ -2025,10 +2046,10 @@
                   <td class="${r.pps >= 1.7 ? 'c-green' : 'c-amber'}" style="font-weight:900;">${r.pps.toFixed(1)}</td>
                   <td>${r.finPen}%</td>
                   <td>${r.renewals}</td>
-                  <td><span class="tpill ${pClass(r.deals, r.pCars)}">${r.deals}/${r.pCars}</span></td>
-                  <td><span class="tpill ${pClass(r.appts, r.pAppts)}">${r.appts}/${r.pAppts}</span></td>
-                  <td><span class="tpill ${pClass(r.enquiries, r.pEnq)}">${r.enquiries}/${r.pEnq}</span></td>
-                  <td><span class="tpill ${pClass(r.products, r.pProducts)}">${r.products}/${r.pProducts}</span></td>
+                  <td><span class="tpill ${pClass(r.deals, r.pCars)}">${r.deals}<span class="tpill-den">/${r.pCars}</span></span></td>
+                  <td><span class="tpill ${pClass(r.appts, r.pAppts)}">${r.appts}<span class="tpill-den">/${r.pAppts}</span></span></td>
+                  <td><span class="tpill ${pClass(r.enquiries, r.pEnq)}">${r.enquiries}<span class="tpill-den">/${r.pEnq}</span></span></td>
+                  <td><span class="tpill ${pClass(r.products, r.pProducts)}">${r.products}<span class="tpill-den">/${r.pProducts}</span></span></td>
                   <td class="${plgColor}" style="font-weight:900;">${r.pledgePct}%</td>
                 </tr>
               `;
@@ -2187,6 +2208,8 @@
       const canvas = document.getElementById('exportCanvas');
       const ctx = canvas.getContext('2d');
       const rows = getRankedBoard(scope, ym, wk);
+      const wkRows = getRankedBoard('week', ym, wk);
+      const moRows = getRankedBoard('month', ym, wk);
       const subtitle = getPeriodSubtitle(scope, ym, wk);
 
       const totCars = rows.reduce((a, r) => a + r.cars, 0);
@@ -2204,13 +2227,15 @@
       const siteRenTgt = scope === 'week' ? Math.max(1, Math.round(appData.settings.siteRenewalsTarget / 4)) : (scope === 'month' ? appData.settings.siteRenewalsTarget : appData.settings.siteRenewalsTarget * mCount);
 
       const isTable = layout === 'table';
-      const W = isTable ? 1240 : 860;
+      const W = isTable ? 1320 : 880;
       const pad = 28;
       const headerH = 104;
-      const kpiH = 100;
+      const kpiH = 98;
       const stripH = 54;
-      const rowH = isTable ? 56 : 162;
-      const H = headerH + kpiH + stripH + (isTable ? 54 : 10) + rows.length * rowH + pad * 2;
+      const winnersH = 88;
+      const miniH = 84;
+      const rowH = isTable ? 56 : 196;
+      const H = headerH + kpiH + stripH + winnersH + miniH + (isTable ? 56 : 12) + rows.length * rowH + pad * 2;
 
       canvas.width = W;
       canvas.height = H;
@@ -2231,7 +2256,7 @@
       ctx.font = '700 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
       ctx.fillText(subtitle, pad, 82);
 
-      // 4 KPI Cards
+      // Row 1: 4 KPI Cards
       const ky = headerH + 16;
       const kW = (W - pad * 2 - 36) / 4;
       const drawKpi = (idx, title, val, sub, valCol = '#0f172a') => {
@@ -2252,7 +2277,7 @@
       drawKpi(2, 'SITE AVG F&I PPU', fmtMoney(avgPPU), `Target ${fmtMoney(appData.settings.targetPPU)}`, avgPPU >= appData.settings.targetPPU ? '#059669' : '#d97706');
       drawKpi(3, 'SITE AVG PPS', avgPPS.toFixed(1), avgPPS >= 1.7 ? 'Good (1.7+)' : 'Focus', avgPPS >= 1.7 ? '#059669' : '#d97706');
 
-      // Dark Navy Renewals & Fin Pen Strip
+      // Row 2: Dark Navy Renewals & Fin Pen Strip
       const sy = ky + kpiH;
       roundRect(ctx, pad, sy, W - pad * 2, 42, 12, '#0f172a');
       ctx.fillStyle = '#e2e8f0';
@@ -2263,27 +2288,83 @@
       ctx.fillText(`Finance Pen: ${avgFin}% (Tgt ${appData.settings.targetFinPen || 20}%)`, W - pad - 18, sy + 27);
       ctx.textAlign = 'left';
 
-      let y = sy + stripH;
+      // Row 3: Blue & Gold Winner Banners
+      const wy = sy + stripH;
+      const wW = (W - pad * 2 - 12) / 2;
+      const wkWin = wkRows[0];
+      const topDog = scope === '90d' ? rows[0] : moRows[0];
+      const topDogLbl = scope === '90d' ? '90-DAY TOP DOG' : 'MONTHLY TOP DOG';
+
+      const bGrad = ctx.createLinearGradient(pad, wy, pad + wW, wy + 76);
+      bGrad.addColorStop(0, '#2563eb'); bGrad.addColorStop(1, '#1d4ed8');
+      roundRect(ctx, pad, wy, wW, 76, 14, bGrad);
+      ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '800 11px -apple-system, sans-serif';
+      ctx.fillText(`WEEK ${wk} WINNER`, pad + 16, wy + 22);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 20px -apple-system, sans-serif';
+      ctx.fillText(wkWin ? wkWin.name : '—', pad + 16, wy + 47);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '700 12.5px -apple-system, sans-serif';
+      ctx.fillText(wkWin ? `${plural(wkWin.cars, 'Car', 'Cars')} • Won on ${wkWin.products} Prod` : '—', pad + 16, wy + 66);
+
+      const gx = pad + wW + 12;
+      const gGrad = ctx.createLinearGradient(gx, wy, gx + wW, wy + 76);
+      gGrad.addColorStop(0, '#f59e0b'); gGrad.addColorStop(1, '#b45309');
+      roundRect(ctx, gx, wy, wW, 76, 14, gGrad);
+      ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '800 11px -apple-system, sans-serif';
+      ctx.fillText(topDogLbl, gx + 16, wy + 22);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 20px -apple-system, sans-serif';
+      ctx.fillText(topDog ? topDog.name : '—', gx + 16, wy + 47);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '700 12.5px -apple-system, sans-serif';
+      ctx.fillText(topDog ? `${plural(topDog.cars, 'Car', 'Cars')} • ${fmtMoney(topDog.pot)}` : '—', gx + 16, wy + 66);
+
+      // Row 4: 4 Mini-Spotlights
+      const my = wy + winnersH;
+      const mW = (W - pad * 2 - 36) / 4;
+      const fiHero = [...rows].sort((a, b) => b.ppu - a.ppu)[0];
+      const ppsHero = [...rows].sort((a, b) => b.pps - a.pps)[0];
+      const renHero = [...rows].sort((a, b) => b.renewals - a.renewals)[0];
+      const roHero = [...wkRows].sort((a, b) => (b.ro !== a.ro ? b.ro - a.ro : b.pps - a.pps))[0];
+      const catchUp = [...rows].sort((a, b) => b.toTarget - a.toTarget)[0];
+
+      const minis = [
+        { tag: 'F&I HERO', col: '#059669', name: fiHero?.name || '—', sub: fiHero ? `${fmtMoney(fiHero.ppu)} PPU` : '—', bg: '#ffffff', bd: '#e2e8f0', subCol: '#64748b' },
+        { tag: 'PPS LEADER', col: '#4f46e5', name: ppsHero?.name || '—', sub: ppsHero ? `${ppsHero.pps.toFixed(1)} PPS` : '—', bg: '#ffffff', bd: '#e2e8f0', subCol: '#64748b' },
+        scope === 'week'
+          ? { tag: 'RO WINNER', col: '#0284c7', name: roHero?.name || '—', sub: roHero ? `${roHero.ro} ROs • ${roHero.pps.toFixed(1)} PPS` : '—', bg: '#ffffff', bd: '#e2e8f0', subCol: '#64748b' }
+          : { tag: 'RENEWAL LEADER', col: '#0284c7', name: renHero?.name || '—', sub: renHero ? plural(renHero.renewals, 'Renewal', 'Renewals') : '—', bg: '#ffffff', bd: '#e2e8f0', subCol: '#64748b' },
+        { tag: 'CATCH-UP ZONE', col: '#dc2626', name: catchUp?.name || '—', sub: catchUp ? (catchUp.toTarget > 0 ? `${catchUp.toTarget} to target` : 'On Target!') : '—', bg: '#fef2f2', bd: '#fecaca', subCol: '#dc2626' }
+      ];
+      minis.forEach((m, idx) => {
+        const mx = pad + idx * (mW + 12);
+        roundRect(ctx, mx, my, mW, 72, 13, m.bg, m.bd);
+        ctx.fillStyle = m.col; ctx.font = '800 10.5px -apple-system, sans-serif';
+        ctx.fillText(m.tag, mx + 13, my + 21);
+        ctx.fillStyle = '#0f172a'; ctx.font = '900 15.5px -apple-system, sans-serif';
+        ctx.fillText(m.name, mx + 13, my + 43);
+        ctx.fillStyle = m.subCol; ctx.font = '700 12px -apple-system, sans-serif';
+        ctx.fillText(m.sub, mx + 13, my + 61);
+      });
+
+      let y = my + miniH;
 
       if (isTable) {
         roundRect(ctx, pad, y, W - pad * 2, 44, 12, '#0f172a');
         const cols = [
           { l: '#', x: pad + 18, a: 'left' },
           { l: 'EXEC', x: pad + 56, a: 'left' },
-          { l: 'CARS', x: 300 },
-          { l: 'F&I POT', x: 420 },
-          { l: 'PPU', x: 520 },
-          { l: 'PPS', x: 595 },
-          { l: 'FIN%', x: 670 },
-          { l: 'REN', x: 735 },
-          { l: 'DEALS/PLG', x: 830 },
-          { l: 'APPTS/PLG', x: 930 },
-          { l: 'ENQ/PLG', x: 1030 },
-          { l: 'PROD/PLG', x: 1125 },
+          { l: 'CARS', x: 295 },
+          { l: 'F&I POT', x: 410 },
+          { l: 'PPU', x: 510 },
+          { l: 'PPS', x: 580 },
+          { l: 'FIN%', x: 650 },
+          { l: 'REN', x: 715 },
+          { l: 'DEALS', x: 810 },
+          { l: 'APPOINTMENTS', x: 930 },
+          { l: 'ENQUIRIES', x: 1055 },
+          { l: 'PRODUCTS', x: 1170 },
           { l: 'PLG%', x: W - pad - 18 }
         ];
         ctx.fillStyle = '#e2e8f0';
-        ctx.font = '800 12px -apple-system, sans-serif';
+        ctx.font = '800 11.5px -apple-system, sans-serif';
         cols.forEach((c) => { ctx.textAlign = c.a || 'center'; ctx.fillText(c.l, c.x, y + 27); });
         y += 50;
 
@@ -2298,22 +2379,23 @@
 
           ctx.textAlign = 'center';
           ctx.fillStyle = '#0f172a'; ctx.font = '900 15px -apple-system, sans-serif';
-          ctx.fillText(String(r.cars), 300, y + 30);
+          ctx.fillText(String(r.cars), 295, y + 30);
           ctx.fillStyle = '#059669';
-          ctx.fillText(fmtMoney(r.pot), 420, y + 30);
+          ctx.fillText(fmtMoney(r.pot), 410, y + 30);
           ctx.fillStyle = r.ppu >= appData.settings.targetPPU ? '#059669' : '#0f172a';
-          ctx.fillText(fmtMoney(r.ppu), 520, y + 30);
+          ctx.fillText(fmtMoney(r.ppu), 510, y + 30);
           ctx.fillStyle = r.pps >= 1.7 ? '#059669' : '#d97706';
-          ctx.fillText(r.pps.toFixed(1), 595, y + 30);
+          ctx.fillText(r.pps.toFixed(1), 580, y + 30);
           ctx.fillStyle = '#334155'; ctx.font = '700 14px -apple-system, sans-serif';
-          ctx.fillText(r.finPen + '%', 670, y + 30);
-          ctx.fillText(String(r.renewals), 735, y + 30);
+          ctx.fillText(r.finPen + '%', 650, y + 30);
+          ctx.fillText(String(r.renewals), 715, y + 30);
 
-          drawCanvasPill(ctx, 830, y + 10, `${r.deals}/${r.pCars}`, pClass(r.deals, r.pCars));
-          drawCanvasPill(ctx, 930, y + 10, `${r.appts}/${r.pAppts}`, pClass(r.appts, r.pAppts));
-          drawCanvasPill(ctx, 1030, y + 10, `${r.enquiries}/${r.pEnq}`, pClass(r.enquiries, r.pEnq));
-          drawCanvasPill(ctx, 1125, y + 10, `${r.products}/${r.pProducts}`, pClass(r.products, r.pProducts));
+          drawCanvasPill(ctx, 810, y + 10, String(r.deals), '/' + r.pCars, pClass(r.deals, r.pCars));
+          drawCanvasPill(ctx, 930, y + 10, String(r.appts), '/' + r.pAppts, pClass(r.appts, r.pAppts));
+          drawCanvasPill(ctx, 1055, y + 10, String(r.enquiries), '/' + r.pEnq, pClass(r.enquiries, r.pEnq));
+          drawCanvasPill(ctx, 1170, y + 10, String(r.products), '/' + r.pProducts, pClass(r.products, r.pProducts));
 
+          ctx.textAlign = 'center';
           ctx.fillStyle = r.pledgePct >= 100 ? '#059669' : (r.pledgePct >= 75 ? '#d97706' : '#dc2626');
           ctx.font = '900 15px -apple-system, sans-serif';
           ctx.fillText(r.pledgePct + '%', W - pad - 18, y + 30);
@@ -2324,7 +2406,7 @@
         rows.forEach((r, i) => {
           const bg = i === 0 ? '#fef9c3' : (i === 1 ? '#f1f5f9' : (i === 2 ? '#ffedd5' : '#ffffff'));
           const bd = i === 0 ? '#facc15' : (i === 1 ? '#cbd5e1' : (i === 2 ? '#fdba74' : '#e2e8f0'));
-          roundRect(ctx, pad, y, W - pad * 2, 148, 16, bg, bd);
+          roundRect(ctx, pad, y, W - pad * 2, 182, 16, bg, bd);
 
           ctx.fillStyle = '#0f172a';
           ctx.font = '900 21px -apple-system, sans-serif';
@@ -2332,46 +2414,87 @@
 
           ctx.textAlign = 'right';
           ctx.fillStyle = '#059669';
-          ctx.font = '900 20px -apple-system, sans-serif';
-          ctx.fillText(`${fmtMoney(r.pot)}  •  ${r.cars} Cars  •  ${r.pps.toFixed(1)} PPS`, W - pad - 18, y + 34);
+          ctx.font = '900 19px -apple-system, sans-serif';
+          ctx.fillText(`${fmtMoney(r.pot)}  •  ${plural(r.cars, 'Car', 'Cars')}  •  ${r.pps.toFixed(1)} PPS`, W - pad - 18, y + 34);
           ctx.textAlign = 'left';
 
           const tw = (W - pad * 2 - 36 - 30) / 4;
           const tiles = [
-            { l: 'DEALS', v: `${r.deals}/${r.pCars}`, c: pClass(r.deals, r.pCars) },
-            { l: 'APPTS', v: `${r.appts}/${r.pAppts}`, c: pClass(r.appts, r.pAppts) },
-            { l: 'ENQ',   v: `${r.enquiries}/${r.pEnq}`, c: pClass(r.enquiries, r.pEnq) },
-            { l: 'PROD',  v: `${r.products}/${r.pProducts}`, c: pClass(r.products, r.pProducts) }
+            { l: 'DEALS',        a: String(r.deals),     d: '/' + r.pCars,     c: pClass(r.deals, r.pCars) },
+            { l: 'APPOINTMENTS', a: String(r.appts),     d: '/' + r.pAppts,    c: pClass(r.appts, r.pAppts) },
+            { l: 'ENQUIRIES',    a: String(r.enquiries), d: '/' + r.pEnq,      c: pClass(r.enquiries, r.pEnq) },
+            { l: 'PRODUCTS',     a: String(r.products),  d: '/' + r.pProducts, c: pClass(r.products, r.pProducts) }
           ];
           tiles.forEach((t, ti) => {
             const tx = pad + 18 + ti * (tw + 10);
             const pal = t.c === 'p-green' ? ['#dcfce7', '#86efac', '#047857'] : (t.c === 'p-amber' ? ['#fef3c7', '#fde68a', '#b45309'] : ['#fee2e2', '#fecaca', '#b91c1c']);
-            roundRect(ctx, tx, y + 50, tw, 58, 11, pal[0], pal[1]);
-            ctx.fillStyle = '#475569'; ctx.font = '800 11px -apple-system, sans-serif';
+            roundRect(ctx, tx, y + 50, tw, 60, 11, pal[0], pal[1]);
+            ctx.fillStyle = '#475569'; ctx.font = '800 10.5px -apple-system, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(t.l, tx + tw / 2, y + 69);
-            ctx.fillStyle = pal[2]; ctx.font = '900 19px -apple-system, sans-serif';
-            ctx.fillText(t.v, tx + tw / 2, y + 96);
+            ctx.fillText(t.l, tx + tw / 2, y + 68);
+            drawSplitCenter(ctx, tx + tw / 2, y + 97, t.a, t.d, pal[2], '900 20px -apple-system, sans-serif', '700 13px -apple-system, sans-serif');
           });
           ctx.textAlign = 'left';
-          ctx.fillStyle = '#334155'; ctx.font = '700 13.5px -apple-system, sans-serif';
-          ctx.fillText(`PPU: ${fmtMoney(r.ppu)}  •  Fin: ${r.finPen}%  •  ${r.renewals} Renewals`, pad + 18, y + 132);
+          ctx.fillStyle = '#334155'; ctx.font = '700 13px -apple-system, sans-serif';
+          ctx.fillText(`PPU: ${fmtMoney(r.ppu)}  •  Fin: ${r.finPen}%  •  ${plural(r.renewals, 'Renewal', 'Renewals')}`, pad + 18, y + 132);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#0f172a'; ctx.font = '800 13.5px -apple-system, sans-serif';
+          ctx.fillStyle = '#0f172a'; ctx.font = '800 13px -apple-system, sans-serif';
           ctx.fillText(`Pledge Hit: ${r.pledgePct}%`, W - pad - 18, y + 132);
           ctx.textAlign = 'left';
+
+          // Competition Chase Strip
+          let chaseTxt = '';
+          if (i === 0 && rows.length > 1) {
+            const sec = rows[1];
+            const cLead = r.cars - sec.cars;
+            const potLead = r.pot - sec.pot;
+            const fName = sec.name.split(' ')[0];
+            const parts = [];
+            if (cLead > 0) parts.push(plural(cLead, 'car', 'cars'));
+            else if (r.products > sec.products) parts.push(`${r.products - sec.products} products`);
+            if (potLead > 0) parts.push(`${fmtMoney(potLead)} pot`);
+            chaseTxt = `Leading ${fName} by ${parts.join(' • ') || 'tie-breaker'}`;
+          } else if (i > 0) {
+            const ahead = rows[i - 1];
+            const fName = ahead.name.split(' ')[0];
+            const cDiff = Math.max(0, ahead.cars - r.cars);
+            const pDiff = Math.max(0, ahead.products - r.products);
+            const potDiff = Math.max(0, ahead.pot - r.pot);
+            const parts = [];
+            if (cDiff > 0) parts.push(plural(cDiff, 'car', 'cars'));
+            else if (pDiff > 0) parts.push(`${pDiff} ${pDiff === 1 ? 'product' : 'products'}`);
+            if (potDiff > 0) parts.push(`${fmtMoney(potDiff)} pot`);
+            chaseTxt = `Chasing ${fName}: ${parts.length ? parts.join(' • ') + ' behind' : 'Level on cars'}`;
+          }
+          roundRect(ctx, pad + 18, y + 144, W - pad * 2 - 36, 26, 8, i === 0 ? 'rgba(245,158,11,0.22)' : 'rgba(255,255,255,0.75)');
+          ctx.fillStyle = i === 0 ? '#78350f' : '#1e293b';
+          ctx.font = '800 12px -apple-system, sans-serif';
+          ctx.fillText(chaseTxt, pad + 28, y + 161);
+
           y += rowH;
         });
       }
     }
 
-    function drawCanvasPill(ctx, cx, y, txt, cls) {
+    function drawSplitCenter(ctx, cx, y, act, den, actCol, actFont, denFont) {
+      ctx.textAlign = 'left';
+      ctx.font = actFont;
+      const aw = ctx.measureText(act).width;
+      ctx.font = denFont;
+      const dw = ctx.measureText(den).width;
+      const startX = cx - (aw + dw + 1) / 2;
+      ctx.font = actFont;
+      ctx.fillStyle = actCol;
+      ctx.fillText(act, startX, y);
+      ctx.font = denFont;
+      ctx.fillStyle = '#64748b';
+      ctx.fillText(den, startX + aw + 1, y);
+    }
+
+    function drawCanvasPill(ctx, cx, y, act, den, cls) {
       const pal = cls === 'p-green' ? ['#dcfce7', '#a7f3d0', '#047857'] : (cls === 'p-amber' ? ['#fef3c7', '#fde68a', '#b45309'] : ['#fee2e2', '#fecaca', '#b91c1c']);
-      roundRect(ctx, cx - 38, y, 76, 28, 8, pal[0], pal[1]);
-      ctx.fillStyle = pal[2];
-      ctx.font = '900 13px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(txt, cx, y + 19);
+      roundRect(ctx, cx - 40, y, 80, 28, 8, pal[0], pal[1]);
+      drawSplitCenter(ctx, cx, y + 19, act, den, pal[2], '900 13.5px -apple-system, sans-serif', '700 10.5px -apple-system, sans-serif');
     }
 
     function roundRect(ctx, x, y, w, h, r, fill, stroke) {
@@ -2482,14 +2605,63 @@
       document.getElementById('setTargetFin').value = appData.settings.targetFinPen || 20;
       document.getElementById('setEmails').value = appData.settings.recipients || '';
 
+      renderSettingsExecList();
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function renderSettingsExecList() {
       document.getElementById('settingsExecList').innerHTML = alphaExecs().map((ex) => `
-        <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-bottom:6px;">
-          <input type="text" data-setex="${ex.id}" data-k="name" value="${ex.name}" style="padding:7px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;" />
-          <input type="number" data-setex="${ex.id}" data-k="carTarget" value="${ex.carTarget}" style="padding:7px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:700;" />
-          <input type="number" data-setex="${ex.id}" data-k="potTarget" value="${ex.potTarget}" style="padding:7px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:700;" />
+        <div style="display:grid;grid-template-columns:1.4fr 0.85fr 0.95fr 34px;gap:7px;margin-bottom:6px;align-items:center;">
+          <input type="text" data-setex="${ex.id}" data-k="name" value="${ex.name}" placeholder="Name" style="padding:7px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;" />
+          <input type="number" data-setex="${ex.id}" data-k="carTarget" value="${ex.carTarget}" placeholder="Cars" style="padding:7px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:700;" />
+          <input type="number" data-setex="${ex.id}" data-k="potTarget" value="${ex.potTarget}" placeholder="Pot £" style="padding:7px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:700;" />
+          <button type="button" onclick="removeExec('${ex.id}')" title="Remove exec" style="height:34px;border:none;border-radius:8px;background:#fee2e2;color:#dc2626;font-weight:900;cursor:pointer;">×</button>
         </div>
       `).join('');
-      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function addNewExec() {
+      const name = prompt('New Sales Exec full name:');
+      if (!name || !name.trim()) return;
+      const id = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + String(Date.now()).slice(-3);
+      appData.execs.push({ id, name: name.trim(), carTarget: 13, potTarget: 7800 });
+      ensureMonthWeek(appData.activeMonth, appData.activeWeek);
+      renderSettingsExecList();
+      showToast(`Added ${name.trim()} — click Save Settings to confirm`);
+    }
+
+    function removeExec(id) {
+      const ex = appData.execs.find((e) => e.id === id);
+      if (!ex) return;
+      if (!confirm(`Remove ${ex.name} from the board?`)) return;
+      appData.execs = appData.execs.filter((e) => e.id !== id);
+      renderSettingsExecList();
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.execs) || !parsed.months) {
+            showToast('Invalid backup file');
+            return;
+          }
+          if (!confirm('Restore this backup? Current board data will be replaced.')) return;
+          appData = parsed;
+          appData.schemaVersion = SCHEMA_VERSION;
+          saveState();
+          closeModal('settingsModal');
+          renderAll();
+          showToast('Backup restored & synced live');
+        } catch (err) {
+          showToast('Could not read backup file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     function saveSettings() {
@@ -2543,8 +2715,16 @@
     // Events
     function setScope(s) { ui.scope = s; renderAll(); }
     function setLayout(l) { ui.layout = l; renderAll(); }
-    function onMonthChange() { appData.activeMonth = document.getElementById('monthSelect').value; renderAll(); }
-    function onWeekChange() { appData.activeWeek = document.getElementById('weekSelect').value; renderAll(); }
+    function onMonthChange() {
+      appData.activeMonth = document.getElementById('monthSelect').value;
+      ensureMonthWeek(appData.activeMonth, appData.activeWeek);
+      renderAll();
+    }
+    function onWeekChange() {
+      appData.activeWeek = document.getElementById('weekSelect').value;
+      ensureMonthWeek(appData.activeMonth, appData.activeWeek);
+      renderAll();
+    }
     function toggleFlip(id) { ui.flipped[id] = !ui.flipped[id]; renderAll(); }
     function setManager(m) { appData.settings.manager = m; saveState(); renderAll(); showToast(`Switched to ${m}`); }
     function switchTab(t) {
