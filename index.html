@@ -532,6 +532,10 @@
       background: linear-gradient(180deg, #fffbeb 0%, #ffedd5 100%);
       border-color: #fdba74;
     }
+    .exec-card.rank-last {
+      background: linear-gradient(180deg, #fff5f5 0%, #fee2e2 100%);
+      border-color: #fca5a5;
+    }
     .exec-head {
       display: flex;
       align-items: center;
@@ -560,6 +564,7 @@
     .rank-1 .rank-box { background: #f59e0b; color: #fff; }
     .rank-2 .rank-box { background: #64748b; color: #fff; }
     .rank-3 .rank-box { background: #ea580c; color: #fff; }
+    .rank-last .rank-box { background: #dc2626; color: #fff; }
     .exec-name {
       font-size: 18px;
       font-weight: 900;
@@ -715,6 +720,7 @@
       color: #1e293b;
     }
     .rank-1 .chase-bar { background: rgba(245, 158, 11, 0.22); color: #78350f; }
+    .rank-last .chase-bar { background: rgba(220, 38, 38, 0.12); color: #991b1b; }
 
     /* Dark Navy Coaching Flip Face */
     .coach-card {
@@ -1953,8 +1959,9 @@
           ? `MTD: ${plural(r.mtdCars, 'Car', 'Cars')} • ${fmtMoney(r.mtdPot)}`
           : plural(r.renewals, 'Renewal', 'Renewals');
 
+        const isLast = i === rows.length - 1 && rows.length > 3;
         return `
-          <div class="exec-card rank-${rank}">
+          <div class="exec-card rank-${rank}${isLast ? ' rank-last' : ''}">
             <div class="exec-head">
               <div class="exec-left">
                 <div class="rank-box">#${rank}</div>
@@ -2411,8 +2418,9 @@
         ctx.textAlign = 'left';
       } else {
         rows.forEach((r, i) => {
-          const bg = i === 0 ? '#fef9c3' : (i === 1 ? '#f1f5f9' : (i === 2 ? '#ffedd5' : '#ffffff'));
-          const bd = i === 0 ? '#facc15' : (i === 1 ? '#cbd5e1' : (i === 2 ? '#fdba74' : '#e2e8f0'));
+          const isLast = i === rows.length - 1 && rows.length > 3;
+          const bg = i === 0 ? '#fef9c3' : (i === 1 ? '#f1f5f9' : (i === 2 ? '#ffedd5' : (isLast ? '#fee2e2' : '#ffffff')));
+          const bd = i === 0 ? '#facc15' : (i === 1 ? '#cbd5e1' : (i === 2 ? '#fdba74' : (isLast ? '#fca5a5' : '#e2e8f0')));
           roundRect(ctx, pad, y, W - pad * 2, 182, 16, bg, bd);
 
           ctx.fillStyle = '#0f172a';
@@ -2473,8 +2481,8 @@
             if (potDiff > 0) parts.push(`${fmtMoney(potDiff)} pot`);
             chaseTxt = `Chasing ${fName}: ${parts.length ? parts.join(' • ') + ' behind' : 'Level on cars'}`;
           }
-          roundRect(ctx, pad + 18, y + 144, W - pad * 2 - 36, 26, 8, i === 0 ? 'rgba(245,158,11,0.22)' : 'rgba(255,255,255,0.75)');
-          ctx.fillStyle = i === 0 ? '#78350f' : '#1e293b';
+          roundRect(ctx, pad + 18, y + 144, W - pad * 2 - 36, 26, 8, i === 0 ? 'rgba(245,158,11,0.22)' : (isLast ? 'rgba(220,38,38,0.12)' : 'rgba(255,255,255,0.75)'));
+          ctx.fillStyle = i === 0 ? '#78350f' : (isLast ? '#991b1b' : '#1e293b');
           ctx.font = '800 12px -apple-system, sans-serif';
           ctx.fillText(chaseTxt, pad + 28, y + 161);
 
