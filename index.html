@@ -966,7 +966,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 640px;
+      max-width: 780px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 20px;
@@ -1238,7 +1238,7 @@
   <div id="coachingModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <span class="modal-title">90-Day Conversion &amp; CitNOW Coaching</span>
+        <span class="modal-title">90-Day F&amp;I, Conversion &amp; CitNOW Coaching</span>
         <button class="close-btn" onclick="closeModal('coachingModal')">×</button>
       </div>
       <div id="coachingBody"></div>
@@ -1628,17 +1628,24 @@
     }
 
     function getCoachingInsights(r) {
+      const tgtPPU = appData.settings.targetPPU || 600;
+      const tgtFin = appData.settings.targetFinPen || 20;
+
       let win = 'Consistent Delivery';
-      if (r.pps >= 2.0) win = 'Strong Add-Ons';
-      else if (r.ppu >= appData.settings.targetPPU) win = 'Top F&I PPU';
+      if (r.ppu >= tgtPPU && r.pps >= 2.0) win = 'F&I & Add-On Leader';
+      else if (r.ppu >= tgtPPU) win = 'Strong F&I PPU';
+      else if (r.pps >= 2.0) win = 'Strong Add-Ons (2.0+)';
+      else if (r.finPen >= tgtFin + 10) win = 'Strong Finance Pen';
       else if (r.apptToSale >= 50) win = 'Clinical Closing';
       else if (r.pledgePct >= 100) win = 'Pledge Crusher';
 
       let work = 'On Track — Keep Going';
-      if (r.citnow < 75) work = 'CitNOW Video Volume';
-      else if (r.enqToAppt < 50) work = 'Enq → Appt Follow-Up';
+      if (r.ppu < tgtPPU) work = 'F&I PPU (Under Target)';
+      else if (r.pps < 1.7) work = 'Add-On Penetration (PPS)';
+      else if (r.finPen < tgtFin) work = 'Finance Penetration %';
       else if (r.apptToSale < 40) work = 'Appointment Closing';
-      else if (r.pps < 1.7) work = 'Add-On Penetration';
+      else if (r.enqToAppt < 50) work = 'Enq → Appt Follow-Up';
+      else if (r.citnow < 75) work = 'CitNOW Reminder';
       else if (r.toTarget > 2) work = 'Car Volume Pace';
       return { win, work };
     }
@@ -2556,40 +2563,45 @@
       window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
     }
 
-    // Coaching Modal
+    // Coaching Modal (F&I first, then conversion + CitNOW reminder)
     function openCoachingModal() {
       const ym = appData.activeMonth;
+      const tgtPPU = appData.settings.targetPPU || 600;
+      const tgtFin = appData.settings.targetFinPen || 20;
       document.getElementById('coachingBody').innerHTML = `
         <div class="table-card">
-          <table class="rich-table" style="min-width:520px;">
+          <table class="rich-table" style="min-width:740px;">
             <thead>
               <tr>
                 <th class="sticky-col">Exec</th>
-                <th>Window</th>
+                <th>PPU</th>
+                <th>PPS</th>
+                <th>Fin %</th>
                 <th>Enq→Appt</th>
                 <th>Appt→Deal</th>
-                <th>Enq→Deal</th>
                 <th>CitNOW</th>
               </tr>
             </thead>
             <tbody>
               ${alphaExecs().map((ex) => {
+                const a = aggregateExec(ex.id, '90d', ym, appData.activeWeek);
                 const c = get90dConv(ex.id, ym);
                 return `
                   <tr>
                     <td class="sticky-col"><strong>${ex.name}</strong></td>
-                    <td>${c.label}${c.fallback ? '*' : ''}</td>
-                    <td>${c.enqToAppt}%</td>
-                    <td>${c.apptToSale}%</td>
-                    <td>${c.enqToSale}%</td>
-                    <td class="${c.citnow >= 80 ? 'c-green' : 'c-amber'}">${c.citnow}%</td>
+                    <td class="${cClass(a.ppu, tgtPPU)}" style="font-weight:900;">${fmtMoney(a.ppu)}</td>
+                    <td class="${a.pps >= 1.7 ? 'c-green' : 'c-amber'}" style="font-weight:900;">${a.pps.toFixed(1)}</td>
+                    <td class="${a.finPen >= tgtFin ? 'c-green' : 'c-amber'}" style="font-weight:800;">${a.finPen}%</td>
+                    <td>${c.enqToAppt}%${c.fallback ? '*' : ''}</td>
+                    <td>${c.apptToSale}%${c.fallback ? '*' : ''}</td>
+                    <td style="color:#64748b;">${c.citnow}%</td>
                   </tr>
                 `;
               }).join('')}
             </tbody>
           </table>
         </div>
-        <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0;">* Fewer than 5 appointments logged — showing 50%/50% default benchmark.</p>
+        <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0;">Sorted alphabetically across the rolling 90-day window. * Fewer than 5 appointments logged — showing 50%/50% default benchmark.</p>
       `;
       document.getElementById('coachingModal').classList.add('open');
     }
