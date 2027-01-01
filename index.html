@@ -884,11 +884,112 @@
     .section-title { font-size: 16px; font-weight: 900; margin: 0 0 3px; color: var(--navy); }
     .section-sub { font-size: 12.5px; color: var(--muted); margin: 0; }
     .entry-row {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+    }
+    .entry-row.is-off {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      opacity: 0.55;
+    }
+    .entry-row.is-off .step-grid,
+    .entry-row.is-off .entry-bottom-grid {
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+    .work-toggle {
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .work-toggle.off {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #94a3b8;
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
       margin-bottom: 10px;
+    }
+    @media (min-width: 720px) {
+      .step-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .step-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 8px 9px;
+      text-align: center;
+    }
+    .step-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 7px;
+    }
+    .step-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      line-height: 1;
+      transition: transform 0.1s ease;
+    }
+    .step-btn:active { transform: scale(0.92); }
+    .step-btn.minus {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+    }
+    .step-btn.plus {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .step-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy);
+      min-width: 24px;
+      text-align: center;
+    }
+    .step-val.nonzero { color: var(--green); }
+    .entry-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .entry-bottom-grid { grid-template-columns: 1.4fr 1fr 1fr; }
     }
     .entry-row-head {
       display: flex;
@@ -954,6 +1055,46 @@
     .btn-sm      { padding: 7px 12px; font-size: 12px; }
     .btn-row     { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn-row > .btn { flex: 1; min-width: 120px; }
+    .send-summary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .send-summary-btn:active { transform: scale(0.985); }
+    .send-summary-btn.edit-mode {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
+    }
+    .send-summary-main {
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+    .send-summary-sub {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.92;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .sticky-save-wrap {
+      position: sticky;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 30;
+      margin-top: 14px;
+      padding-top: 4px;
+    }
 
     /* Modals */
     .modal-backdrop {
@@ -1155,13 +1296,19 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">Daily / Weekly Entry</h2>
-            <p class="section-sub">Sales execs locked in alphabetical order. Includes Finance Pen % and CitNOW Sent %.</p>
+            <p id="entryModeSub" class="section-sub">Tap + to add today's numbers on top of WTD totals, or switch to Edit Totals to fix a typo.</p>
           </div>
-          <button class="btn btn-primary" onclick="saveEntry()">Save Numbers</button>
+          <div class="seg-pill">
+            <button type="button" class="seg-btn active" id="btnEntryDaily" onclick="setEntryMode('daily')">Daily Add (+)</button>
+            <button type="button" class="seg-btn" id="btnEntryEdit" onclick="setEntryMode('edit')">Edit Totals</button>
+          </div>
         </div>
         <div id="entryList"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-          <button class="btn btn-primary" onclick="saveEntry()">Save Numbers</button>
+        <div class="sticky-save-wrap">
+          <button type="button" id="entrySendBtn" class="send-summary-btn" onclick="saveEntry()">
+            <span id="entrySendMain" class="send-summary-main">Send &amp; Save Entry</span>
+            <span id="entrySendSub" class="send-summary-sub">Tap + above to add today's numbers</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1425,6 +1572,9 @@
       layout: window.innerWidth >= 900 ? 'table' : 'cards',
       tab: 'board',
       flipped: {},
+      entryMode: 'daily',
+      dayOff: {},
+      entryDeltas: {},
       shareScope: 'month',
       shareLayout: 'cards',
       emailTone: 'normal',
@@ -2073,54 +2223,248 @@
       `;
     }
 
-    // + ENTRY (Alphabetical)
+    // + DAILY ENTRY (Alphabetical, + / - Steppers defaulting to 0, Working / Off toggle, Edit Totals, Live Send Summary)
+    function setEntryMode(mode) {
+      ui.entryMode = mode;
+      renderEntry();
+    }
+
+    function getDelta(exId) {
+      if (!ui.entryDeltas[exId]) {
+        ui.entryDeltas[exId] = { cars: 0, products: 0, enquiries: 0, appts: 0, renewals: 0, ro: 0, pot: 0 };
+      }
+      return ui.entryDeltas[exId];
+    }
+
+    function stepEntry(exId, key, diff) {
+      if (ui.dayOff[exId]) return;
+      const d = getDelta(exId);
+      d[key] = Math.max(0, (d[key] || 0) + diff);
+      const valEl = document.getElementById(`st_${exId}_${key}`);
+      if (valEl) {
+        valEl.textContent = d[key];
+        valEl.classList.toggle('nonzero', d[key] > 0);
+      }
+      updateEntrySendSummary();
+    }
+
+    function toggleDayOff(exId) {
+      ui.dayOff[exId] = !ui.dayOff[exId];
+      if (ui.dayOff[exId]) {
+        ui.entryDeltas[exId] = { cars: 0, products: 0, enquiries: 0, appts: 0, renewals: 0, ro: 0, pot: 0 };
+      }
+      renderEntry();
+    }
+
+    function updateEntrySendSummary() {
+      const btn = document.getElementById('entrySendBtn');
+      const mainEl = document.getElementById('entrySendMain');
+      const subEl = document.getElementById('entrySendSub');
+      if (!btn || !mainEl || !subEl) return;
+
+      const wk = appData.activeWeek;
+
+      if (ui.entryMode === 'edit') {
+        btn.classList.add('edit-mode');
+        let totCars = 0, totProd = 0, totPot = 0;
+        document.querySelectorAll('#entryList input[data-editex]').forEach((inp) => {
+          const k = inp.dataset.k;
+          const v = Number(inp.value || 0);
+          if (k === 'cars') totCars += v;
+          else if (k === 'products') totProd += v;
+          else if (k === 'pot') totPot += v;
+        });
+        mainEl.textContent = `Save Edited Wk ${wk} Totals`;
+        subEl.textContent = `Wk ${wk} Total: ${plural(totCars, 'Car', 'Cars')} • ${totProd} Prod • ${fmtMoney(totPot)} Pot`;
+        return;
+      }
+
+      btn.classList.remove('edit-mode');
+      let deals = 0, prod = 0, enq = 0, appts = 0, ren = 0, ro = 0, pot = 0, offCount = 0;
+      alphaExecs().forEach((ex) => {
+        if (ui.dayOff[ex.id]) { offCount++; return; }
+        const d = getDelta(ex.id);
+        const potInp = document.getElementById(`addPot_${ex.id}`);
+        const pVal = potInp ? Number(potInp.value || 0) : Number(d.pot || 0);
+        deals += Number(d.cars || 0);
+        prod += Number(d.products || 0);
+        enq += Number(d.enquiries || 0);
+        appts += Number(d.appts || 0);
+        ren += Number(d.renewals || 0);
+        ro += Number(d.ro || 0);
+        pot += pVal;
+      });
+
+      const parts = [];
+      if (deals > 0) parts.push(`+${plural(deals, 'Deal', 'Deals')}`);
+      if (prod > 0) parts.push(`+${prod} Prod`);
+      if (pot > 0) parts.push(`+${fmtMoney(pot)} Pot`);
+      if (appts > 0) parts.push(`+${appts} Appts`);
+      if (enq > 0) parts.push(`+${enq} Enq`);
+      if (ren > 0) parts.push(`+${ren} Ren`);
+      if (ro > 0) parts.push(`+${ro} RO`);
+      if (offCount > 0) parts.push(`${offCount} Off`);
+
+      if (parts.length > 0) {
+        mainEl.textContent = `Send & Save Wk ${wk} Entry`;
+        subEl.textContent = parts.join(' • ');
+      } else {
+        mainEl.textContent = `Send & Save Wk ${wk} Entry`;
+        subEl.textContent = '0 added so far — tap + above or update Fin % / CitNOW %';
+      }
+    }
+
     function renderEntry() {
       const ym = appData.activeMonth;
       const wk = appData.activeWeek;
       const wObj = ensureMonthWeek(ym, wk);
+
+      document.getElementById('btnEntryDaily').classList.toggle('active', ui.entryMode === 'daily');
+      document.getElementById('btnEntryEdit').classList.toggle('active', ui.entryMode === 'edit');
+      document.getElementById('entryModeSub').textContent = ui.entryMode === 'edit'
+        ? `Editing exact Week ${wk} totals directly — use this to fix any typo.`
+        : `Tap + to add today's numbers on top of Week ${wk} totals, or tap Working to mark an exec Day Off.`;
+
+      if (ui.entryMode === 'edit') {
+        document.getElementById('entryList').innerHTML = alphaExecs().map((ex) => {
+          const e = wObj.entries[ex.id];
+          return `
+            <div class="entry-row">
+              <div class="entry-row-head">
+                <span>${ex.name}</span>
+                <span style="font-size:11.5px;color:var(--muted);">Wk ${wk} Pledge: ${wObj.pledges[ex.id]?.cars || 0} cars</span>
+              </div>
+              <div class="inputs-grid entry-10">
+                <div class="field"><label>Cars</label><input type="number" min="0" data-editex="${ex.id}" data-k="cars" value="${e.cars}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>F&amp;I Pot £</label><input type="number" min="0" step="50" data-editex="${ex.id}" data-k="pot" value="${e.pot}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Prod</label><input type="number" min="0" data-editex="${ex.id}" data-k="products" value="${e.products}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Ren</label><input type="number" min="0" data-editex="${ex.id}" data-k="renewals" value="${e.renewals}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>ROs</label><input type="number" min="0" data-editex="${ex.id}" data-k="ro" value="${e.ro}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Appts</label><input type="number" min="0" data-editex="${ex.id}" data-k="appts" value="${e.appts}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Enq</label><input type="number" min="0" data-editex="${ex.id}" data-k="enquiries" value="${e.enquiries}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Deals</label><input type="number" min="0" data-editex="${ex.id}" data-k="deals" value="${e.deals ?? e.cars}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Fin %</label><input type="number" min="0" max="100" data-editex="${ex.id}" data-k="finPen" value="${e.finPen || 0}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>CitNOW %</label><input type="number" min="0" max="100" data-editex="${ex.id}" data-k="citnow" value="${e.citnow || 0}" oninput="updateEntrySendSummary()" /></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        updateEntrySendSummary();
+        return;
+      }
+
+      const steppers = [
+        { k: 'cars',      lbl: 'DEALS (+)' },
+        { k: 'products',  lbl: 'PRODUCTS (+)' },
+        { k: 'enquiries', lbl: 'ENQUIRIES (+)' },
+        { k: 'appts',     lbl: 'APPTS (+)' },
+        { k: 'renewals',  lbl: 'RENEWALS (+)' },
+        { k: 'ro',        lbl: 'ROs (+)' }
+      ];
+
       document.getElementById('entryList').innerHTML = alphaExecs().map((ex) => {
         const e = wObj.entries[ex.id];
+        const d = getDelta(ex.id);
+        const isOff = !!ui.dayOff[ex.id];
         return `
-          <div class="entry-row">
+          <div class="entry-row${isOff ? ' is-off' : ''}">
             <div class="entry-row-head">
-              <span>${ex.name}</span>
-              <span style="font-size:11.5px;color:var(--muted);">Wk ${wk} Pledge: ${wObj.pledges[ex.id]?.cars || 0} cars</span>
+              <div>
+                <div style="font-size:15.5px;font-weight:900;color:var(--navy);">${ex.name}</div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;">
+                  WTD: ${e.cars || 0} Deals • ${e.appts || 0} Appts • ${e.products || 0} Prod • ${fmtMoney(e.pot || 0)}
+                </div>
+              </div>
+              <button type="button" class="work-toggle${isOff ? ' off' : ''}" onclick="toggleDayOff('${ex.id}')">
+                ${isOff ? 'Day Off' : 'Working'}
+              </button>
             </div>
-            <div class="inputs-grid entry-10">
-              <div class="field"><label>Cars</label><input type="number" min="0" data-ex="${ex.id}" data-k="cars" value="${e.cars}" /></div>
-              <div class="field"><label>F&amp;I Pot £</label><input type="number" min="0" step="50" data-ex="${ex.id}" data-k="pot" value="${e.pot}" /></div>
-              <div class="field"><label>Prod</label><input type="number" min="0" data-ex="${ex.id}" data-k="products" value="${e.products}" /></div>
-              <div class="field"><label>Ren</label><input type="number" min="0" data-ex="${ex.id}" data-k="renewals" value="${e.renewals}" /></div>
-              <div class="field"><label>ROs</label><input type="number" min="0" data-ex="${ex.id}" data-k="ro" value="${e.ro}" /></div>
-              <div class="field"><label>Appts</label><input type="number" min="0" data-ex="${ex.id}" data-k="appts" value="${e.appts}" /></div>
-              <div class="field"><label>Enq</label><input type="number" min="0" data-ex="${ex.id}" data-k="enquiries" value="${e.enquiries}" /></div>
-              <div class="field"><label>Deals</label><input type="number" min="0" data-ex="${ex.id}" data-k="deals" value="${e.deals ?? e.cars}" /></div>
-              <div class="field"><label>Fin %</label><input type="number" min="0" max="100" data-ex="${ex.id}" data-k="finPen" value="${e.finPen || 0}" /></div>
-              <div class="field"><label>CitNOW %</label><input type="number" min="0" max="100" data-ex="${ex.id}" data-k="citnow" value="${e.citnow || 0}" /></div>
+
+            <div class="step-grid">
+              ${steppers.map((s) => `
+                <div class="step-box">
+                  <div class="step-lbl">${s.lbl}</div>
+                  <div class="step-ctrl">
+                    <button type="button" class="step-btn minus" onclick="stepEntry('${ex.id}','${s.k}',-1)">−</button>
+                    <span id="st_${ex.id}_${s.k}" class="step-val${(d[s.k] || 0) > 0 ? ' nonzero' : ''}">${d[s.k] || 0}</span>
+                    <button type="button" class="step-btn plus" onclick="stepEntry('${ex.id}','${s.k}',1)">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="entry-bottom-grid">
+              <div class="field">
+                <label>F&amp;I POT (£ ADD +)</label>
+                <input type="number" min="0" step="50" id="addPot_${ex.id}" value="${d.pot || 0}" oninput="getDelta('${ex.id}').pot=Number(this.value||0);updateEntrySendSummary();" />
+              </div>
+              <div class="field">
+                <label>FIN PEN % (WK)</label>
+                <input type="number" min="0" max="100" id="wkFin_${ex.id}" value="${e.finPen || 0}" />
+              </div>
+              <div class="field">
+                <label>CITNOW % (WK)</label>
+                <input type="number" min="0" max="100" id="wkCit_${ex.id}" value="${e.citnow || 0}" />
+              </div>
             </div>
           </div>
         `;
       }).join('');
+      updateEntrySendSummary();
     }
 
     function saveEntry() {
       const ym = appData.activeMonth;
       const wk = appData.activeWeek;
       const wObj = ensureMonthWeek(ym, wk);
-      let prevCars = 0, newCars = 0;
-      Object.values(wObj.entries).forEach((e) => prevCars += Number(e.cars || 0));
-      document.querySelectorAll('#entryList input').forEach((inp) => {
-        wObj.entries[inp.dataset.ex][inp.dataset.k] = Number(inp.value || 0);
-      });
-      Object.values(wObj.entries).forEach((e) => newCars += Number(e.cars || 0));
-      appData.todayDealsLogged = Math.max(0, newCars - prevCars);
       const now = new Date();
       const dayStr = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
       const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      appData.lastAdded = `${appData.settings.manager || 'Gareth'} • ${dayStr} ${timeStr}`;
+
+      if (ui.entryMode === 'edit') {
+        let prevCars = 0, newCars = 0;
+        Object.values(wObj.entries).forEach((e) => prevCars += Number(e.cars || 0));
+        document.querySelectorAll('#entryList input[data-editex]').forEach((inp) => {
+          wObj.entries[inp.dataset.editex][inp.dataset.k] = Number(inp.value || 0);
+        });
+        Object.values(wObj.entries).forEach((e) => newCars += Number(e.cars || 0));
+        appData.todayDealsLogged = Math.max(0, newCars - prevCars);
+        appData.lastAdded = `${appData.settings.manager || 'Gareth'} • ${dayStr} ${timeStr} (edited)`;
+        saveState();
+        renderAll();
+        showToast(`Week ${wk} totals updated & synced live`);
+        return;
+      }
+
+      let addedDeals = 0;
+      alphaExecs().forEach((ex) => {
+        if (ui.dayOff[ex.id]) return;
+        const e = wObj.entries[ex.id];
+        const d = getDelta(ex.id);
+        const addPot = Number(document.getElementById(`addPot_${ex.id}`)?.value || 0);
+        const wkFin = Number(document.getElementById(`wkFin_${ex.id}`)?.value || 0);
+        const wkCit = Number(document.getElementById(`wkCit_${ex.id}`)?.value || 0);
+
+        e.cars = Number(e.cars || 0) + Number(d.cars || 0);
+        e.deals = Number(e.deals ?? e.cars ?? 0) + Number(d.cars || 0);
+        e.products = Number(e.products || 0) + Number(d.products || 0);
+        e.enquiries = Number(e.enquiries || 0) + Number(d.enquiries || 0);
+        e.appts = Number(e.appts || 0) + Number(d.appts || 0);
+        e.renewals = Number(e.renewals || 0) + Number(d.renewals || 0);
+        e.ro = Number(e.ro || 0) + Number(d.ro || 0);
+        e.pot = Number(e.pot || 0) + addPot;
+        e.finPen = wkFin;
+        e.citnow = wkCit;
+
+        addedDeals += Number(d.cars || 0);
+        ui.entryDeltas[ex.id] = { cars: 0, products: 0, enquiries: 0, appts: 0, renewals: 0, ro: 0, pot: 0 };
+      });
+
+      appData.todayDealsLogged = addedDeals;
+      appData.lastAdded = `${appData.settings.manager || 'Gareth'} • ${dayStr} ${timeStr}${addedDeals > 0 ? ` (+${addedDeals} ${addedDeals === 1 ? 'deal' : 'deals'})` : ''}`;
       saveState();
       renderAll();
-      showToast('Numbers saved & synced live');
+      showToast(addedDeals > 0 ? `Added ${addedDeals} ${addedDeals === 1 ? 'deal' : 'deals'} & synced live` : 'Numbers saved & synced live');
     }
 
     // PLEDGES (Alphabetical + 90-day conversion guide)
