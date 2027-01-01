@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Oxford Sales Dashboard</title>
+  <meta name="description" content="Waylands Volvo Oxford — Sales Pledge & Performance Dashboard" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pledge" />
+  <meta property="og:title" content="Oxford Sales Dashboard" />
+  <meta property="og:description" content="Waylands Volvo Oxford — Live Sales Board" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --muted-light: #94a3b8;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --purple: #7c3aed;
+      --blue: #0284c7;
+      --wa: #16a34a;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Preview Banner */
+    .preview-banner {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .preview-banner button {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Top Navy Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      color: #fff;
+      padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .sync-dot.live { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+
+    .topbar-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .last-added {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mgr-pill {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35); }
+    .icon-btn.purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .icon-btn.slate { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #e2e8f0; }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(15,23,42,0.12);
+    }
+    .period-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .period-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* KPI & Spotlights Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .badge.red { background: var(--red-bg); color: var(--red); }
+    .badge.navy { background: #e2e8f0; color: var(--navy); }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .kpi-val .sub-denom {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted-light);
+      margin-left: 2px;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+    .kpi-sub strong { color: var(--navy); }
+    .pace-green { color: var(--green); font-weight: 800; }
+    .pace-amber { color: var(--amber); font-weight: 800; }
+    .pace-red { color: var(--red); font-weight: 800; }
+
+    /* Spotlight Cards */
+    .spotlight-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border: none;
+    }
+    .spotlight-card .kpi-label { color: #fcd34d; }
+    .spotlight-card .kpi-val { color: #fff; font-size: 17px; }
+    .spotlight-card .kpi-sub { color: #cbd5e1; font-size: 11.5px; }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1120px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Exec Card */
+    .exec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exec-card.rank-1 { border-color: #f59e0b; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14); }
+    .exec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exec-id {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .rank-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rank-1 .rank-badge { background: #fef3c7; color: #b45309; }
+    .rank-2 .rank-badge { background: #e2e8f0; color: #334155; }
+    .rank-3 .rank-badge { background: #ffedd5; color: #c2410c; }
+    .exec-name-wrap { min-width: 0; }
+    .exec-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .exec-sublabel {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .exec-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .flip-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .flip-btn:hover { background: #e2e8f0; }
+
+    /* 4 Metric Tiles */
+    .tiles-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .tile-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .tile-val {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .tile-val .pledge-denom {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-left: 1px;
+    }
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+    .c-red { color: var(--red); }
+    .c-navy { color: var(--navy); }
+
+    /* Secondary Metrics Row */
+    .sub-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .sub-metrics strong { color: var(--navy); font-weight: 800; }
+
+    /* Chase Strip */
+    .chase-strip {
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      color: #1e3a8a;
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .chase-strip.leader {
+      background: #fefce8;
+      border-color: #fef08a;
+      color: #854d0e;
+    }
+
+    /* Coaching Flip Face */
+    .coach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .coach-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .coach-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .coach-pct {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .coach-bench {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Table View with Sticky Name Column */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.board-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      min-width: 760px;
+    }
+    table.board-table th, table.board-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    table.board-table th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    table.board-table th.sticky-col,
+    table.board-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      text-align: left;
+      z-index: 3;
+      background: #fff;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05);
+    }
+    table.board-table th.sticky-col {
+      background: #f8fafc;
+      z-index: 4;
+    }
+    table.board-table tr:last-child td { border-bottom: none; }
+    .tbl-act { font-weight: 900; }
+    .tbl-plg { font-size: 11px; font-weight: 600; color: #94a3b8; margin-left: 1px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+      z-index: 45;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 16px;
+      border-radius: 10px;
+    }
+    .nav-item.active { color: var(--navy); background: #f1f5f9; }
+
+    /* Entry & Pledges Forms */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--navy);
+    }
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .entry-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      background: #f8fafc;
+    }
+    .entry-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    @media (min-width: 820px) {
+      .inputs-grid { grid-template-columns: repeat(8, 1fr); }
+      .inputs-grid.pledge-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .field input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(15,23,42,0.1); }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+    .btn-danger { background: var(--red-bg); color: var(--red); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 680px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 16px; font-weight: 900; color: var(--navy); }
+    .close-btn {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preview-img-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 8px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .preview-img-box img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .email-textarea {
+      width: 100%;
+      min-height: 112px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--navy);
+      resize: vertical;
+      margin: 8px 0;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-row > .btn { flex: 1; min-width: 120px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Preview Banner (only when triggered from Settings Preview, NEVER on real ?view=team) -->
+  <div id="previewBanner" class="preview-banner hidden">
+    <span>Previewing Sales Exec View (Cards Only)</span>
+    <button onclick="exitTeamPreview()">Exit Preview</button>
+  </div>
+
+  <!-- Top Navy Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row1">
+        <div class="brand">
+          <div class="brand-logo" aria-label="Waylands">
+            <!-- Waylands Geometric Mark -->
+            <svg width="20" height="20" viewBox="0 0 100 100" fill="none">
+              <path d="M53 8L88 68L73 92H57L70 69L44 24L53 8Z" fill="#ffffff"/>
+              <path d="M36 37L54 68L40 92H22L12 74L36 37Z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">SALES PLEDGE OXFORD</span>
+            <span class="brand-sub">2027 TRACKER</span>
+          </div>
+        </div>
+        <div id="syncPill" class="sync-pill" title="Cloud Sync Status">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncLabel">Local</span>
+        </div>
+      </div>
+
+      <div class="topbar-row2">
+        <div class="meta-left">
+          <span id="lastAddedText" class="last-added">Last added: Today</span>
+          <button id="mgrPill" class="mgr-pill" onclick="toggleManager()">Gareth</button>
+        </div>
+        <div id="headerActions" class="header-actions">
+          <!-- Unified Share / Snapshot Hub (Gold) -->
+          <button class="icon-btn gold" onclick="openShareHub()" title="Share Board (WhatsApp, Outlook & PNG)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <!-- Coaching Summary (Purple) -->
+          <button class="icon-btn purple" onclick="openCoachingModal()" title="Team Coaching Summary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+            </svg>
+          </button>
+          <!-- Settings Gear (Slate) -->
+          <button class="icon-btn slate" onclick="openSettingsAuth()" title="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: BOARD -->
+    <section id="tabBoard">
+      <div class="controls-bar">
+        <div class="seg-group">
+          <button class="seg-btn" id="btnScopeWeek" onclick="setScope('week')">Week</button>
+          <button class="seg-btn" id="btnScopeMonth" onclick="setScope('month')">Month</button>
+          <button class="seg-btn" id="btnScope90d" onclick="setScope('90d')">90d</button>
+        </div>
+        <div class="period-nav">
+          <select id="monthSelect" class="period-select" onchange="onMonthChange()"></select>
+          <select id="weekSelect" class="period-select" onchange="onWeekChange()"></select>
+        </div>
+        <div id="layoutToggleGroup" class="seg-group">
+          <button class="seg-btn" id="btnLayoutCards" onclick="setLayout('cards')">Cards</button>
+          <button class="seg-btn" id="btnLayoutTable" onclick="setLayout('table')">Table</button>
+        </div>
+      </div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div id="boardCards" class="cards-grid"></div>
+      <div id="boardTableWrap" class="table-wrap hidden"></div>
+    </section>
+
+    <!-- TAB 2: DAILY ENTRY (Alphabetical) -->
+    <section id="tabEntry" class="hidden">
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 class="section-title">Daily / Weekly Entry</h2>
+            <p class="section-sub">Sales execs locked in alphabetical order for fast data entry.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="entryMonthSelect" class="period-select" onchange="renderEntry()"></select>
+            <select id="entryWeekSelect" class="period-select" onchange="renderEntry()"></select>
+          </div>
+        </div>
+        <div id="entryList"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button class="btn btn-primary" onclick="saveEntry()">Save Numbers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLEDGES (Alphabetical + 90-Day Conversion Calculator) -->
+    <section id="tabPledges" class="hidden">
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 class="section-title">Weekly Pledges</h2>
+            <p class="section-sub">Alphabetical order. Recommended Appointments & Enquiries use each exec's rolling 90-day conversion rate.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="pledgeMonthSelect" class="period-select" onchange="renderPledges()"></select>
+            <select id="pledgeWeekSelect" class="period-select" onchange="renderPledges()"></select>
+          </div>
+        </div>
+        <div id="pledgeList"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button class="btn btn-primary" onclick="savePledges()">Save Pledges</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav (Hidden on ?view=team) -->
+  <nav id="bottomNav" class="bottom-nav">
+    <button class="nav-item active" id="navBoard" onclick="switchTab('board')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Board
+    </button>
+    <button class="nav-item" id="navEntry" onclick="switchTab('entry')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Entry
+    </button>
+    <button class="nav-item" id="navPledges" onclick="switchTab('pledges')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      Pledges
+    </button>
+  </nav>
+
+  <!-- UNIFIED SHARE HUB MODAL -->
+  <div id="shareModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="shareModalTitle" class="modal-title">Week 4 • Cards</span>
+        <button class="close-btn" onclick="closeModal('shareModal')">×</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <div class="seg-group">
+          <button class="seg-btn" id="shScopeWeek" onclick="setShareScope('week')">Week</button>
+          <button class="seg-btn" id="shScopeMonth" onclick="setShareScope('month')">Month</button>
+          <button class="seg-btn" id="shScope90d" onclick="setShareScope('90d')">90d</button>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn" id="shLayoutCards" onclick="setShareLayout('cards')">Cards</button>
+          <button class="seg-btn" id="shLayoutTable" onclick="setShareLayout('table')">Table</button>
+        </div>
+      </div>
+
+      <div class="preview-img-box">
+        <img id="sharePreviewImg" alt="Board Preview" />
+      </div>
+
+      <!-- Quick WhatsApp + Save/Copy PNG -->
+      <div class="btn-row" style="margin-bottom:14px;">
+        <button class="btn btn-green" onclick="shareWhatsAppPNG()">WhatsApp PNG</button>
+        <button id="btnCopyImgTop" class="btn btn-outline" onclick="copyBoardPNG()">Copy Board Image</button>
+        <button class="btn btn-outline" onclick="downloadBoardPNG()">Save Image</button>
+      </div>
+
+      <!-- Outlook Section -->
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span style="font-size:13px;font-weight:800;color:var(--navy);">Outlook Update</span>
+          <div class="seg-group">
+            <button class="seg-btn" id="btnDayNormal" onclick="setEmailTone('normal')">Normal Day</button>
+            <button class="seg-btn" id="btnDayQuiet" onclick="setEmailTone('quiet')">Quiet Day</button>
+          </div>
+        </div>
+        <textarea id="outlookMsgBox" class="email-textarea"></textarea>
+        <div class="btn-row" id="outlookBtnsDesktop">
+          <button class="btn btn-primary" onclick="copyOutlookText()">Copy Text</button>
+          <button class="btn btn-blue" onclick="copyBoardPNG()">Copy Board Image</button>
+          <button class="btn btn-outline" onclick="openNewOutlookEmail()">New Outlook Email</button>
+        </div>
+        <div class="btn-row hidden" id="outlookBtnsMobile">
+          <button class="btn btn-primary" onclick="copyOutlookText()">Copy Text</button>
+          <button class="btn btn-outline" onclick="downloadBoardPNG()">Save Image</button>
+          <button class="btn btn-blue" onclick="shareNativePNG()">Share Image</button>
+        </div>
+        <div id="winVHint" style="font-size:11px;color:var(--muted);margin-top:7px;">
+          Tip for Reply All threads: click <strong>Copy Text</strong>, then <strong>Copy Board Image</strong>, and use <strong>Win + V</strong> in Outlook.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COACHING MODAL -->
+  <div id="coachingModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">90-Day Conversion Coaching</span>
+        <button class="close-btn" onclick="closeModal('coachingModal')">×</button>
+      </div>
+      <div id="coachingBody"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">Manager Settings</span>
+        <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <div class="field">
+          <label>Site Monthly Car Target</label>
+          <input type="number" id="setSiteCars" />
+        </div>
+        <div class="field">
+          <label>Site Monthly F&amp;I Pot Target (£)</label>
+          <input type="number" id="setSitePot" />
+        </div>
+        <div class="field">
+          <label>Site Monthly Renewals Target</label>
+          <input type="number" id="setSiteRenewals" />
+        </div>
+        <div class="field">
+          <label>Target PPU (£)</label>
+          <input type="number" id="setTargetPPU" />
+        </div>
+        <div class="field" style="grid-column:span 2;">
+          <label>Outlook Recipients (comma separated)</label>
+          <input type="text" id="setEmails" placeholder="sales@waylands.co.uk" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">Sales Execs (Alphabetical) — Monthly Targets</div>
+        <div id="settingsExecList"></div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        <button class="btn btn-outline" onclick="copyTeamLink()">Copy Team Link</button>
+        <button class="btn btn-gold" onclick="enterTeamPreview()">Preview Team View</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
+        <button class="btn btn-danger btn-sm" onclick="startJan2027Fresh()">Start Jan 2027 Fresh</button>
+        <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Download Backup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <canvas id="exportCanvas" class="hidden"></canvas>
+
+  <!-- Firebase Compat SDK (for Live Multi-Device Sync) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // FIREBASE LIVE SYNC CONFIG
+    // Paste your Firebase web app config values below when setting up Firebase.
+    // Leave as "" to run locally on this device.
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBS5JvaznWr7EraW1c8igp3CucQEUfFFhQ",
+  authDomain: "oxford-pledge-2027.firebaseapp.com",
+  projectId: "oxford-pledge-2027",
+  storageBucket: "oxford-pledge-2027.firebasestorage.app",
+  messagingSenderId: "67069360373",
+  appId: "1:67069360373:web:7c352a6594da90cfc42dbc"
+    };
+
+    const STORAGE_KEY = 'waylands_oxford_pledge_v2027';
+    const MANAGER_PIN = '2027';
+    const DOC_PATH = { col: 'dashboards', id: 'oxford-pledge-2027' };
+
+    const MONTH_LABELS = {
+      '2026-10': 'Oct 2026',
+      '2026-11': 'Nov 2026',
+      '2026-12': 'Dec 2026',
+      '2027-01': 'Jan 2027',
+      '2027-02': 'Feb 2027',
+      '2027-03': 'Mar 2027',
+      '2027-04': 'Apr 2027',
+      '2027-05': 'May 2027',
+      '2027-06': 'Jun 2027',
+      '2027-07': 'Jul 2027',
+      '2027-08': 'Aug 2027',
+      '2027-09': 'Sep 2027',
+      '2027-10': 'Oct 2027',
+      '2027-11': 'Nov 2027',
+      '2027-12': 'Dec 2027'
+    };
+
+    function getDaysInMonth(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      return new Date(y, m, 0).getDate();
+    }
+
+    function getElapsedDays(ym) {
+      const now = new Date();
+      const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const total = getDaysInMonth(ym);
+      if (ym === curYM) return Math.max(1, now.getDate());
+      if (ym < curYM) return total;
+      return 1;
+    }
+
+    // Build realistic 3-month Oct–Dec 2026 demo dataset
+    function buildDemoData() {
+      const execs = [
+        { id: 'artur', name: 'Artur', carTarget: 14, potTarget: 8400 },
+        { id: 'ben', name: 'Ben', carTarget: 12, potTarget: 7200 },
+        { id: 'chloe', name: 'Chloe', carTarget: 13, potTarget: 7800 },
+        { id: 'mia', name: 'Mia', carTarget: 14, potTarget: 8400 },
+        { id: 'nabeel', name: 'Nabeel', carTarget: 13, potTarget: 7800 },
+        { id: 'nick', name: 'Nick', carTarget: 12, potTarget: 7200 },
+        { id: 'tim', name: 'Tim', carTarget: 14, potTarget: 8400 },
+        { id: 'tom', name: 'Tom', carTarget: 12, potTarget: 7200 }
+      ];
+
+      const profiles = {
+        artur:  { c: [4,3,4,4], p: [3,3,4,4], pot: [2400,1900,2600,2500], prod: [8,6,9,8], ren: [1,1,2,1], ro: [2,1,2,2], ap: [7,6,7,6], enq: [13,11,13,12] },
+        ben:    { c: [2,3,2,3], p: [3,3,3,3], pot: [1100,1750,1200,1850], prod: [4,5,4,6], ren: [1,0,1,1], ro: [1,2,1,1], ap: [5,6,5,6], enq: [11,12,10,12] },
+        chloe:  { c: [3,4,3,3], p: [3,3,3,3], pot: [1950,2500,1800,2100], prod: [7,8,6,7], ren: [1,2,1,1], ro: [1,2,1,2], ap: [6,7,6,5], enq: [11,13,11,10] },
+        mia:    { c: [4,4,3,5], p: [4,4,3,4], pot: [2650,2400,2050,3100], prod: [9,8,7,11], ren: [2,1,1,2], ro: [2,2,1,3], ap: [7,7,6,8], enq: [12,12,11,13] },
+        nabeel: { c: [3,3,4,3], p: [3,3,3,4], pot: [1850,1900,2350,1950], prod: [6,6,8,6], ren: [1,1,2,1], ro: [1,1,2,1], ap: [6,6,7,6], enq: [12,11,13,12] },
+        nick:   { c: [2,2,3,2], p: [3,3,3,3], pot: [1050,1200,1700,1150], prod: [4,4,6,4], ren: [0,1,1,0], ro: [1,1,1,1], ap: [6,5,6,5], enq: [13,11,12,11] },
+        tim:    { c: [4,3,4,4], p: [4,3,4,4], pot: [2500,1950,2550,2600], prod: [8,6,9,9], ren: [1,1,2,2], ro: [2,1,3,2], ap: [7,6,7,7], enq: [13,11,13,12] },
+        tom:    { c: [3,2,3,3], p: [3,3,3,3], pot: [1700,1300,1850,1900], prod: [6,4,6,6], ren: [1,0,1,1], ro: [1,1,2,1], ap: [6,5,6,6], enq: [12,10,11,12] }
+      };
+
+      const months = {};
+      ['2026-10', '2026-11', '2026-12'].forEach((ym, mi) => {
+        const mult = mi === 0 ? 0.92 : (mi === 1 ? 1.0 : 1.04);
+        months[ym] = { weeks: {} };
+        [1, 2, 3, 4].forEach((w, wi) => {
+          const entries = {};
+          const pledges = {};
+          execs.forEach((ex) => {
+            const pr = profiles[ex.id];
+            const cars = Math.max(1, Math.round(pr.c[wi] * mult));
+            const pCars = pr.p[wi];
+            const pot = Math.round((pr.pot[wi] * mult) / 50) * 50;
+            const products = Math.max(1, Math.round(pr.prod[wi] * mult));
+            const renewals = pr.ren[wi];
+            const ro = pr.ro[wi];
+            const appts = Math.max(cars + 1, pr.ap[wi]);
+            const enquiries = Math.max(appts + 2, pr.enq[wi]);
+            entries[ex.id] = { cars, pot, products, renewals, ro, appts, enquiries, deals: cars };
+            pledges[ex.id] = { cars: pCars, pot: pCars * 600, products: pCars * 2, appts: Math.ceil(pCars / 0.55), enquiries: Math.ceil(pCars / 0.28) };
+          });
+          months[ym].weeks[String(w)] = { entries, pledges };
+        });
+      });
+
+      return {
+        settings: {
+          siteCarTarget: 104,
+          sitePotTarget: 62400,
+          siteRenewalsTarget: 28,
+          targetPPU: 600,
+          recipients: 'oxford.sales@waylands.co.uk',
+          manager: 'Gareth'
+        },
+        execs,
+        months,
+        activeMonth: '2026-12',
+        activeWeek: '4',
+        lastAdded: 'Dec 2026 • Wk 4',
+        todayDealsLogged: 4,
+        updatedAt: Date.now()
+      };
+    }
+
+    // State
+    let appData = null;
+    let ui = {
+      scope: 'week', // 'week' | 'month' | '90d'
+      layout: window.innerWidth >= 900 ? 'table' : 'cards',
+      tab: 'board',
+      flipped: {},
+      shareScope: 'week',
+      shareLayout: 'cards',
+      emailTone: 'normal',
+      teamMode: new URLSearchParams(window.location.search).get('view') === 'team',
+      previewMode: false
+    };
+
+    let db = null;
+    let isRemoteSyncing = false;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return buildDemoData();
+    }
+
+    function saveState(skipCloud) {
+      appData.updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      if (db && !skipCloud) {
+        db.collection(DOC_PATH.col).doc(DOC_PATH.id).set(appData).catch((err) => {
+          console.warn('Firestore save failed:', err);
+        });
+      }
+    }
+
+    function initFirebase() {
+      if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) {
+        updateSyncUI(false, 'Local');
+        return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+        updateSyncUI(true, 'Live');
+        db.collection(DOC_PATH.col).doc(DOC_PATH.id).onSnapshot((doc) => {
+          if (doc.exists) {
+            const remote = doc.data();
+            if (!appData || (remote.updatedAt && remote.updatedAt >= (appData.updatedAt || 0))) {
+              isRemoteSyncing = true;
+              appData = remote;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+              renderAll();
+              isRemoteSyncing = false;
+            }
+          } else if (appData) {
+            db.collection(DOC_PATH.col).doc(DOC_PATH.id).set(appData).catch(() => {});
+          }
+        }, () => {
+          updateSyncUI(false, 'Offline');
+        });
+      } catch (e) {
+        updateSyncUI(false, 'Local');
+      }
+    }
+
+    function updateSyncUI(live, label) {
+      const dot = document.getElementById('syncDot');
+      const lbl = document.getElementById('syncLabel');
+      dot.className = 'sync-dot' + (live ? ' live' : '');
+      lbl.textContent = label;
+    }
+
+    // Helpers
+    function isExecLocked() { return ui.teamMode || ui.previewMode; }
+    function alphaExecs() { return [...appData.execs].sort((a, b) => a.name.localeCompare(b.name)); }
+    function fmtMoney(n) { return '£' + Math.round(n || 0).toLocaleString('en-GB'); }
+    function fmtK(n) { return '£' + ((n || 0) / 1000).toFixed(1) + 'k'; }
+    function pct(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; }
+    function colorClass(a, t) {
+      if (!t || t <= 0) return 'c-navy';
+      const r = a / t;
+      if (r >= 1) return 'c-green';
+      if (r >= 0.7) return 'c-amber';
+      return 'c-red';
+    }
+    function badgeClass(a, t) {
+      if (!t || t <= 0) return 'navy';
+      const r = a / t;
+      if (r >= 1) return 'green';
+      if (r >= 0.7) return 'amber';
+      return 'red';
+    }
+
+    function ensureMonthWeek(ym, wk) {
+      if (!appData.months[ym]) appData.months[ym] = { weeks: {} };
+      if (!appData.months[ym].weeks[wk]) appData.months[ym].weeks[wk] = { entries: {}, pledges: {} };
+      const wObj = appData.months[ym].weeks[wk];
+      appData.execs.forEach((ex) => {
+        if (!wObj.entries[ex.id]) wObj.entries[ex.id] = { cars: 0, pot: 0, products: 0, renewals: 0, ro: 0, appts: 0, enquiries: 0, deals: 0 };
+        if (!wObj.pledges[ex.id]) wObj.pledges[ex.id] = { cars: 0, pot: 0, products: 0, appts: 0, enquiries: 0 };
+      });
+      return wObj;
+    }
+
+    function getRollingMonths(ym, count = 3) {
+      const keys = Object.keys(appData.months).sort();
+      const idx = keys.indexOf(ym);
+      if (idx === -1) return [ym];
+      return keys.slice(Math.max(0, idx - (count - 1)), idx + 1);
+    }
+
+    function aggregateExec(exId, scope, ym, wk) {
+      const res = { cars: 0, pot: 0, products: 0, renewals: 0, ro: 0, appts: 0, enquiries: 0, deals: 0, pCars: 0, pPot: 0, pProducts: 0, monthsCount: 1 };
+      const addWeek = (mKey, wKey) => {
+        const wObj = appData.months[mKey]?.weeks?.[wKey];
+        if (!wObj) return;
+        const e = wObj.entries?.[exId] || {};
+        const p = wObj.pledges?.[exId] || {};
+        res.cars += Number(e.cars || 0);
+        res.pot += Number(e.pot || 0);
+        res.products += Number(e.products || 0);
+        res.renewals += Number(e.renewals || 0);
+        res.ro += Number(e.ro || 0);
+        res.appts += Number(e.appts || 0);
+        res.enquiries += Number(e.enquiries || 0);
+        res.deals += Number(e.deals ?? e.cars ?? 0);
+        res.pCars += Number(p.cars || 0);
+        res.pPot += Number(p.pot || 0);
+        res.pProducts += Number(p.products || 0);
+      };
+
+      if (scope === 'week') {
+        addWeek(ym, wk);
+      } else if (scope === 'month') {
+        const wks = Object.keys(appData.months[ym]?.weeks || {});
+        wks.forEach((wKey) => addWeek(ym, wKey));
+      } else {
+        const mList = getRollingMonths(ym, 3);
+        res.monthsCount = mList.length;
+        mList.forEach((mKey) => {
+          Object.keys(appData.months[mKey]?.weeks || {}).forEach((wKey) => addWeek(mKey, wKey));
+        });
+      }
+      res.ppu = res.cars > 0 ? Math.round(res.pot / res.cars) : 0;
+      res.pps = res.cars > 0 ? +(res.products / res.cars).toFixed(2) : 0;
+      res.enqToAppt = res.enquiries > 0 ? Math.round((res.appts / res.enquiries) * 100) : 0;
+      res.apptToSale = res.appts > 0 ? Math.round((res.cars / res.appts) * 100) : 0;
+      res.enqToSale = res.enquiries > 0 ? Math.round((res.cars / res.enquiries) * 100) : 0;
+      return res;
+    }
+
+    function get90dConv(exId, ym) {
+      const agg = aggregateExec(exId, '90d', ym, appData.activeWeek);
+      const label = `${agg.monthsCount * 30}d`;
+      if (agg.appts < 5) {
+        return { enqToAppt: 50, apptToSale: 50, enqToSale: 25, label, fallback: true };
+      }
+      return {
+        enqToAppt: agg.enqToAppt || 50,
+        apptToSale: agg.apptToSale || 50,
+        enqToSale: agg.enqToSale || 25,
+        label,
+        fallback: false
+      };
+    }
+
+    function getRankedBoard(scope, ym, wk) {
+      const rows = appData.execs.map((ex) => {
+        const s = aggregateExec(ex.id, scope, ym, wk);
+        const conv90 = get90dConv(ex.id, ym);
+        const carTgt = scope === 'week' ? s.pCars : (scope === 'month' ? ex.carTarget : ex.carTarget * s.monthsCount);
+        const potTgt = scope === 'week' ? s.pPot : (scope === 'month' ? ex.potTarget : ex.potTarget * s.monthsCount);
+        const carPct = pct(s.cars, carTgt);
+        const potPct = pct(s.pot, potTgt);
+        const blended = (carPct + potPct) / 2;
+        const pledgePct = pct(s.cars, s.pCars);
+        return { ...ex, ...s, conv90, carTgt, potTgt, carPct, potPct, blended, pledgePct };
+      });
+
+      rows.sort((a, b) => {
+        if (scope === 'week') {
+          if (b.cars !== a.cars) return b.cars - a.cars;
+          if (b.products !== a.products) return b.products - a.products;
+          return b.pot - a.pot;
+        }
+        if (b.blended !== a.blended) return b.blended - a.blended;
+        if (b.cars !== a.cars) return b.cars - a.cars;
+        return b.pot - a.pot;
+      });
+      return rows;
+    }
+
+    function getPeriodSubtitle(scope, ym, wk) {
+      const mLabel = MONTH_LABELS[ym] || ym;
+      if (scope === 'week') return `Week ${wk} • ${mLabel}`;
+      if (scope === 'month') return `Month to Date • ${mLabel}`;
+      const mList = getRollingMonths(ym, 3);
+      const first = (MONTH_LABELS[mList[0]] || mList[0]).split(' ')[0];
+      const last = MONTH_LABELS[mList[mList.length - 1]] || mList[mList.length - 1];
+      return `90-Day Form • ${first}–${last}`;
+    }
+
+    // Rendering
+    function renderAll() {
+      applyLockMode();
+      populateSelectors();
+      document.getElementById('lastAddedText').textContent = `Last added: ${appData.lastAdded || 'Today'}`;
+      document.getElementById('mgrPill').textContent = appData.settings.manager || 'Gareth';
+
+      document.getElementById('btnScopeWeek').classList.toggle('active', ui.scope === 'week');
+      document.getElementById('btnScopeMonth').classList.toggle('active', ui.scope === 'month');
+      document.getElementById('btnScope90d').classList.toggle('active', ui.scope === '90d');
+
+      const activeLayout = isExecLocked() ? 'cards' : ui.layout;
+      document.getElementById('btnLayoutCards').classList.toggle('active', activeLayout === 'cards');
+      document.getElementById('btnLayoutTable').classList.toggle('active', activeLayout === 'table');
+      document.getElementById('weekSelect').classList.toggle('hidden', ui.scope !== 'week');
+
+      renderBoard(activeLayout);
+      if (ui.tab === 'entry') renderEntry();
+      if (ui.tab === 'pledges') renderPledges();
+    }
+
+    function applyLockMode() {
+      const locked = isExecLocked();
+      document.getElementById('previewBanner').classList.toggle('hidden', !ui.previewMode);
+      document.getElementById('headerActions').classList.toggle('hidden', locked);
+      document.getElementById('mgrPill').classList.toggle('hidden', locked);
+      document.getElementById('layoutToggleGroup').classList.toggle('hidden', locked);
+      document.getElementById('bottomNav').classList.toggle('hidden', locked);
+      if (locked && ui.tab !== 'board') switchTab('board');
+    }
+
+    function populateSelectors() {
+      const mKeys = Object.keys(appData.months).sort();
+      ['monthSelect', 'entryMonthSelect', 'pledgeMonthSelect'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value || appData.activeMonth;
+        el.innerHTML = mKeys.map((k) => `<option value="${k}">${MONTH_LABELS[k] || k}</option>`).join('');
+        el.value = mKeys.includes(prev) ? prev : appData.activeMonth;
+      });
+      ['weekSelect', 'entryWeekSelect', 'pledgeWeekSelect'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value || appData.activeWeek;
+        el.innerHTML = ['1', '2', '3', '4', '5'].map((w) => `<option value="${w}">Week ${w}</option>`).join('');
+        el.value = prev || '4';
+      });
+    }
+
+    function renderBoard(activeLayout) {
+      const ym = appData.activeMonth;
+      const wk = appData.activeWeek;
+      const rows = getRankedBoard(ui.scope, ym, wk);
+
+      const totCars = rows.reduce((a, r) => a + r.cars, 0);
+      const totPot = rows.reduce((a, r) => a + r.pot, 0);
+      const totRen = rows.reduce((a, r) => a + r.renewals, 0);
+      const totPCars = rows.reduce((a, r) => a + r.pCars, 0);
+      const mCount = rows[0]?.monthsCount || 1;
+
+      const siteCarTgt = ui.scope === 'week' ? totPCars : (ui.scope === 'month' ? appData.settings.siteCarTarget : appData.settings.siteCarTarget * mCount);
+      const sitePotTgt = ui.scope === 'week' ? (totPCars * appData.settings.targetPPU) : (ui.scope === 'month' ? appData.settings.sitePotTarget : appData.settings.sitePotTarget * mCount);
+      const siteRenTgt = ui.scope === 'week' ? Math.round(appData.settings.siteRenewalsTarget / 4) : (ui.scope === 'month' ? appData.settings.siteRenewalsTarget : appData.settings.siteRenewalsTarget * mCount);
+
+      // Daily Run Rate (exact calendar days of month)
+      const totalDays = ui.scope === '90d'
+        ? getRollingMonths(ym, 3).reduce((s, m) => s + getDaysInMonth(m), 0)
+        : getDaysInMonth(ym);
+      const elapsedDays = ui.scope === '90d'
+        ? getRollingMonths(ym, 3).reduce((s, m) => s + getElapsedDays(m), 0)
+        : (ui.scope === 'week' ? 7 : getElapsedDays(ym));
+      const dailyActual = Math.round(totPot / Math.max(1, elapsedDays));
+      const dailyTarget = Math.round(sitePotTgt / Math.max(1, ui.scope === 'week' ? 7 : totalDays));
+      const remDays = Math.max(1, totalDays - elapsedDays);
+      const needPerDay = Math.max(0, Math.round((sitePotTgt - totPot) / remDays));
+      const paceCls = dailyActual >= dailyTarget ? 'pace-green' : (dailyActual >= dailyTarget * 0.8 ? 'pace-amber' : 'pace-red');
+
+      // RO Winner (Weekly spotlight strictly; PPS tie-breaker)
+      const roSorted = [...rows].sort((a, b) => (b.ro !== a.ro ? b.ro - a.ro : b.pps - a.pps));
+      const roTop = roSorted[0];
+      const topLeader = rows[0];
+
+      const kpiHtml = `
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Site Cars</span>
+            <span class="badge ${badgeClass(totCars, siteCarTgt)}">${totCars >= siteCarTgt && siteCarTgt > 0 ? 'Target Hit!' : pct(totCars, siteCarTgt) + '%'}</span>
+          </div>
+          <div class="kpi-val">${totCars}<span class="sub-denom">/${siteCarTgt}</span></div>
+          <div class="kpi-sub">Site PPU: <strong>${fmtMoney(totCars > 0 ? totPot / totCars : 0)}</strong></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Site F&amp;I Pot</span>
+            <span class="badge ${badgeClass(totPot, sitePotTgt)}">${pct(totPot, sitePotTgt)}%</span>
+          </div>
+          <div class="kpi-val">${fmtMoney(totPot)}</div>
+          <div class="kpi-sub">
+            <div>Tgt ${fmtK(sitePotTgt)} • <span class="${paceCls}">${fmtMoney(dailyActual)}/day</span></div>
+            ${ui.scope === 'month' && totPot < sitePotTgt ? `<div>Need <strong>${fmtMoney(needPerDay)}/day</strong></div>` : `<div>Pace tgt ${fmtMoney(dailyTarget)}/day</div>`}
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Site Renewals</span>
+            <span class="badge ${badgeClass(totRen, siteRenTgt)}">${totRen >= siteRenTgt && siteRenTgt > 0 ? 'Hit!' : pct(totRen, siteRenTgt) + '%'}</span>
+          </div>
+          <div class="kpi-val">${totRen}<span class="sub-denom">/${siteRenTgt}</span></div>
+          <div class="kpi-sub">Team PPS: <strong>${totCars > 0 ? (rows.reduce((a, r) => a + r.products, 0) / totCars).toFixed(2) : '0.00'}</strong></div>
+        </div>
+
+        ${ui.scope === 'week' ? `
+        <div class="kpi-card spotlight-card">
+          <div class="kpi-top">
+            <span class="kpi-label">🏆 Weekly RO Winner</span>
+            <span class="badge amber">Freebie Deal</span>
+          </div>
+          <div class="kpi-val">${roTop ? roTop.name : '—'}</div>
+          <div class="kpi-sub">${roTop ? `${roTop.ro} ROs • ${roTop.pps.toFixed(2)} PPS tie-breaker` : 'No ROs logged'}</div>
+        </div>` : `
+        <div class="kpi-card spotlight-card">
+          <div class="kpi-top">
+            <span class="kpi-label">👑 Board Leader</span>
+            <span class="badge amber">${Math.round(topLeader?.blended || 0)}%</span>
+          </div>
+          <div class="kpi-val">${topLeader ? topLeader.name : '—'}</div>
+          <div class="kpi-sub">${topLeader ? `${topLeader.cars} cars • ${fmtMoney(topLeader.pot)} pot` : '—'}</div>
+        </div>`}
+      `;
+      document.getElementById('kpiGrid').innerHTML = kpiHtml;
+
+      const cardsEl = document.getElementById('boardCards');
+      const tableEl = document.getElementById('boardTableWrap');
+
+      if (activeLayout === 'cards') {
+        cardsEl.classList.remove('hidden');
+        tableEl.classList.add('hidden');
+        renderCards(rows);
+      } else {
+        cardsEl.classList.add('hidden');
+        tableEl.classList.remove('hidden');
+        renderTable(rows);
+      }
+    }
+
+    function renderCards(rows) {
+      const locked = isExecLocked();
+      const scopeLbl = ui.scope === 'week' ? 'Wk' : (ui.scope === 'month' ? 'Mo' : '90d');
+
+      const html = rows.map((r, i) => {
+        const rank = i + 1;
+        const isFlipped = !locked && !!ui.flipped[r.id];
+        const prev = i > 0 ? rows[i - 1] : null;
+        let chaseHtml = '';
+        if (i === 0) {
+          chaseHtml = `<div class="chase-strip leader">👑 Leading the board — pace setter</div>`;
+        } else {
+          const cDiff = Math.max(0, prev.cars - r.cars);
+          const pDiff = Math.max(0, prev.products - r.products);
+          const potDiff = Math.max(0, prev.pot - r.pot);
+          const parts = [];
+          if (cDiff > 0) parts.push(`${cDiff} ${cDiff === 1 ? 'car' : 'cars'}`);
+          if (pDiff > 0) parts.push(`${pDiff} ${pDiff === 1 ? 'product' : 'products'}`);
+          if (potDiff > 0) parts.push(`${fmtMoney(potDiff)} pot`);
+          const txt = parts.length ? parts.join(' • ') + ' behind' : 'Level — ahead on tie-breaker';
+          chaseHtml = `<div class="chase-strip">Chasing <strong>${prev.name}</strong>: ${txt}</div>`;
+        }
+
+        if (isFlipped) {
+          return `
+            <div class="exec-card rank-${rank}">
+              <div class="exec-head">
+                <div class="exec-id">
+                  <div class="rank-badge">#${rank}</div>
+                  <div class="exec-name-wrap">
+                    <div class="exec-name">${r.name}</div>
+                    <div class="exec-sublabel">Coaching • ${scopeLbl} vs ${r.conv90.label}</div>
+                  </div>
+                </div>
+                <button class="flip-btn" onclick="toggleFlip('${r.id}')">Board ↻</button>
+              </div>
+              <div class="coach-grid">
+                <div class="coach-box">
+                  <div class="coach-lbl">Enq→Appt</div>
+                  <div class="coach-pct">${r.enqToAppt}%</div>
+                  <div class="coach-bench">${r.conv90.label}: ${r.conv90.enqToAppt}%</div>
+                </div>
+                <div class="coach-box">
+                  <div class="coach-lbl">Appt→Sale</div>
+                  <div class="coach-pct">${r.apptToSale}%</div>
+                  <div class="coach-bench">${r.conv90.label}: ${r.conv90.apptToSale}%</div>
+                </div>
+                <div class="coach-box">
+                  <div class="coach-lbl">Enq→Sale</div>
+                  <div class="coach-pct">${r.enqToSale}%</div>
+                  <div class="coach-bench">${r.conv90.label}: ${r.conv90.enqToSale}%</div>
+                </div>
+              </div>
+              <div class="sub-metrics">
+                <span>Enq: <strong>${r.enquiries}</strong></span>
+                <span>Appts: <strong>${r.appts}</strong></span>
+                <span>Deals: <strong>${r.deals}</strong></span>
+                <span>ROs: <strong>${r.ro}</strong></span>
+              </div>
+            </div>
+          `;
+        }
+
+        const cDenom = ui.scope === 'week' ? r.pCars : r.carTgt;
+        const pDenom = ui.scope === 'week' ? r.pProducts : (r.pProducts || r.carTgt * 2);
+        const potDenom = ui.scope === 'week' ? r.pPot : r.potTgt;
+
+        return `
+          <div class="exec-card rank-${rank}">
+            <div class="exec-head">
+              <div class="exec-id">
+                <div class="rank-badge">#${rank}</div>
+                <div class="exec-name-wrap">
+                  <div class="exec-name">${r.name}</div>
+                  <div class="exec-sublabel">${ui.scope === 'week' ? `Pledge ${r.pledgePct}%` : `Score ${Math.round(r.blended)}%`}</div>
+                </div>
+              </div>
+              <div class="exec-head-right">
+                <span class="badge ${badgeClass(r.cars, cDenom)}">${pct(r.cars, cDenom)}%</span>
+                ${!locked ? `<button class="flip-btn" onclick="toggleFlip('${r.id}')">Stats ↻</button>` : ''}
+              </div>
+            </div>
+
+            <div class="tiles-4">
+              <div class="tile">
+                <div class="tile-lbl">Cars</div>
+                <div class="tile-val ${colorClass(r.cars, cDenom)}">${r.cars}<span class="pledge-denom">/${cDenom}</span></div>
+              </div>
+              <div class="tile">
+                <div class="tile-lbl">Products</div>
+                <div class="tile-val ${colorClass(r.products, pDenom)}">${r.products}<span class="pledge-denom">/${pDenom}</span></div>
+              </div>
+              <div class="tile">
+                <div class="tile-lbl">F&amp;I Pot</div>
+                <div class="tile-val ${colorClass(r.pot, potDenom)}" style="font-size:14px;">${fmtK(r.pot)}<span class="pledge-denom">/${fmtK(potDenom)}</span></div>
+              </div>
+              <div class="tile">
+                <div class="tile-lbl">PPU</div>
+                <div class="tile-val ${colorClass(r.ppu, appData.settings.targetPPU)}" style="font-size:14px;">${fmtMoney(r.ppu)}</div>
+              </div>
+            </div>
+
+            <div class="sub-metrics">
+              <span>PPS: <strong>${r.pps.toFixed(2)}</strong></span>
+              <span>Ren: <strong>${r.renewals}</strong></span>
+              <span>Appts: <strong>${r.appts}</strong></span>
+              <span>Enq: <strong>${r.enquiries}</strong></span>
+            </div>
+            ${chaseHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('boardCards').innerHTML = html;
+    }
+
+    function renderTable(rows) {
+      const html = `
+        <table class="board-table">
+          <thead>
+            <tr>
+              <th class="sticky-col"># &amp; Exec</th>
+              <th>Cars</th>
+              <th>F&amp;I Pot</th>
+              <th>PPU</th>
+              <th>PPS</th>
+              <th>Ren</th>
+              <th>Deals</th>
+              <th>Appts</th>
+              <th>Enq</th>
+              <th>Prod</th>
+              <th>Plg %</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => {
+              const cDenom = ui.scope === 'week' ? r.pCars : r.carTgt;
+              const potDenom = ui.scope === 'week' ? r.pPot : r.potTgt;
+              const pDenom = ui.scope === 'week' ? r.pProducts : (r.pProducts || r.carTgt * 2);
+              return `
+                <tr>
+                  <td class="sticky-col"><strong>#${i + 1} ${r.name}</strong></td>
+                  <td><span class="tbl-act ${colorClass(r.cars, cDenom)}">${r.cars}</span><span class="tbl-plg">/${cDenom}</span></td>
+                  <td><span class="tbl-act ${colorClass(r.pot, potDenom)}">${fmtMoney(r.pot)}</span><span class="tbl-plg">/${fmtK(potDenom)}</span></td>
+                  <td><span class="tbl-act ${colorClass(r.ppu, appData.settings.targetPPU)}">${fmtMoney(r.ppu)}</span></td>
+                  <td><strong>${r.pps.toFixed(2)}</strong></td>
+                  <td>${r.renewals}</td>
+                  <td>${r.deals}</td>
+                  <td>${r.appts}</td>
+                  <td>${r.enquiries}</td>
+                  <td><span class="tbl-act ${colorClass(r.products, pDenom)}">${r.products}</span><span class="tbl-plg">/${pDenom}</span></td>
+                  <td><span class="badge ${badgeClass(r.cars, r.pCars)}">${r.pledgePct}%</span></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('boardTableWrap').innerHTML = html;
+    }
+
+    // Daily Entry (strictly alphabetical)
+    function renderEntry() {
+      const ym = document.getElementById('entryMonthSelect').value || appData.activeMonth;
+      const wk = document.getElementById('entryWeekSelect').value || appData.activeWeek;
+      const wObj = ensureMonthWeek(ym, wk);
+      const list = alphaExecs();
+
+      document.getElementById('entryList').innerHTML = list.map((ex) => {
+        const e = wObj.entries[ex.id];
+        return `
+          <div class="entry-row">
+            <div class="entry-row-head">
+              <span>${ex.name}</span>
+              <span style="font-size:11.5px;color:var(--muted);">Pledge: ${wObj.pledges[ex.id]?.cars || 0} cars</span>
+            </div>
+            <div class="inputs-grid">
+              <div class="field"><label>Cars</label><input type="number" min="0" data-ex="${ex.id}" data-k="cars" value="${e.cars}" /></div>
+              <div class="field"><label>F&amp;I Pot £</label><input type="number" min="0" step="50" data-ex="${ex.id}" data-k="pot" value="${e.pot}" /></div>
+              <div class="field"><label>Products</label><input type="number" min="0" data-ex="${ex.id}" data-k="products" value="${e.products}" /></div>
+              <div class="field"><label>Renewals</label><input type="number" min="0" data-ex="${ex.id}" data-k="renewals" value="${e.renewals}" /></div>
+              <div class="field"><label>ROs</label><input type="number" min="0" data-ex="${ex.id}" data-k="ro" value="${e.ro}" /></div>
+              <div class="field"><label>Appts</label><input type="number" min="0" data-ex="${ex.id}" data-k="appts" value="${e.appts}" /></div>
+              <div class="field"><label>Enquiries</label><input type="number" min="0" data-ex="${ex.id}" data-k="enquiries" value="${e.enquiries}" /></div>
+              <div class="field"><label>Deals</label><input type="number" min="0" data-ex="${ex.id}" data-k="deals" value="${e.deals ?? e.cars}" /></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveEntry() {
+      const ym = document.getElementById('entryMonthSelect').value;
+      const wk = document.getElementById('entryWeekSelect').value;
+      const wObj = ensureMonthWeek(ym, wk);
+      let prevTotal = 0, newTotal = 0;
+      Object.values(wObj.entries).forEach((e) => prevTotal += Number(e.cars || 0));
+
+      document.querySelectorAll('#entryList input').forEach((inp) => {
+        const ex = inp.dataset.ex;
+        const k = inp.dataset.k;
+        wObj.entries[ex][k] = Number(inp.value || 0);
+      });
+      Object.values(wObj.entries).forEach((e) => newTotal += Number(e.cars || 0));
+
+      appData.activeMonth = ym;
+      appData.activeWeek = wk;
+      appData.todayDealsLogged = Math.max(0, newTotal - prevTotal);
+      const now = new Date();
+      appData.lastAdded = `${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+      saveState();
+      renderAll();
+      showToast('Numbers saved');
+    }
+
+    // Pledges (strictly alphabetical + 90-day conversion guide)
+    function renderPledges() {
+      const ym = document.getElementById('pledgeMonthSelect').value || appData.activeMonth;
+      const wk = document.getElementById('pledgeWeekSelect').value || appData.activeWeek;
+      const wObj = ensureMonthWeek(ym, wk);
+      const list = alphaExecs();
+
+      document.getElementById('pledgeList').innerHTML = list.map((ex) => {
+        const p = wObj.pledges[ex.id];
+        const c90 = get90dConv(ex.id, ym);
+        const recAppts = p.cars > 0 ? Math.ceil(p.cars / (c90.apptToSale / 100)) : 0;
+        const recEnq = recAppts > 0 ? Math.ceil(recAppts / (c90.enqToAppt / 100)) : 0;
+        return `
+          <div class="entry-row">
+            <div class="entry-row-head">
+              <span>${ex.name}</span>
+              <span style="font-size:11px;color:var(--muted);">${c90.label} conv: ${c90.apptToSale}% A→S • ${c90.enqToAppt}% E→A${c90.fallback ? ' (default)' : ''}</span>
+            </div>
+            <div class="inputs-grid pledge-grid">
+              <div class="field"><label>Pledge Cars</label><input type="number" min="0" data-ex="${ex.id}" data-k="cars" value="${p.cars}" oninput="recalcPledgeGuide(this,'${ex.id}','${ym}')" /></div>
+              <div class="field"><label>Pledge Pot £</label><input type="number" min="0" step="50" data-ex="${ex.id}" data-k="pot" value="${p.pot}" /></div>
+              <div class="field"><label>Pledge Prod</label><input type="number" min="0" data-ex="${ex.id}" data-k="products" value="${p.products}" /></div>
+              <div class="field"><label>Need Appts (${c90.label})</label><input type="number" readonly id="recAppt_${ex.id}" value="${recAppts}" style="background:#f1f5f9;" /></div>
+              <div class="field"><label>Need Enq (${c90.label})</label><input type="number" readonly id="recEnq_${ex.id}" value="${recEnq}" style="background:#f1f5f9;" /></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function recalcPledgeGuide(inp, exId, ym) {
+      const cars = Number(inp.value || 0);
+      const c90 = get90dConv(exId, ym);
+      const recA = cars > 0 ? Math.ceil(cars / (c90.apptToSale / 100)) : 0;
+      const recE = recA > 0 ? Math.ceil(recA / (c90.enqToAppt / 100)) : 0;
+      const aEl = document.getElementById('recAppt_' + exId);
+      const eEl = document.getElementById('recEnq_' + exId);
+      if (aEl) aEl.value = recA;
+      if (eEl) eEl.value = recE;
+    }
+
+    function savePledges() {
+      const ym = document.getElementById('pledgeMonthSelect').value;
+      const wk = document.getElementById('pledgeWeekSelect').value;
+      const wObj = ensureMonthWeek(ym, wk);
+      document.querySelectorAll('#pledgeList input[data-ex]').forEach((inp) => {
+        const ex = inp.dataset.ex;
+        const k = inp.dataset.k;
+        wObj.pledges[ex][k] = Number(inp.value || 0);
+      });
+      saveState();
+      renderAll();
+      showToast('Pledges saved');
+    }
+
+    // Unified Share Hub & 1-for-1 PNG Generator
+    function openShareHub() {
+      ui.shareScope = ui.scope;
+      ui.shareLayout = ui.layout;
+      ui.emailTone = (appData.todayDealsLogged === 0) ? 'quiet' : 'normal';
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      document.getElementById('outlookBtnsDesktop').classList.toggle('hidden', isMobile);
+      document.getElementById('outlookBtnsMobile').classList.toggle('hidden', !isMobile);
+      document.getElementById('winVHint').classList.toggle('hidden', isMobile);
+      document.getElementById('btnCopyImgTop').classList.toggle('hidden', isMobile);
+
+      refreshShareHub();
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function setShareScope(s) { ui.shareScope = s; refreshShareHub(); }
+    function setShareLayout(l) { ui.shareLayout = l; refreshShareHub(); }
+    function setEmailTone(t) { ui.emailTone = t; updateOutlookMessage(); }
+
+    function refreshShareHub() {
+      const ym = appData.activeMonth;
+      const wk = appData.activeWeek;
+      document.getElementById('shScopeWeek').classList.toggle('active', ui.shareScope === 'week');
+      document.getElementById('shScopeMonth').classList.toggle('active', ui.shareScope === 'month');
+      document.getElementById('shScope90d').classList.toggle('active', ui.shareScope === '90d');
+      document.getElementById('shLayoutCards').classList.toggle('active', ui.shareLayout === 'cards');
+      document.getElementById('shLayoutTable').classList.toggle('active', ui.shareLayout === 'table');
+
+      const pLabel = ui.shareScope === 'week' ? `Week ${wk}` : (ui.shareScope === 'month' ? 'Month' : '90-Day');
+      const lLabel = ui.shareLayout === 'cards' ? 'Cards' : 'Table';
+      document.getElementById('shareModalTitle').textContent = `${pLabel} • ${lLabel}`;
+
+      updateOutlookMessage();
+      renderPNGToCanvas(ui.shareScope, ui.shareLayout, ym, wk);
+      const dataUrl = document.getElementById('exportCanvas').toDataURL('image/png');
+      document.getElementById('sharePreviewImg').src = dataUrl;
+    }
+
+    function updateOutlookMessage() {
+      document.getElementById('btnDayNormal').classList.toggle('active', ui.emailTone === 'normal');
+      document.getElementById('btnDayQuiet').classList.toggle('active', ui.emailTone === 'quiet');
+      const mgr = appData.settings.manager || 'Gareth';
+      const ym = appData.activeMonth;
+      const wk = appData.activeWeek;
+      const pName = ui.shareScope === 'week' ? `Week ${wk}` : (ui.shareScope === 'month' ? (MONTH_LABELS[ym] || ym) : '90-day');
+
+      let msg = '';
+      if (ui.emailTone === 'quiet') {
+        msg = `Hi team,\n\nA quieter one on the board today — these days happen. Here's where we stand below; let's reset, get on the phones, and have a strong one tomorrow.\n\nCheers,\n${mgr}`;
+      } else {
+        msg = `Hi team,\n\nHere's the latest ${pName} board below — thanks for the hard work today.\n\nCheers,\n${mgr}`;
+      }
+      document.getElementById('outlookMsgBox').value = msg;
+    }
+
+    function renderPNGToCanvas(scope, layout, ym, wk) {
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const rows = getRankedBoard(scope, ym, wk);
+      const subtitle = getPeriodSubtitle(scope, ym, wk);
+
+      const totCars = rows.reduce((a, r) => a + r.cars, 0);
+      const totPot = rows.reduce((a, r) => a + r.pot, 0);
+      const totRen = rows.reduce((a, r) => a + r.renewals, 0);
+      const totPCars = rows.reduce((a, r) => a + r.pCars, 0);
+      const mCount = rows[0]?.monthsCount || 1;
+      const siteCarTgt = scope === 'week' ? totPCars : (scope === 'month' ? appData.settings.siteCarTarget : appData.settings.siteCarTarget * mCount);
+      const sitePotTgt = scope === 'week' ? (totPCars * appData.settings.targetPPU) : (scope === 'month' ? appData.settings.sitePotTarget : appData.settings.sitePotTarget * mCount);
+      const totalDays = scope === '90d' ? getRollingMonths(ym, 3).reduce((s, m) => s + getDaysInMonth(m), 0) : getDaysInMonth(ym);
+      const elapsedDays = scope === '90d' ? getRollingMonths(ym, 3).reduce((s, m) => s + getElapsedDays(m), 0) : (scope === 'week' ? 7 : getElapsedDays(ym));
+      const dailyActual = Math.round(totPot / Math.max(1, elapsedDays));
+
+      const isTable = layout === 'table';
+      const W = isTable ? 1120 : 820;
+      const headerH = 112;
+      const kpiH = 104;
+      const rowH = isTable ? 56 : 138;
+      const pad = 28;
+      const H = headerH + kpiH + (isTable ? 52 : 0) + rows.length * rowH + pad * 2;
+
+      canvas.width = W;
+      canvas.height = H;
+
+      // Background
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, W, H);
+
+      // Navy Header (Date-only subtitle, no manager name)
+      const grad = ctx.createLinearGradient(0, 0, W, headerH);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#172554');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, headerH);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText('WAYLANDS OXFORD • SALES PLEDGE', pad, 52);
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(subtitle, pad, 86);
+
+      // KPI Strip
+      const ky = headerH + 16;
+      const kW = (W - pad * 2 - 24) / 3;
+      const drawKpi = (x, title, val, sub) => {
+        roundRect(ctx, x, ky, kW, 84, 14, '#ffffff', '#e2e8f0');
+        ctx.fillStyle = '#64748b';
+        ctx.font = '800 13px -apple-system, sans-serif';
+        ctx.fillText(title.toUpperCase(), x + 16, ky + 26);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 24px -apple-system, sans-serif';
+        ctx.fillText(val, x + 16, ky + 56);
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 13px -apple-system, sans-serif';
+        ctx.fillText(sub, x + 16, ky + 74);
+      };
+      drawKpi(pad, 'Site Cars', `${totCars} / ${siteCarTgt}`, `${pct(totCars, siteCarTgt)}% of target`);
+      drawKpi(pad + kW + 12, 'Site F&I Pot', fmtMoney(totPot), `Tgt ${fmtK(sitePotTgt)} • ${fmtMoney(dailyActual)}/day`);
+      const roTop = [...rows].sort((a, b) => (b.ro !== a.ro ? b.ro - a.ro : b.pps - a.pps))[0];
+      if (scope === 'week') {
+        drawKpi(pad + (kW + 12) * 2, 'Weekly RO Winner', roTop ? roTop.name : '—', roTop ? `${roTop.ro} ROs • ${roTop.pps.toFixed(2)} PPS` : '—');
+      } else {
+        drawKpi(pad + (kW + 12) * 2, 'Site Renewals', `${totRen}`, `PPU ${fmtMoney(totCars > 0 ? totPot / totCars : 0)}`);
+      }
+
+      let y = ky + kpiH;
+
+      if (isTable) {
+        const cols = [
+          { lbl: 'EXEC', x: pad + 14, align: 'left' },
+          { lbl: 'CARS', x: 250 },
+          { lbl: 'F&I POT', x: 390 },
+          { lbl: 'PPU', x: 520 },
+          { lbl: 'PPS', x: 610 },
+          { lbl: 'REN', x: 690 },
+          { lbl: 'DEALS', x: 770 },
+          { lbl: 'APPTS', x: 850 },
+          { lbl: 'ENQ', x: 930 },
+          { lbl: 'PROD', x: 1010 },
+          { lbl: 'PLG%', x: W - pad - 14 }
+        ];
+        roundRect(ctx, pad, y, W - pad * 2, 42, 10, '#e2e8f0');
+        ctx.fillStyle = '#334155';
+        ctx.font = '800 13px -apple-system, sans-serif';
+        cols.forEach((c) => {
+          ctx.textAlign = c.align || 'right';
+          ctx.fillText(c.lbl, c.x, y + 26);
+        });
+        y += 48;
+
+        rows.forEach((r, i) => {
+          roundRect(ctx, pad, y, W - pad * 2, 48, 10, '#ffffff', '#e2e8f0');
+          const cD = scope === 'week' ? r.pCars : r.carTgt;
+          const potD = scope === 'week' ? r.pPot : r.potTgt;
+          const pD = scope === 'week' ? r.pProducts : (r.pProducts || r.carTgt * 2);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 16px -apple-system, sans-serif';
+          ctx.fillText(`#${i + 1} ${r.name}`, pad + 14, y + 30);
+
+          ctx.textAlign = 'right';
+          drawDualNum(ctx, 250, y + 30, String(r.cars), '/' + cD, hexColor(r.cars, cD));
+          drawDualNum(ctx, 390, y + 30, fmtMoney(r.pot), '/' + fmtK(potD), hexColor(r.pot, potD));
+          ctx.fillStyle = hexColor(r.ppu, appData.settings.targetPPU);
+          ctx.font = '800 15px -apple-system, sans-serif';
+          ctx.fillText(fmtMoney(r.ppu), 520, y + 30);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(r.pps.toFixed(2), 610, y + 30);
+          ctx.fillText(String(r.renewals), 690, y + 30);
+          ctx.fillText(String(r.deals), 770, y + 30);
+          ctx.fillText(String(r.appts), 850, y + 30);
+          ctx.fillText(String(r.enquiries), 930, y + 30);
+          drawDualNum(ctx, 1010, y + 30, String(r.products), '/' + pD, hexColor(r.products, pD));
+          ctx.fillStyle = hexColor(r.cars, r.pCars);
+          ctx.font = '800 15px -apple-system, sans-serif';
+          ctx.fillText(r.pledgePct + '%', W - pad - 14, y + 30);
+          y += rowH;
+        });
+        ctx.textAlign = 'left';
+      } else {
+        rows.forEach((r, i) => {
+          const cD = scope === 'week' ? r.pCars : r.carTgt;
+          const pD = scope === 'week' ? r.pProducts : (r.pProducts || r.carTgt * 2);
+          const potD = scope === 'week' ? r.pPot : r.potTgt;
+          roundRect(ctx, pad, y, W - pad * 2, 124, 16, '#ffffff', i === 0 ? '#f59e0b' : '#e2e8f0');
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 21px -apple-system, sans-serif';
+          ctx.fillText(`#${i + 1}  ${r.name}`, pad + 18, y + 34);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 14px -apple-system, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`PPS ${r.pps.toFixed(2)}  •  Ren ${r.renewals}  •  Appts ${r.appts}`, W - pad - 18, y + 32);
+          ctx.textAlign = 'left';
+
+          const tileW = (W - pad * 2 - 36 - 30) / 4;
+          const tiles = [
+            { l: 'CARS', a: String(r.cars), d: '/' + cD, c: hexColor(r.cars, cD) },
+            { l: 'PRODUCTS', a: String(r.products), d: '/' + pD, c: hexColor(r.products, pD) },
+            { l: 'F&I POT', a: fmtK(r.pot), d: '/' + fmtK(potD), c: hexColor(r.pot, potD) },
+            { l: 'PPU', a: fmtMoney(r.ppu), d: '', c: hexColor(r.ppu, appData.settings.targetPPU) }
+          ];
+          tiles.forEach((t, ti) => {
+            const tx = pad + 18 + ti * (tileW + 10);
+            roundRect(ctx, tx, y + 48, tileW, 60, 10, '#f8fafc', '#e2e8f0');
+            ctx.fillStyle = '#64748b';
+            ctx.font = '800 11px -apple-system, sans-serif';
+            ctx.fillText(t.l, tx + 12, y + 66);
+            ctx.fillStyle = t.c;
+            ctx.font = '900 20px -apple-system, sans-serif';
+            ctx.fillText(t.a, tx + 12, y + 95);
+            if (t.d) {
+              const aw = ctx.measureText(t.a).width;
+              ctx.fillStyle = '#94a3b8';
+              ctx.font = '700 14px -apple-system, sans-serif';
+              ctx.fillText(t.d, tx + 14 + aw, y + 95);
+            }
+          });
+          y += rowH;
+        });
+      }
+    }
+
+    function hexColor(a, t) {
+      if (!t || t <= 0) return '#0f172a';
+      const r = a / t;
+      if (r >= 1) return '#16a34a';
+      if (r >= 0.7) return '#d97706';
+      return '#dc2626';
+    }
+
+    function drawDualNum(ctx, rightX, y, act, denom, color) {
+      ctx.font = '600 12px -apple-system, sans-serif';
+      const dw = ctx.measureText(denom).width;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(denom, rightX, y);
+      ctx.font = '800 15px -apple-system, sans-serif';
+      ctx.fillStyle = color;
+      ctx.fillText(act, rightX - dw - 1, y);
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+    }
+
+    function getPNGBlob() {
+      return new Promise((resolve) => {
+        document.getElementById('exportCanvas').toBlob((b) => resolve(b), 'image/png');
+      });
+    }
+
+    async function shareWhatsAppPNG() {
+      const blob = await getPNGBlob();
+      const file = new File([blob], 'oxford-sales-board.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      downloadBoardPNG();
+      showToast('PNG saved — attach straight into WhatsApp');
+    }
+
+    async function shareNativePNG() {
+      await shareWhatsAppPNG();
+    }
+
+    async function copyBoardPNG() {
+      try {
+        const blob = await getPNGBlob();
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Board image copied — ready for Ctrl+V / Win+V');
+      } catch (e) {
+        downloadBoardPNG();
+        showToast('Saved image instead (clipboard blocked)');
+      }
+    }
+
+    function downloadBoardPNG() {
+      const a = document.createElement('a');
+      a.href = document.getElementById('exportCanvas').toDataURL('image/png');
+      a.download = `oxford-board-${ui.shareScope}-${ui.shareLayout}.png`;
+      a.click();
+      showToast('Board PNG saved');
+    }
+
+    async function copyOutlookText() {
+      const txt = document.getElementById('outlookMsgBox').value;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Outlook message copied');
+      } catch (e) {
+        showToast('Select & copy text from box');
+      }
+    }
+
+    function openNewOutlookEmail() {
+      const to = encodeURIComponent(appData.settings.recipients || '');
+      const sub = encodeURIComponent(`Oxford Sales Board — ${getPeriodSubtitle(ui.shareScope, appData.activeMonth, appData.activeWeek)}`);
+      const body = encodeURIComponent(document.getElementById('outlookMsgBox').value);
+      window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
+    }
+
+    // Coaching Modal
+    function openCoachingModal() {
+      const ym = appData.activeMonth;
+      const list = alphaExecs();
+      document.getElementById('coachingBody').innerHTML = `
+        <div class="table-wrap">
+          <table class="board-table" style="min-width:460px;">
+            <thead>
+              <tr>
+                <th class="sticky-col">Exec</th>
+                <th>Window</th>
+                <th>Enq→Appt</th>
+                <th>Appt→Sale</th>
+                <th>Enq→Sale</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((ex) => {
+                const c = get90dConv(ex.id, ym);
+                return `
+                  <tr>
+                    <td class="sticky-col"><strong>${ex.name}</strong></td>
+                    <td>${c.label}${c.fallback ? '*' : ''}</td>
+                    <td><strong>${c.enqToAppt}%</strong></td>
+                    <td><strong>${c.apptToSale}%</strong></td>
+                    <td><strong>${c.enqToSale}%</strong></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0;">* Fewer than 5 appointments logged — showing 50%/50% benchmark fallback.</p>
+      `;
+      document.getElementById('coachingModal').classList.add('open');
+    }
+
+    // Settings
+    function openSettingsAuth() {
+      const pin = prompt('Enter Manager PIN (default 2027):');
+      if (pin !== MANAGER_PIN) {
+        if (pin !== null) showToast('Incorrect PIN');
+        return;
+      }
+      document.getElementById('setSiteCars').value = appData.settings.siteCarTarget;
+      document.getElementById('setSitePot').value = appData.settings.sitePotTarget;
+      document.getElementById('setSiteRenewals').value = appData.settings.siteRenewalsTarget;
+      document.getElementById('setTargetPPU').value = appData.settings.targetPPU;
+      document.getElementById('setEmails').value = appData.settings.recipients || '';
+
+      document.getElementById('settingsExecList').innerHTML = alphaExecs().map((ex) => `
+        <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:6px;align-items:center;">
+          <input type="text" data-setex="${ex.id}" data-k="name" value="${ex.name}" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:700;" />
+          <input type="number" data-setex="${ex.id}" data-k="carTarget" value="${ex.carTarget}" placeholder="Cars" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <input type="number" data-setex="${ex.id}" data-k="potTarget" value="${ex.potTarget}" placeholder="Pot £" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;" />
+        </div>
+      `).join('');
+
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function saveSettings() {
+      appData.settings.siteCarTarget = Number(document.getElementById('setSiteCars').value || 104);
+      appData.settings.sitePotTarget = Number(document.getElementById('setSitePot').value || 62400);
+      appData.settings.siteRenewalsTarget = Number(document.getElementById('setSiteRenewals').value || 28);
+      appData.settings.targetPPU = Number(document.getElementById('setTargetPPU').value || 600);
+      appData.settings.recipients = document.getElementById('setEmails').value.trim();
+
+      document.querySelectorAll('#settingsExecList input[data-setex]').forEach((inp) => {
+        const ex = appData.execs.find((e) => e.id === inp.dataset.setex);
+        if (!ex) return;
+        const k = inp.dataset.k;
+        ex[k] = k === 'name' ? inp.value.trim() : Number(inp.value || 0);
+      });
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+      showToast('Settings saved');
+    }
+
+    function copyTeamLink() {
+      const url = `${window.location.origin}${window.location.pathname}?view=team`;
+      navigator.clipboard.writeText(url).then(() => showToast('Sales Exec Dashboard link copied')).catch(() => prompt('Copy Team Link:', url));
+    }
+
+    function enterTeamPreview() {
+      closeModal('settingsModal');
+      ui.previewMode = true;
+      renderAll();
+    }
+
+    function exitTeamPreview() {
+      ui.previewMode = false;
+      renderAll();
+    }
+
+    function startJan2027Fresh() {
+      if (!confirm('Clear demo data and start Jan 2027 fresh?')) return;
+      appData.months = {};
+      appData.activeMonth = '2027-01';
+      appData.activeWeek = '1';
+      ensureMonthWeek('2027-01', '1');
+      appData.lastAdded = 'Fresh Jan 2027';
+      appData.todayDealsLogged = 0;
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+      showToast('Started Jan 2027 fresh');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'oxford-pledge-backup.json';
+      a.click();
+    }
+
+    // Navigation & UI events
+    function setScope(s) { ui.scope = s; renderAll(); }
+    function setLayout(l) { ui.layout = l; renderAll(); }
+    function onMonthChange() { appData.activeMonth = document.getElementById('monthSelect').value; renderAll(); }
+    function onWeekChange() { appData.activeWeek = document.getElementById('weekSelect').value; renderAll(); }
+    function toggleFlip(id) { ui.flipped[id] = !ui.flipped[id]; renderAll(); }
+    function toggleManager() {
+      appData.settings.manager = appData.settings.manager === 'Gareth' ? 'Rich' : 'Gareth';
+      saveState();
+      renderAll();
+      showToast(`Switched to ${appData.settings.manager}`);
+    }
+    function switchTab(t) {
+      ui.tab = t;
+      ['board', 'entry', 'pledges'].forEach((k) => {
+        document.getElementById('tab' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== t);
+        const nav = document.getElementById('nav' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (nav) nav.classList.toggle('active', k === t);
+      });
+      if (t === 'entry') renderEntry();
+      if (t === 'pledges') renderPledges();
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Boot
+    appData = loadLocal();
+    renderAll();
+    initFirebase();
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
