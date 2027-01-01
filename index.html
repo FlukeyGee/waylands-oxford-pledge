@@ -94,29 +94,28 @@
       background: linear-gradient(145deg, #0f172a 0%, #16223d 100%);
       color: #fff;
       border-radius: 20px;
-      padding: 14px 16px 14px;
+      padding: 14px 15px 14px;
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
       margin-bottom: 12px;
     }
     .hero-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      flex: 1 1 250px;
+      gap: 10px;
+      flex: 1 1 auto;
       min-width: 0;
     }
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.16);
       display: flex;
@@ -124,34 +123,37 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .brand-copy { min-width: 0; }
+    .brand-copy { min-width: 0; flex: 1; }
     .brand-title-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .brand-title {
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       color: #fff;
       white-space: nowrap;
     }
+    @media (min-width: 420px) {
+      .brand-title { font-size: 15px; }
+    }
     .tracker-pill {
       display: inline-block;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #fbbf24;
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 2px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .last-added {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #94a3b8;
       margin-top: 3px;
       white-space: nowrap;
@@ -161,9 +163,8 @@
     .hero-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
-      margin-left: auto;
     }
     .sync-pill {
       display: inline-flex;
@@ -191,9 +192,9 @@
       gap: 7px;
     }
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: none;
       display: inline-flex;
       align-items: center;
@@ -914,9 +915,64 @@
       transition: all 0.15s ease;
     }
     .work-toggle.off {
-      background: #e2e8f0;
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    .clear-btn {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pot-add-box {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 13px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .pot-add-lbl {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .pot-add-input-wrap {
+      flex: 1;
+      max-width: 240px;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    .pot-add-prefix {
+      font-size: 14px;
+      font-weight: 900;
       color: #64748b;
-      border-color: #94a3b8;
+    }
+    .pot-add-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+      text-align: right;
+      background: transparent;
     }
     .step-grid {
       display: grid;
@@ -1137,31 +1193,107 @@
       font-weight: 900;
       cursor: pointer;
     }
+    .share-controls-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .preview-img-box {
       background: #0f172a;
-      border-radius: 13px;
-      padding: 8px;
-      margin: 10px 0 12px;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
       text-align: center;
+      border: 1px solid #1e293b;
     }
     .preview-img-box img {
       max-width: 100%;
-      max-height: 340px;
-      border-radius: 8px;
+      max-height: 390px;
+      border-radius: 9px;
       display: block;
       margin: 0 auto;
     }
+    .media-actions-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .media-actions-row .btn {
+      flex: 1;
+      padding: 10px 12px;
+    }
+    .wa-icon-btn {
+      width: 48px;
+      flex: 0 0 48px !important;
+      padding: 0 !important;
+      background: #25D366;
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .wa-icon-btn:active { transform: scale(0.95); }
+    .outlook-icon-btn {
+      width: 48px;
+      flex: 0 0 48px !important;
+      padding: 0 !important;
+      background: #0078D4;
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(0, 120, 212, 0.28);
+    }
+    .outlook-icon-btn:active { transform: scale(0.95); }
+    .outlook-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .subject-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+      outline: none;
+      margin-top: 8px;
+    }
+    .subject-input:focus { border-color: var(--navy); }
     .email-box {
       width: 100%;
-      min-height: 112px;
+      min-height: 104px;
       border: 1px solid #cbd5e1;
       border-radius: 11px;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 13.5px;
+      line-height: 1.45;
       color: var(--navy);
+      background: #ffffff;
       resize: vertical;
       margin: 8px 0 10px;
+      outline: none;
+    }
+    .email-box:focus { border-color: var(--navy); }
+    .recipients-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+      word-break: break-word;
     }
 
     /* Colours & Helpers */
@@ -1295,12 +1427,15 @@
       <div class="section-card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Daily / Weekly Entry</h2>
-            <p id="entryModeSub" class="section-sub">Tap + to add today's numbers on top of WTD totals, or switch to Edit Totals to fix a typo.</p>
+            <h2 class="section-title">Daily Showroom Entry</h2>
+            <p id="entryModeSub" class="section-sub">Tap + / − to log today's activity on top of WTD totals. Hit Send at the bottom.</p>
           </div>
-          <div class="seg-pill">
-            <button type="button" class="seg-btn active" id="btnEntryDaily" onclick="setEntryMode('daily')">Daily Add (+)</button>
-            <button type="button" class="seg-btn" id="btnEntryEdit" onclick="setEntryMode('edit')">Edit Totals</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="seg-pill">
+              <button type="button" class="seg-btn active" id="btnEntryDaily" onclick="setEntryMode('daily')">Daily Add (+)</button>
+              <button type="button" class="seg-btn" id="btnEntryEdit" onclick="setEntryMode('edit')">Edit Totals</button>
+            </div>
+            <button type="button" class="clear-btn" onclick="clearEntryInputs()">Clear</button>
           </div>
         </div>
         <div id="entryList"></div>
@@ -1339,7 +1474,7 @@
         <button class="close-btn" onclick="closeModal('shareModal')">×</button>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <div class="share-controls-bar">
         <div class="seg-pill">
           <button class="seg-btn" id="shScopeWeek" onclick="setShareScope('week')">Week</button>
           <button class="seg-btn" id="shScopeMonth" onclick="setShareScope('month')">Month</button>
@@ -1355,34 +1490,36 @@
         <img id="sharePreviewImg" alt="Board PNG Preview" />
       </div>
 
-      <div class="btn-row" style="margin-bottom:14px;">
-        <button class="btn btn-green" onclick="shareWhatsAppPNG()">WhatsApp PNG</button>
-        <button id="btnCopyImgTop" class="btn btn-outline" onclick="copyBoardPNG()">Copy Image</button>
-        <button class="btn btn-outline" onclick="downloadBoardPNG()">Save Image</button>
+      <div class="media-actions-row">
+        <button type="button" class="btn btn-primary" onclick="copyBoardPNG()">Copy Image</button>
+        <button type="button" class="btn btn-outline" onclick="downloadBoardPNG()">Save Image</button>
+        <button type="button" class="btn wa-icon-btn" onclick="shareWhatsAppPNG()" aria-label="Send to WhatsApp" title="Send to WhatsApp">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.14 1.59 5.94L0 24l6.35-1.67a11.84 11.84 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.16-3.42-8.42zm-8.47 18.29h-.01a9.84 9.84 0 0 1-5.02-1.37l-.36-.21-3.77.99 1.01-3.68-.23-.38a9.82 9.82 0 0 1-1.51-5.24c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.02 6.96 2.88a9.79 9.79 0 0 1 2.88 6.97c0 5.43-4.42 9.85-9.85 9.85zm5.4-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+        </button>
+        <button type="button" class="btn outlook-icon-btn" onclick="openNewOutlookEmail()" aria-label="Open Outlook Email" title="Open Outlook Email">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 5H9a2 2 0 0 0-2 2v1H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-14 13H3v-8h4v8zm2 2V7h12v13H9zm2-6h8v1.6h-8V14zm0-3h8v1.6h-8V11zm0 6h5v1.6h-5V17z"/>
+          </svg>
+        </button>
       </div>
 
-      <div style="border-top:1px solid var(--border);padding-top:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+      <div class="outlook-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <span style="font-size:13.5px;font-weight:900;color:var(--navy);">Outlook Update</span>
           <div class="seg-pill">
             <button class="seg-btn" id="btnDayNormal" onclick="setEmailTone('normal')">Normal Day</button>
             <button class="seg-btn" id="btnDayQuiet" onclick="setEmailTone('quiet')">Quiet Day</button>
           </div>
         </div>
+        <input type="text" id="outlookSubjectBox" class="subject-input" aria-label="Email Subject" />
         <textarea id="outlookMsgBox" class="email-box"></textarea>
-        <div class="btn-row" id="outlookBtnsDesktop">
-          <button class="btn btn-primary" onclick="copyOutlookText()">Copy Text</button>
-          <button class="btn btn-blue" onclick="copyBoardPNG()">Copy Board Image</button>
-          <button class="btn btn-outline" onclick="openNewOutlookEmail()">New Outlook Email</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="copyOutlookText()">Copy Text</button>
+          <button type="button" class="btn btn-blue" onclick="copyBoardPNG()">Copy Image</button>
         </div>
-        <div class="btn-row hidden" id="outlookBtnsMobile">
-          <button class="btn btn-primary" onclick="copyOutlookText()">Copy Text</button>
-          <button class="btn btn-outline" onclick="downloadBoardPNG()">Save Image</button>
-          <button class="btn btn-blue" onclick="shareWhatsAppPNG()">Share Image</button>
-        </div>
-        <div id="winVHint" style="font-size:11.5px;color:var(--muted);margin-top:8px;">
-          Reply All tip: click <strong>Copy Text</strong>, then <strong>Copy Board Image</strong>, and press <strong>Win + V</strong> in Outlook.
-        </div>
+        <div id="outlookRecipientsHint" class="recipients-note"></div>
       </div>
     </div>
   </div>
@@ -1412,7 +1549,8 @@
         <div class="field"><label>Site Monthly Renewals Target</label><input type="number" id="setSiteRenewals" /></div>
         <div class="field"><label>Target PPU (£)</label><input type="number" id="setTargetPPU" /></div>
         <div class="field"><label>Target Finance Pen (%)</label><input type="number" id="setTargetFin" /></div>
-        <div class="field"><label>Outlook Recipients</label><input type="text" id="setEmails" placeholder="oxford.sales@waylands.co.uk" /></div>
+        <div class="field"><label>Outlook To (Sales Execs)</label><input type="text" id="setEmails" placeholder="nabeel.akhtar@waylands.co.uk, ..." /></div>
+        <div class="field" style="grid-column:1 / -1;"><label>Outlook Cc (Management)</label><input type="text" id="setCcEmails" placeholder="paul.walls@waylands.co.uk, ..." /></div>
       </div>
 
       <div style="margin-bottom:14px;">
@@ -1529,8 +1667,8 @@
             const appts = pr.ap[wi];
             const enquiries = pr.enq[wi];
             entries[ex.id] = {
-              cars, pot, products, renewals, ro, appts, enquiries,
-              deals: cars, finPen: pr.fin[wi], citnow: pr.cit[wi]
+              cars, inMonth: cars, forward: 0, pot, products, renewals, ro, appts, enquiries,
+              deals: cars, finCases: Math.max(0, Math.round((pr.fin[wi] / 100) * cars)), finPen: pr.fin[wi], citnow: pr.cit[wi]
             };
             pledges[ex.id] = {
               cars: pCars,
@@ -1552,7 +1690,8 @@
           siteRenewalsTarget: 15,
           targetPPU: 600,
           targetFinPen: 20,
-          recipients: 'oxford.sales@waylands.co.uk',
+          recipients: 'nabeel.akhtar@waylands.co.uk, artur.chamera@waylands.co.uk, Tim.Dunstone@waylands.co.uk, cory.grant@waylands.co.uk, mia.lipscombe@waylands.co.uk, haseeb.rashid@waylands.co.uk, nick.stacey@waylands.co.uk, charles.jesus@waylands.co.uk',
+          ccRecipients: 'paul.walls@waylands.co.uk, Peter.Hitchman@waylands.co.uk, simon.bishop@waylands.co.uk, Gareth.Potter@waylands.co.uk, richard.grose@waylands.co.uk',
           manager: 'Gareth'
         },
         execs,
@@ -1567,8 +1706,13 @@
 
     // State
     let appData = null;
+    function getCurrentWeekOfMonth() {
+      const d = new Date().getDate();
+      return String(Math.min(5, Math.max(1, Math.ceil(d / 7))));
+    }
+
     let ui = {
-      scope: 'month',
+      scope: 'week',
       layout: window.innerWidth >= 900 ? 'table' : 'cards',
       tab: 'board',
       flipped: {},
@@ -1871,6 +2015,9 @@
       const sitePotTgt = ui.scope === 'week' ? totPCars * appData.settings.targetPPU : (ui.scope === 'month' ? appData.settings.sitePotTarget : appData.settings.sitePotTarget * mCount);
       const siteRenTgt = ui.scope === 'week' ? Math.max(1, Math.round(appData.settings.siteRenewalsTarget / 4)) : (ui.scope === 'month' ? appData.settings.siteRenewalsTarget : appData.settings.siteRenewalsTarget * mCount);
 
+      const nowObj = new Date();
+      const curYM = `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, '0')}`;
+      const isPastPeriod = ui.scope === 'month' && ym < curYM;
       const totalDays = ui.scope === '90d'
         ? getRollingMonths(ym, 3).reduce((s, m) => s + getDaysInMonth(m), 0)
         : (ui.scope === 'week' ? 7 : getDaysInMonth(ym));
@@ -1879,7 +2026,7 @@
         : (ui.scope === 'week' ? 7 : getElapsedDays(ym));
       const dailyActual = Math.round(totPot / Math.max(1, elapsedDays));
       const remDays = Math.max(1, totalDays - elapsedDays);
-      const needPerDay = Math.max(0, Math.round((sitePotTgt - totPot) / remDays));
+      const needPerDay = isPastPeriod ? 0 : Math.max(0, Math.round((sitePotTgt - totPot) / remDays));
 
       const targetPct = pct(totCars, siteCarTgt);
       const targetPillCls = targetPct >= 100 ? 'pill-green' : (targetPct >= 75 ? 'pill-amber' : 'pill-red');
@@ -1897,7 +2044,7 @@
           <div class="kpi-big c-green">${fmtMoney(totPot)}</div>
           <div class="kpi-foot">
             Tgt ${fmtK(sitePotTgt)} • <span class="${dailyActual >= Math.round(sitePotTgt / Math.max(1, totalDays)) ? 'c-green' : 'c-amber'}">${fmtMoney(dailyActual)}/day</span>
-            ${ui.scope === 'month' && totPot < sitePotTgt ? `<br/>Need <strong style="color:var(--navy);">${fmtMoney(needPerDay)}/day</strong>` : ''}
+            ${ui.scope === 'month' && !isPastPeriod && totPot < sitePotTgt ? `<br/>Need <strong style="color:var(--navy);">${fmtMoney(needPerDay)}/day</strong>` : ''}${isPastPeriod ? `<br/><span>Closed (${pct(totPot, sitePotTgt)}% of pot)</span>` : ''}
           </div>
         </div>
         <div class="kpi-card">
@@ -2223,7 +2370,7 @@
       `;
     }
 
-    // + DAILY ENTRY (Alphabetical, + / - Steppers defaulting to 0, Working / Off toggle, Edit Totals, Live Send Summary)
+    // + DAILY ENTRY (Exact layout: IN-MONTH/FORWARD, ENQUIRIES/PRODUCTS, CITNOW/RENEWALS, FIN CASES/APPTS WK TOTAL, F&I POT £ (+))
     function setEntryMode(mode) {
       ui.entryMode = mode;
       renderEntry();
@@ -2231,9 +2378,16 @@
 
     function getDelta(exId) {
       if (!ui.entryDeltas[exId]) {
-        ui.entryDeltas[exId] = { cars: 0, products: 0, enquiries: 0, appts: 0, renewals: 0, ro: 0, pot: 0 };
+        ui.entryDeltas[exId] = { inMonth: 0, forward: 0, enquiries: 0, products: 0, citnow: 0, renewals: 0, finCases: 0, pot: 0 };
       }
       return ui.entryDeltas[exId];
+    }
+
+    function clearEntryInputs() {
+      ui.entryDeltas = {};
+      ui.dayOff = {};
+      renderEntry();
+      showToast('Cleared unsaved entry changes');
     }
 
     function stepEntry(exId, key, diff) {
@@ -2251,7 +2405,7 @@
     function toggleDayOff(exId) {
       ui.dayOff[exId] = !ui.dayOff[exId];
       if (ui.dayOff[exId]) {
-        ui.entryDeltas[exId] = { cars: 0, products: 0, enquiries: 0, appts: 0, renewals: 0, ro: 0, pot: 0 };
+        ui.entryDeltas[exId] = { inMonth: 0, forward: 0, enquiries: 0, products: 0, citnow: 0, renewals: 0, finCases: 0, pot: 0 };
       }
       renderEntry();
     }
@@ -2262,7 +2416,9 @@
       const subEl = document.getElementById('entrySendSub');
       if (!btn || !mainEl || !subEl) return;
 
+      const ym = appData.activeMonth;
       const wk = appData.activeWeek;
+      const wObj = ensureMonthWeek(ym, wk);
 
       if (ui.entryMode === 'edit') {
         btn.classList.add('edit-mode');
@@ -2280,29 +2436,41 @@
       }
 
       btn.classList.remove('edit-mode');
-      let deals = 0, prod = 0, enq = 0, appts = 0, ren = 0, ro = 0, pot = 0, offCount = 0;
+      let inMo = 0, fwd = 0, enq = 0, prod = 0, cit = 0, ren = 0, fin = 0, pot = 0, apptChg = 0, offCount = 0;
       alphaExecs().forEach((ex) => {
         if (ui.dayOff[ex.id]) { offCount++; return; }
+        const e = wObj.entries[ex.id];
         const d = getDelta(ex.id);
         const potInp = document.getElementById(`addPot_${ex.id}`);
+        const apptInp = document.getElementById(`wkAppts_${ex.id}`);
         const pVal = potInp ? Number(potInp.value || 0) : Number(d.pot || 0);
-        deals += Number(d.cars || 0);
-        prod += Number(d.products || 0);
+        const curAppts = Number(e.appts || 0);
+        const newAppts = apptInp ? Number(apptInp.value || 0) : curAppts;
+        if (newAppts !== curAppts) apptChg++;
+
+        inMo += Number(d.inMonth || 0);
+        fwd += Number(d.forward || 0);
         enq += Number(d.enquiries || 0);
-        appts += Number(d.appts || 0);
+        prod += Number(d.products || 0);
+        cit += Number(d.citnow || 0);
         ren += Number(d.renewals || 0);
-        ro += Number(d.ro || 0);
+        fin += Number(d.finCases || 0);
         pot += pVal;
       });
 
+      const deals = inMo + fwd;
       const parts = [];
-      if (deals > 0) parts.push(`+${plural(deals, 'Deal', 'Deals')}`);
+      if (deals > 0) {
+        const splitTxt = fwd > 0 ? ` (${inMo} in-mo, ${fwd} fwd)` : (inMo > 0 ? ` (${inMo} in-mo)` : '');
+        parts.push(`+${plural(deals, 'Deal', 'Deals')}${splitTxt}`);
+      }
       if (prod > 0) parts.push(`+${prod} Prod`);
       if (pot > 0) parts.push(`+${fmtMoney(pot)} Pot`);
-      if (appts > 0) parts.push(`+${appts} Appts`);
-      if (enq > 0) parts.push(`+${enq} Enq`);
+      if (fin > 0) parts.push(`+${fin} Fin`);
       if (ren > 0) parts.push(`+${ren} Ren`);
-      if (ro > 0) parts.push(`+${ro} RO`);
+      if (cit > 0) parts.push(`+${cit} CitNOW`);
+      if (enq > 0) parts.push(`+${enq} Enq`);
+      if (apptChg > 0) parts.push(`${apptChg} Appts updated`);
       if (offCount > 0) parts.push(`${offCount} Off`);
 
       if (parts.length > 0) {
@@ -2310,7 +2478,7 @@
         subEl.textContent = parts.join(' • ');
       } else {
         mainEl.textContent = `Send & Save Wk ${wk} Entry`;
-        subEl.textContent = '0 added so far — tap + above or update Fin % / CitNOW %';
+        subEl.textContent = '0 added so far — tap + above or update Wk Appts / Pot £';
       }
     }
 
@@ -2323,7 +2491,7 @@
       document.getElementById('btnEntryEdit').classList.toggle('active', ui.entryMode === 'edit');
       document.getElementById('entryModeSub').textContent = ui.entryMode === 'edit'
         ? `Editing exact Week ${wk} totals directly — use this to fix any typo.`
-        : `Tap + to add today's numbers on top of Week ${wk} totals, or tap Working to mark an exec Day Off.`;
+        : `Tap + / − to log today's activity on top of WTD totals. Hit Send at the bottom.`;
 
       if (ui.entryMode === 'edit') {
         document.getElementById('entryList').innerHTML = alphaExecs().map((ex) => {
@@ -2335,16 +2503,16 @@
                 <span style="font-size:11.5px;color:var(--muted);">Wk ${wk} Pledge: ${wObj.pledges[ex.id]?.cars || 0} cars</span>
               </div>
               <div class="inputs-grid entry-10">
-                <div class="field"><label>Cars</label><input type="number" min="0" data-editex="${ex.id}" data-k="cars" value="${e.cars}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>F&amp;I Pot £</label><input type="number" min="0" step="50" data-editex="${ex.id}" data-k="pot" value="${e.pot}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>Prod</label><input type="number" min="0" data-editex="${ex.id}" data-k="products" value="${e.products}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>Ren</label><input type="number" min="0" data-editex="${ex.id}" data-k="renewals" value="${e.renewals}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>ROs</label><input type="number" min="0" data-editex="${ex.id}" data-k="ro" value="${e.ro}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>Appts</label><input type="number" min="0" data-editex="${ex.id}" data-k="appts" value="${e.appts}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>Enq</label><input type="number" min="0" data-editex="${ex.id}" data-k="enquiries" value="${e.enquiries}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>Deals</label><input type="number" min="0" data-editex="${ex.id}" data-k="deals" value="${e.deals ?? e.cars}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>Fin %</label><input type="number" min="0" max="100" data-editex="${ex.id}" data-k="finPen" value="${e.finPen || 0}" oninput="updateEntrySendSummary()" /></div>
-                <div class="field"><label>CitNOW %</label><input type="number" min="0" max="100" data-editex="${ex.id}" data-k="citnow" value="${e.citnow || 0}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Cars</label><input type="number" min="0" data-editex="${ex.id}" data-k="cars" value="${e.cars || 0}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>In-Mo</label><input type="number" min="0" data-editex="${ex.id}" data-k="inMonth" value="${e.inMonth ?? (e.cars || 0)}" /></div>
+                <div class="field"><label>Forward</label><input type="number" min="0" data-editex="${ex.id}" data-k="forward" value="${e.forward || 0}" /></div>
+                <div class="field"><label>F&amp;I Pot £</label><input type="number" min="0" step="50" data-editex="${ex.id}" data-k="pot" value="${e.pot || 0}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Prod</label><input type="number" min="0" data-editex="${ex.id}" data-k="products" value="${e.products || 0}" oninput="updateEntrySendSummary()" /></div>
+                <div class="field"><label>Ren</label><input type="number" min="0" data-editex="${ex.id}" data-k="renewals" value="${e.renewals || 0}" /></div>
+                <div class="field"><label>Fin Cases</label><input type="number" min="0" data-editex="${ex.id}" data-k="finCases" value="${e.finCases || 0}" /></div>
+                <div class="field"><label>Appts (Wk)</label><input type="number" min="0" data-editex="${ex.id}" data-k="appts" value="${e.appts || 0}" /></div>
+                <div class="field"><label>Enq</label><input type="number" min="0" data-editex="${ex.id}" data-k="enquiries" value="${e.enquiries || 0}" /></div>
+                <div class="field"><label>CitNOW</label><input type="number" min="0" data-editex="${ex.id}" data-k="citnow" value="${e.citnow || 0}" /></div>
               </div>
             </div>
           `;
@@ -2353,58 +2521,80 @@
         return;
       }
 
-      const steppers = [
-        { k: 'cars',      lbl: 'DEALS (+)' },
-        { k: 'products',  lbl: 'PRODUCTS (+)' },
-        { k: 'enquiries', lbl: 'ENQUIRIES (+)' },
-        { k: 'appts',     lbl: 'APPTS (+)' },
-        { k: 'renewals',  lbl: 'RENEWALS (+)' },
-        { k: 'ro',        lbl: 'ROs (+)' }
+      const pairs = [
+        [
+          { k: 'inMonth',   lbl: 'IN-MONTH (+)' },
+          { k: 'forward',   lbl: 'FORWARD (+)' }
+        ],
+        [
+          { k: 'enquiries', lbl: 'ENQUIRIES (+)' },
+          { k: 'products',  lbl: 'PRODUCTS (+)' }
+        ],
+        [
+          { k: 'citnow',    lbl: 'CITNOW (+)' },
+          { k: 'renewals',  lbl: 'RENEWALS (+)' }
+        ]
       ];
 
       document.getElementById('entryList').innerHTML = alphaExecs().map((ex) => {
         const e = wObj.entries[ex.id];
         const d = getDelta(ex.id);
         const isOff = !!ui.dayOff[ex.id];
+        const carsNow = Number(e.cars || 0);
+        const inMoNow = Number(e.inMonth ?? carsNow);
+        const renNow = Number(e.renewals || 0);
+        const finNow = Number(e.finCases || 0);
+        const potNow = Number(e.pot || 0);
+
         return `
           <div class="entry-row${isOff ? ' is-off' : ''}">
             <div class="entry-row-head">
               <div>
-                <div style="font-size:15.5px;font-weight:900;color:var(--navy);">${ex.name}</div>
+                <div style="font-size:16px;font-weight:900;color:var(--navy);">${ex.name}</div>
                 <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;">
-                  WTD: ${e.cars || 0} Deals • ${e.appts || 0} Appts • ${e.products || 0} Prod • ${fmtMoney(e.pot || 0)}
+                  WTD: ${carsNow} Deals (${inMoNow} in-mo) • ${renNow} Ren • ${finNow} Fin${potNow > 0 ? ` • ${fmtMoney(potNow)}` : ''}
                 </div>
               </div>
               <button type="button" class="work-toggle${isOff ? ' off' : ''}" onclick="toggleDayOff('${ex.id}')">
-                ${isOff ? 'Day Off' : 'Working'}
+                Day Off / Hol
               </button>
             </div>
 
-            <div class="step-grid">
-              ${steppers.map((s) => `
-                <div class="step-box">
-                  <div class="step-lbl">${s.lbl}</div>
-                  <div class="step-ctrl">
-                    <button type="button" class="step-btn minus" onclick="stepEntry('${ex.id}','${s.k}',-1)">−</button>
-                    <span id="st_${ex.id}_${s.k}" class="step-val${(d[s.k] || 0) > 0 ? ' nonzero' : ''}">${d[s.k] || 0}</span>
-                    <button type="button" class="step-btn plus" onclick="stepEntry('${ex.id}','${s.k}',1)">+</button>
+            ${pairs.map((pair) => `
+              <div class="step-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:9px;">
+                ${pair.map((s) => `
+                  <div class="step-box">
+                    <div class="step-lbl">${s.lbl}</div>
+                    <div class="step-ctrl">
+                      <button type="button" class="step-btn minus" onclick="stepEntry('${ex.id}','${s.k}',-1)">−</button>
+                      <span id="st_${ex.id}_${s.k}" class="step-val${(d[s.k] || 0) > 0 ? ' nonzero' : ''}">${d[s.k] || 0}</span>
+                      <button type="button" class="step-btn plus" onclick="stepEntry('${ex.id}','${s.k}',1)">+</button>
+                    </div>
                   </div>
+                `).join('')}
+              </div>
+            `).join('')}
+
+            <div class="step-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:9px;">
+              <div class="step-box">
+                <div class="step-lbl">FIN CASES (+)</div>
+                <div class="step-ctrl">
+                  <button type="button" class="step-btn minus" onclick="stepEntry('${ex.id}','finCases',-1)">−</button>
+                  <span id="st_${ex.id}_finCases" class="step-val${(d.finCases || 0) > 0 ? ' nonzero' : ''}">${d.finCases || 0}</span>
+                  <button type="button" class="step-btn plus" onclick="stepEntry('${ex.id}','finCases',1)">+</button>
                 </div>
-              `).join('')}
+              </div>
+              <div class="step-box">
+                <div class="step-lbl">APPTS (WK TOTAL)</div>
+                <input type="number" min="0" id="wkAppts_${ex.id}" value="${Number(e.appts || 0)}" oninput="updateEntrySendSummary()" style="width:100%;height:34px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:16px;font-weight:900;color:var(--navy);text-align:center;outline:none;" />
+              </div>
             </div>
 
-            <div class="entry-bottom-grid">
-              <div class="field">
-                <label>F&amp;I POT (£ ADD +)</label>
+            <div class="pot-add-box">
+              <span class="pot-add-lbl">F&amp;I POT £ (+)</span>
+              <div class="pot-add-input-wrap">
+                <span class="pot-add-prefix">£</span>
                 <input type="number" min="0" step="50" id="addPot_${ex.id}" value="${d.pot || 0}" oninput="getDelta('${ex.id}').pot=Number(this.value||0);updateEntrySendSummary();" />
-              </div>
-              <div class="field">
-                <label>FIN PEN % (WK)</label>
-                <input type="number" min="0" max="100" id="wkFin_${ex.id}" value="${e.finPen || 0}" />
-              </div>
-              <div class="field">
-                <label>CITNOW % (WK)</label>
-                <input type="number" min="0" max="100" id="wkCit_${ex.id}" value="${e.citnow || 0}" />
               </div>
             </div>
           </div>
@@ -2442,22 +2632,31 @@
         const e = wObj.entries[ex.id];
         const d = getDelta(ex.id);
         const addPot = Number(document.getElementById(`addPot_${ex.id}`)?.value || 0);
-        const wkFin = Number(document.getElementById(`wkFin_${ex.id}`)?.value || 0);
-        const wkCit = Number(document.getElementById(`wkCit_${ex.id}`)?.value || 0);
+        const wkAppts = Number(document.getElementById(`wkAppts_${ex.id}`)?.value ?? e.appts ?? 0);
 
-        e.cars = Number(e.cars || 0) + Number(d.cars || 0);
-        e.deals = Number(e.deals ?? e.cars ?? 0) + Number(d.cars || 0);
+        const addInMo = Number(d.inMonth || 0);
+        const addFwd = Number(d.forward || 0);
+        const addCars = addInMo + addFwd;
+
+        e.inMonth = Number(e.inMonth ?? e.cars ?? 0) + addInMo;
+        e.forward = Number(e.forward || 0) + addFwd;
+        e.cars = Number(e.cars || 0) + addCars;
+        e.deals = Number(e.deals ?? e.cars ?? 0) + addCars;
         e.products = Number(e.products || 0) + Number(d.products || 0);
         e.enquiries = Number(e.enquiries || 0) + Number(d.enquiries || 0);
-        e.appts = Number(e.appts || 0) + Number(d.appts || 0);
+        e.citnow = Number(e.citnow || 0) + Number(d.citnow || 0);
         e.renewals = Number(e.renewals || 0) + Number(d.renewals || 0);
-        e.ro = Number(e.ro || 0) + Number(d.ro || 0);
+        e.finCases = Number(e.finCases || 0) + Number(d.finCases || 0);
+        e.appts = wkAppts; // Replaces week total directly (handles cancellations cleanly)
         e.pot = Number(e.pot || 0) + addPot;
-        e.finPen = wkFin;
-        e.citnow = wkCit;
 
-        addedDeals += Number(d.cars || 0);
-        ui.entryDeltas[ex.id] = { cars: 0, products: 0, enquiries: 0, appts: 0, renewals: 0, ro: 0, pot: 0 };
+        // Keep finPen % derived cleanly when cars > 0
+        if (e.cars > 0 && e.finCases > 0) {
+          e.finPen = Math.min(100, Math.round((e.finCases / e.cars) * 100));
+        }
+
+        addedDeals += addCars;
+        ui.entryDeltas[ex.id] = { inMonth: 0, forward: 0, enquiries: 0, products: 0, citnow: 0, renewals: 0, finCases: 0, pot: 0 };
       });
 
       appData.todayDealsLogged = addedDeals;
@@ -2519,15 +2718,20 @@
     }
 
     // UNIFIED SHARE HUB & RICH PNG GENERATOR
+    const DEFAULT_TO_LIST = "nabeel.akhtar@waylands.co.uk, artur.chamera@waylands.co.uk, Tim.Dunstone@waylands.co.uk, cory.grant@waylands.co.uk, mia.lipscombe@waylands.co.uk, haseeb.rashid@waylands.co.uk, nick.stacey@waylands.co.uk, charles.jesus@waylands.co.uk";
+    const DEFAULT_CC_LIST = "paul.walls@waylands.co.uk, Peter.Hitchman@waylands.co.uk, simon.bishop@waylands.co.uk, Gareth.Potter@waylands.co.uk, richard.grose@waylands.co.uk";
+
+    function getToList() {
+      return (appData.settings.recipients || DEFAULT_TO_LIST).split(',').map((s) => s.trim()).filter(Boolean).join(',');
+    }
+    function getCcList() {
+      return (appData.settings.ccRecipients ?? DEFAULT_CC_LIST).split(',').map((s) => s.trim()).filter(Boolean).join(',');
+    }
+
     function openShareHub() {
       ui.shareScope = ui.scope;
       ui.shareLayout = ui.layout;
       ui.emailTone = appData.todayDealsLogged === 0 ? 'quiet' : 'normal';
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      document.getElementById('outlookBtnsDesktop').classList.toggle('hidden', isMobile);
-      document.getElementById('outlookBtnsMobile').classList.toggle('hidden', !isMobile);
-      document.getElementById('winVHint').classList.toggle('hidden', isMobile);
-      document.getElementById('btnCopyImgTop').classList.toggle('hidden', isMobile);
       refreshShareHub();
       document.getElementById('shareModal').classList.add('open');
     }
@@ -2556,10 +2760,21 @@
       document.getElementById('btnDayNormal').classList.toggle('active', ui.emailTone === 'normal');
       document.getElementById('btnDayQuiet').classList.toggle('active', ui.emailTone === 'quiet');
       const mgr = appData.settings.manager || 'Gareth';
-      const pName = ui.shareScope === 'week' ? `Week ${appData.activeWeek}` : (ui.shareScope === 'month' ? (MONTH_LABELS[appData.activeMonth] || appData.activeMonth) : '90-day');
+      const mLabel = (MONTH_LABELS[appData.activeMonth] || appData.activeMonth).toUpperCase();
+      const wk = appData.activeWeek;
+      const pName = ui.shareScope === 'week' ? `Week ${wk}` : (ui.shareScope === 'month' ? (MONTH_LABELS[appData.activeMonth] || appData.activeMonth) : '90-day');
+
+      document.getElementById('outlookSubjectBox').value = ui.shareScope === 'week'
+        ? `Sales Pledge Oxford - ${mLabel} - WEEK ${wk} - Daily Sales & F&I Tracker`
+        : `Sales Pledge Oxford - ${getPeriodSubtitle(ui.shareScope, appData.activeMonth, wk)}`;
+
       document.getElementById('outlookMsgBox').value = ui.emailTone === 'quiet'
         ? `Hi team,\n\nA quieter one on the board today — these days happen. Here's where we stand below; let's reset, get on the phones, and have a strong one tomorrow.\n\nCheers,\n${mgr}`
         : `Hi team,\n\nHere's the latest ${pName} board below — thanks for the hard work today.\n\nCheers,\n${mgr}`;
+
+      const toCount = getToList() ? getToList().split(',').length : 0;
+      const ccCount = getCcList() ? getCcList().split(',').length : 0;
+      document.getElementById('outlookRecipientsHint').innerHTML = `<strong>To (${toCount}):</strong> Sales Team • <strong>Cc (${ccCount}):</strong> Management &amp; You. Paste/attach image after opening Outlook.`;
     }
 
     function renderPNGToCanvas(scope, layout, ym, wk) {
@@ -2893,12 +3108,20 @@
       }
     }
 
+    function getUKDateStamp() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
     function downloadBoardPNG() {
       const a = document.createElement('a');
       a.href = document.getElementById('exportCanvas').toDataURL('image/png');
-      a.download = `oxford-board-${ui.shareScope}-${ui.shareLayout}.png`;
+      a.download = `${getUKDateStamp()}-${ui.shareLayout}.png`;
       a.click();
-      showToast('Board PNG saved');
+      showToast(`Saved ${getUKDateStamp()}-${ui.shareLayout}.png`);
     }
 
     async function copyOutlookText() {
@@ -2909,10 +3132,17 @@
     }
 
     function openNewOutlookEmail() {
-      const to = encodeURIComponent(appData.settings.recipients || '');
-      const sub = encodeURIComponent(`Oxford Sales Board — ${getPeriodSubtitle(ui.shareScope, appData.activeMonth, appData.activeWeek)}`);
+      const to = encodeURIComponent(getToList());
+      const cc = encodeURIComponent(getCcList());
+      const subVal = document.getElementById('outlookSubjectBox')?.value || `Oxford Sales Board — ${getPeriodSubtitle(ui.shareScope, appData.activeMonth, appData.activeWeek)}`;
+      const sub = encodeURIComponent(subVal);
       const body = encodeURIComponent(document.getElementById('outlookMsgBox').value);
-      window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
+      const params = [];
+      if (cc) params.push(`cc=${cc}`);
+      if (sub) params.push(`subject=${sub}`);
+      if (body) params.push(`body=${body}`);
+      window.location.href = `mailto:${to}${params.length ? '?' + params.join('&') : ''}`;
+      showToast('Opening Outlook with To & Cc filled');
     }
 
     // Coaching Modal (F&I first, then conversion + CitNOW reminder)
@@ -2967,7 +3197,8 @@
       document.getElementById('setSiteRenewals').value = appData.settings.siteRenewalsTarget;
       document.getElementById('setTargetPPU').value = appData.settings.targetPPU;
       document.getElementById('setTargetFin').value = appData.settings.targetFinPen || 20;
-      document.getElementById('setEmails').value = appData.settings.recipients || '';
+      document.getElementById('setEmails').value = appData.settings.recipients || DEFAULT_TO_LIST;
+      document.getElementById('setCcEmails').value = appData.settings.ccRecipients ?? DEFAULT_CC_LIST;
 
       renderSettingsExecList();
       document.getElementById('settingsModal').classList.add('open');
@@ -3035,6 +3266,7 @@
       appData.settings.targetPPU = Number(document.getElementById('setTargetPPU').value || 600);
       appData.settings.targetFinPen = Number(document.getElementById('setTargetFin').value || 20);
       appData.settings.recipients = document.getElementById('setEmails').value.trim();
+      appData.settings.ccRecipients = document.getElementById('setCcEmails').value.trim();
 
       document.querySelectorAll('#settingsExecList input[data-setex]').forEach((inp) => {
         const ex = appData.execs.find((e) => e.id === inp.dataset.setex);
@@ -3111,11 +3343,17 @@
 
     // Boot
     appData = loadLocal();
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      appData.activeWeek = getCurrentWeekOfMonth();
+    }
     renderAll();
     initFirebase();
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.update().catch(() => {}));
+      }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=20270101').catch(() => {});
     }
   </script>
 </body>
