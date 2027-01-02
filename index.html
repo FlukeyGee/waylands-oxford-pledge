@@ -1043,7 +1043,15 @@
         <button type="button" id="toneGood" class="active-blue" onclick="setTone('good')">Good Day</button>
         <button type="button" id="toneTough" onclick="setTone('tough')">Tough Day</button>
       </div>
-      <div id="emailPreview" class="email-preview"></div>
+      
+      <div id="shareImagePickerWrap" style="margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);">
+        <div style="font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Choose Image to Share / Download</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="shareImageSelect" class="pill-select" style="flex:1;"></select>
+          <button type="button" class="btn-solid" style="padding:8px 10px;" onclick="createSnapshotIntoPicker()">+ Snap Current</button>
+        </div>
+      </div>
+<div id="emailPreview" class="email-preview"></div>
       <div class="btn-row-3">
         <button type="button" class="btn-solid" onclick="copyReportImage()">Copy Image</button>
         <button type="button" class="btn-solid" onclick="downloadReportImage()">Download</button>
@@ -1291,6 +1299,7 @@ function setProfile(p) {
   localStorage.setItem('waylands_manager_profile', p);
   syncControls();
   updateEmailPreview();
+  refreshShareImagePicker();
 }
 
 function setTheme(t) {
@@ -1305,9 +1314,11 @@ function setTheme(t) {
 
 function setMode(m) { state.mode = m; render(); }
 function setLayout(l) { state.layout = l; render(); }
-function setShareMode(m) { state.shareMode = m; syncShareBtns(); updateEmailPreview(); }
+function setShareMode(m) { state.shareMode = m; syncShareBtns(); updateEmailPreview();
+  refreshShareImagePicker(); }
 function setShareLayout(l) { state.shareLayout = l; syncShareBtns(); }
-function setTone(t) { state.tone = t; syncShareBtns(); updateEmailPreview(); }
+function setTone(t) { state.tone = t; syncShareBtns(); updateEmailPreview();
+  refreshShareImagePicker(); }
 function toggleFlip(id) { state.flipped[id] = !state.flipped[id]; render(); }
 
 function setSettingsTab(tab) {
@@ -2081,6 +2092,7 @@ function openShareHub() {
   state.shareLayout = state.layout;
   syncShareBtns();
   updateEmailPreview();
+  refreshShareImagePicker();
   document.getElementById('shareModal').classList.add('open');
 }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -2163,7 +2175,7 @@ async function buildReportCanvas() {
     : totalTgt * ppuTgt;
 
   const pal = isLight ? {
-    pageBg: '#edf2f7',
+    pageBg: '#eef2f7',
     bannerBg: '#0f172a',
     cardBg: '#ffffff',
     subBg: '#f8fafc',
@@ -2171,12 +2183,19 @@ async function buildReportCanvas() {
     text: '#0f172a',
     muted: '#64748b',
     green: '#059669',
+    greenPillBg: 'rgba(5, 150, 105, 0.12)',
     amber: '#d97706',
+    amberPillBg: 'rgba(217, 119, 6, 0.14)',
     red: '#dc2626',
+    redPillBg: 'rgba(220, 38, 38, 0.12)',
     row1: '#fef9c3',
+    row1Border: '#eab308',
     row2: '#f1f5f9',
+    row2Border: '#94a3b8',
     row3: '#ffedd5',
-    rowLast: '#fef2f2'
+    row3Border: '#fb923c',
+    rowLast: '#fef2f2',
+    rowLastBorder: '#ef4444'
   } : {
     pageBg: '#070d18',
     bannerBg: '#0b1526',
@@ -2186,22 +2205,29 @@ async function buildReportCanvas() {
     text: '#f8fafc',
     muted: '#94a3b8',
     green: '#10b981',
+    greenPillBg: 'rgba(16, 185, 129, 0.18)',
     amber: '#f59e0b',
+    amberPillBg: 'rgba(245, 158, 11, 0.18)',
     red: '#f87171',
+    redPillBg: 'rgba(248, 113, 113, 0.18)',
     row1: '#1d2418',
+    row1Border: 'rgba(250, 204, 21, 0.75)',
     row2: '#162033',
+    row2Border: 'rgba(226, 232, 240, 0.55)',
     row3: '#241b16',
-    rowLast: '#241218'
+    row3Border: 'rgba(251, 146, 60, 0.65)',
+    rowLast: '#241218',
+    rowLastBorder: 'rgba(248, 113, 113, 0.65)'
   };
 
-  const width = isTable ? 1140 : 580;
+  const width = isTable ? 1160 : 580;
   const scale = 2;
-  const topH = 82;
+  const topH = 84;
   const kpiStripH = 104;
   const summaryBarH = 52;
-  const tableHeadH = isTable ? 44 : 0;
-  const itemH = isTable ? 50 : 288;
-  const bottomH = 24;
+  const tableHeadH = isTable ? 46 : 0;
+  const itemH = isTable ? 56 : 288;
+  const bottomH = 28;
   const height = topH + kpiStripH + summaryBarH + tableHeadH + execs.length * itemH + bottomH;
 
   const canvas = document.createElement('canvas');
@@ -2220,13 +2246,13 @@ async function buildReportCanvas() {
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 21px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`SALES PLEDGE OXFORD — ${modeTitle} • ${layoutTitle}`, 24, 35);
+  ctx.fillText(`SALES PLEDGE OXFORD — ${modeTitle} • ${layoutTitle}`, 24, 36);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`${monthLabel} • Updated by ${sender}`, 24, 60);
+  ctx.fillText(`${monthLabel} • Updated by ${sender}`, 24, 61);
 
-  // 4 Summary KPI Boxes (matching 79017_3.jpg)
+  // 4 Summary KPI Boxes
   const kpiGap = 12;
   const kpiW = (width - 48 - kpiGap * 3) / 4;
   const kpiY = topH + 14;
@@ -2234,96 +2260,118 @@ async function buildReportCanvas() {
     {
       lbl: 'SITE TARGET',
       val: `${totalCars}/${totalTgt}`,
-      sub: `${pct}%`,
+      sub: `${pct}% of target`,
       valCol: pal.text,
-      subCol: pal.muted
+      subCol: pal.muted,
+      accentBar: '#3b82f6'
     },
     {
       lbl: 'SITE F&I POT',
       val: `£${totalPot.toLocaleString()}`,
       sub: `Tgt £${potTgt.toLocaleString()}`,
-      valCol: pal.text,
-      subCol: pal.muted
+      valCol: pal.green,
+      subCol: pal.muted,
+      accentBar: pal.green
     },
     {
       lbl: 'AVG F&I PPU',
       val: `£${avgPpu}`,
       sub: `Tgt £${ppuTgt}`,
-      valCol: pal.text,
-      subCol: pal.muted
+      valCol: avgPpu >= ppuTgt ? pal.green : pal.amber,
+      subCol: pal.muted,
+      accentBar: avgPpu >= ppuTgt ? pal.green : pal.amber
     },
     {
       lbl: 'AVG PPS',
       val: avgPps.toFixed(1),
-      sub: avgPps >= ppsTgt ? 'Good' : 'Watch',
-      valCol: pal.text,
-      subCol: pal.green
+      sub: avgPps >= ppsTgt ? '★ On Target' : 'Amber Watch',
+      valCol: avgPps >= ppsTgt ? pal.green : pal.amber,
+      subCol: avgPps >= ppsTgt ? pal.green : pal.amber,
+      accentBar: avgPps >= ppsTgt ? pal.green : pal.amber
     }
   ];
 
   kpisTop.forEach((box, i) => {
     const x = 24 + i * (kpiW + kpiGap);
-    drawRoundRect(ctx, x, kpiY, kpiW, 82, 10);
+    ctx.save();
+    ctx.shadowColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(0, 0, 0, 0.35)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 3;
+    drawRoundRect(ctx, x, kpiY, kpiW, 82, 12);
     ctx.fillStyle = pal.cardBg;
     ctx.fill();
+    ctx.restore();
+
+    drawRoundRect(ctx, x, kpiY, kpiW, 82, 12);
     ctx.strokeStyle = pal.border;
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
+    // Top subtle accent strip inside card
+    ctx.fillStyle = box.accentBar;
+    ctx.fillRect(x + 14, kpiY + 8, 26, 3);
+
     ctx.fillStyle = pal.muted;
     ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(box.lbl, x + 14, kpiY + 22);
+    ctx.fillText(box.lbl, x + 14, kpiY + 24);
 
     ctx.fillStyle = box.valCol;
     ctx.font = '900 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(box.val, x + 14, kpiY + 50);
+    ctx.fillText(box.val, x + 14, kpiY + 51);
 
     ctx.fillStyle = box.subCol;
     ctx.font = '700 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(box.sub, x + 14, kpiY + 70);
+    ctx.fillText(box.sub, x + 14, kpiY + 71);
   });
 
   // Dark Renewals & Finance Pen Banner
   const barY = kpiY + 92;
-  drawRoundRect(ctx, 24, barY, width - 48, 40, 8);
+  drawRoundRect(ctx, 24, barY, width - 48, 40, 10);
   ctx.fillStyle = pal.bannerBg;
   ctx.fill();
 
-  const renStatus = totalRen >= renTgt ? ' (Target Hit!)' : '';
+  const renHit = totalRen >= renTgt;
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`Site Renewals: ${totalRen}/${renTgt}${renStatus}`, 38, barY + 25);
+  ctx.fillText(`Site Renewals: ${totalRen}/${renTgt}`, 38, barY + 25);
+
+  if (renHit) {
+    ctx.fillStyle = '#10b981';
+    ctx.font = '800 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+    ctx.fillText('(Target Hit!)', 175, barY + 25);
+  }
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`Finance Pen: ${avgFin}% (Tgt ${finTgt}%)`, width - 235, barY + 25);
+  ctx.fillText(`Finance Pen: ${avgFin}% (Tgt ${finTgt}%)`, width - 245, barY + 25);
 
-  let curY = barY + 50;
+  let curY = barY + 52;
 
   if (isTable) {
-    // 12-Column Table matching 79017_3.jpg structure & dark/light theme
-    drawRoundRect(ctx, 24, curY, width - 48, 38, 8);
+    // Elevated Table Header matching Card styling
+    drawRoundRect(ctx, 24, curY, width - 48, 40, 10);
     ctx.fillStyle = pal.bannerBg;
     ctx.fill();
 
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '800 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText('#', 38, curY + 23);
-    ctx.fillText('EXEC', 78, curY + 23);
-    ctx.fillText('CARS', 280, curY + 23);
-    ctx.fillText('F&I POT', 365, curY + 23);
-    ctx.fillText('PPU', 475, curY + 23);
-    ctx.fillText('PPS', 550, curY + 23);
-    ctx.fillText('REN', 620, curY + 23);
-    ctx.fillText('DEALS', 685, curY + 23);
-    ctx.fillText('APPTS', 780, curY + 23);
-    ctx.fillText('ENQ', 875, curY + 23);
-    ctx.fillText('PROD', 970, curY + 23);
-    ctx.fillText('PLG%', 1055, curY + 23);
+    ctx.fillText('#', 38, curY + 24);
+    ctx.fillText('EXEC', 84, curY + 24);
+    ctx.fillText('CARS', 290, curY + 24);
+    ctx.fillText('F&I POT', 370, curY + 24);
+    ctx.fillText('PPU', 485, curY + 24);
+    ctx.fillText('PPS', 560, curY + 24);
+    ctx.fillText('REN', 630, curY + 24);
+    ctx.fillText('DEALS', 695, curY + 24);
+    ctx.fillText('APPTS', 790, curY + 24);
+    ctx.fillText('ENQ', 885, curY + 24);
+    ctx.fillText('PROD', 980, curY + 24);
+    ctx.fillText('PLG%', 1068, curY + 24);
 
-    curY += 42;
+    curY += 46;
     execs.forEach((e, idx) => {
       const y = curY + idx * itemH;
+      const rowBoxH = itemH - 8;
       const cars = state.shareMode === 'month' ? (e.mtdCars || 0) + (e.bimCars || 0) : (e.wkCars || 0) * mult;
       const tgt = state.shareMode === 'month' ? (Number(e.planCars) || 12) : (Number(e.pledgeDeals) || e.wkTgt || 3) * mult;
       const pot = state.shareMode === 'month' ? (e.mtdPot || 0) + (e.bimPot || 0) : (e.wkPot || 0) * mult;
@@ -2335,66 +2383,96 @@ async function buildReportCanvas() {
       const plgPct = Math.round((cars / Math.max(1, tgt)) * 100);
 
       let rowBg = pal.cardBg;
-      if (idx === 0) rowBg = pal.row1;
-      else if (idx === 1) rowBg = pal.row2;
-      else if (idx === execs.length - 1) rowBg = pal.rowLast;
+      let rowBorder = pal.border;
+      let badgeBg = '#334155';
+      if (idx === 0) { rowBg = pal.row1; rowBorder = pal.row1Border; badgeBg = '#d97706'; }
+      else if (idx === 1) { rowBg = pal.row2; rowBorder = pal.row2Border; badgeBg = '#64748b'; }
+      else if (idx === 2) { rowBg = pal.row3; rowBorder = pal.row3Border; badgeBg = '#ea580c'; }
+      else if (idx === execs.length - 1) { rowBg = pal.rowLast; rowBorder = pal.rowLastBorder; badgeBg = '#dc2626'; }
 
+      ctx.save();
+      ctx.shadowColor = isLight ? 'rgba(15, 23, 42, 0.06)' : 'rgba(0, 0, 0, 0.28)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      drawRoundRect(ctx, 24, y, width - 48, rowBoxH, 12);
       ctx.fillStyle = rowBg;
-      ctx.fillRect(24, y, width - 48, itemH);
-      ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(24, y + itemH);
-      ctx.lineTo(width - 24, y + itemH);
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundRect(ctx, 24, y, width - 48, rowBoxH, 12);
+      ctx.strokeStyle = rowBorder;
+      ctx.lineWidth = idx === 0 || idx === execs.length - 1 ? 1.6 : 1.1;
       ctx.stroke();
 
-      ctx.fillStyle = pal.muted;
-      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`#${idx + 1}`, 38, y + 30);
+      // Rank badge pill
+      drawRoundRect(ctx, 34, y + 12, 34, 24, 7);
+      ctx.fillStyle = badgeBg;
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`#${idx + 1}`, 42, y + 28);
 
+      // Exec Name + quick star if 2.0+ PPS
       ctx.fillStyle = pal.text;
+      ctx.font = '900 14.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(e.name + (e.pps >= 2.0 ? ' ★' : ''), 78, y + 29);
+
+      // Cars
+      ctx.fillStyle = cars >= tgt ? pal.green : pal.text;
+      ctx.font = '900 14.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${cars}`, 292, y + 29);
+
+      // F&I Pot pill
+      drawRoundRect(ctx, 362, y + 11, 96, 26, 8);
+      ctx.fillStyle = pal.greenPillBg;
+      ctx.fill();
+      ctx.fillStyle = pal.green;
+      ctx.font = '900 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`£${pot.toLocaleString()}`, 372, y + 29);
+
+      // PPU
+      ctx.fillStyle = ppu >= ppuTgt ? pal.green : pal.amber;
       ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(e.name, 78, y + 30);
+      ctx.fillText(`£${ppu}`, 482, y + 29);
 
-      ctx.fillStyle = pal.text;
-      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${cars}`, 280, y + 30);
-
-      ctx.fillStyle = pal.text;
-      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`£${pot.toLocaleString()}`, 365, y + 30);
-
-      ctx.fillStyle = pal.text;
-      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`£${ppu}`, 475, y + 30);
-
+      // PPS
       ctx.fillStyle = e.pps >= ppsTgt ? pal.green : pal.amber;
+      ctx.font = '900 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(e.pps.toFixed(1), 558, y + 29);
+
+      // REN
+      ctx.fillStyle = pal.text;
       ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(e.pps.toFixed(1), 550, y + 30);
+      ctx.fillText(`${e.wtdRen || 0}`, 632, y + 29);
 
-      ctx.fillStyle = pal.text;
-      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${e.wtdRen || 0}`, 620, y + 30);
-
-      ctx.fillStyle = pal.text;
-      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${e.deals}/${pDeals}`, 685, y + 30);
-
-      ctx.fillStyle = pal.green;
-      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${e.appts}/${pAppts}`, 780, y + 30);
-
-      ctx.fillStyle = pal.text;
-      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${e.enq}/${pEnq}`, 875, y + 30);
-
-      ctx.fillStyle = pal.green;
-      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${e.prod}/${pProd}`, 970, y + 30);
-
-      ctx.fillStyle = plgPct >= 100 ? pal.green : pal.text;
+      // DEALS
+      ctx.fillStyle = e.deals >= pDeals ? pal.green : pal.text;
       ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-      ctx.fillText(`${plgPct}%`, 1055, y + 30);
+      ctx.fillText(`${e.deals}/${pDeals}`, 694, y + 29);
+
+      // APPTS
+      ctx.fillStyle = e.appts >= pAppts ? pal.green : pal.amber;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.appts}/${pAppts}`, 788, y + 29);
+
+      // ENQ
+      ctx.fillStyle = e.enq >= pEnq ? pal.green : pal.text;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.enq}/${pEnq}`, 882, y + 29);
+
+      // PROD
+      ctx.fillStyle = e.prod >= pProd ? pal.green : pal.amber;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.prod}/${pProd}`, 976, y + 29);
+
+      // PLG% pill
+      const plgHit = plgPct >= 100;
+      drawRoundRect(ctx, 1054, y + 11, 66, 26, 8);
+      ctx.fillStyle = plgHit ? pal.greenPillBg : pal.amberPillBg;
+      ctx.fill();
+      ctx.fillStyle = plgHit ? pal.green : pal.amber;
+      ctx.font = '900 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${plgPct}%`, 1066, y + 29);
     });
   } else {
     // Detailed Exec Cards matching main Cards layout + dark/light theme
@@ -2420,14 +2498,21 @@ async function buildReportCanvas() {
       let cardBg = pal.cardBg;
       let borderCol = pal.border;
       let badgeBg = '#334155';
-      if (idx === 0) { cardBg = pal.row1; borderCol = '#eab308'; badgeBg = '#d97706'; }
-      else if (idx === 1) { cardBg = pal.row2; borderCol = '#94a3b8'; badgeBg = '#64748b'; }
-      else if (idx === 2) { cardBg = pal.row3; borderCol = '#fb923c'; badgeBg = '#ea580c'; }
-      else if (idx === execs.length - 1) { cardBg = pal.rowLast; borderCol = pal.red; badgeBg = '#dc2626'; }
+      if (idx === 0) { cardBg = pal.row1; borderCol = pal.row1Border; badgeBg = '#d97706'; }
+      else if (idx === 1) { cardBg = pal.row2; borderCol = pal.row2Border; badgeBg = '#64748b'; }
+      else if (idx === 2) { cardBg = pal.row3; borderCol = pal.row3Border; badgeBg = '#ea580c'; }
+      else if (idx === execs.length - 1) { cardBg = pal.rowLast; borderCol = pal.rowLastBorder; badgeBg = '#dc2626'; }
 
+      ctx.save();
+      ctx.shadowColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(0, 0, 0, 0.35)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
       drawRoundRect(ctx, 20, y, width - 40, itemH - 12, 18);
       ctx.fillStyle = cardBg;
       ctx.fill();
+      ctx.restore();
+
+      drawRoundRect(ctx, 20, y, width - 40, itemH - 12, 18);
       ctx.strokeStyle = borderCol;
       ctx.lineWidth = 1.8;
       ctx.stroke();
@@ -2447,7 +2532,7 @@ async function buildReportCanvas() {
       const pillY = y + 44;
       if (e.pps >= 2.0) {
         drawRoundRect(ctx, pillX, pillY, 82, 20, 999);
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
+        ctx.fillStyle = pal.amberPillBg;
         ctx.fill();
         ctx.fillStyle = pal.amber;
         ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
@@ -2456,7 +2541,7 @@ async function buildReportCanvas() {
       }
       if (ppu >= ppuTgt) {
         drawRoundRect(ctx, pillX, pillY, 84, 20, 999);
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+        ctx.fillStyle = pal.greenPillBg;
         ctx.fill();
         ctx.fillStyle = pal.green;
         ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
@@ -2559,10 +2644,60 @@ function canvasToPngBlob(canvas) {
   });
 }
 
-async function shareWhatsAppImageOnly() {
+
+let exportGallery = [];
+
+async function createSnapshotIntoPicker() {
   const filename = getReportFilename();
   const canvas = await buildReportCanvas();
   const blob = await canvasToPngBlob(canvas);
+  if (!blob) {
+    showToast('Could not generate PNG');
+    return;
+  }
+  const dataUrl = canvas.toDataURL('image/png');
+  const item = {
+    id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    filename,
+    label: `${filename} (${state.shareMode.toUpperCase()} • ${state.shareLayout.toUpperCase()})`,
+    blob,
+    dataUrl
+  };
+  exportGallery.unshift(item);
+  if (exportGallery.length > 10) exportGallery.pop();
+  refreshShareImagePicker(item.id);
+  showToast(`Added ${filename} to chooser`);
+}
+
+function refreshShareImagePicker(selectId) {
+  const sel = document.getElementById('shareImageSelect');
+  if (!sel) return;
+  if (!exportGallery.length) {
+    sel.innerHTML = `<option value="__current__">Current Selection (${getReportFilename()})</option>`;
+    return;
+  }
+  sel.innerHTML = `<option value="__current__">Fresh Current (${getReportFilename()})</option>` +
+    exportGallery.map(g => `<option value="${g.id}">${g.label}</option>`).join('');
+  if (selectId) sel.value = selectId;
+}
+
+async function getSelectedReportAsset() {
+  const sel = document.getElementById('shareImageSelect');
+  const val = sel ? sel.value : '__current__';
+  if (val && val !== '__current__') {
+    const found = exportGallery.find(g => g.id === val);
+    if (found) {
+      return { filename: found.filename, blob: found.blob, canvas: null };
+    }
+  }
+  const filename = getReportFilename();
+  const canvas = await buildReportCanvas();
+  const blob = await canvasToPngBlob(canvas);
+  return { filename, blob, canvas };
+}
+
+async function shareWhatsAppImageOnly() {
+  const { filename, blob } = await getSelectedReportAsset();
   if (!blob) {
     showToast('Could not generate PNG');
     return;
@@ -2595,8 +2730,7 @@ async function shareWhatsAppImageOnly() {
 }
 
 async function copyReportImage() {
-  const canvas = await buildReportCanvas();
-  const blob = await canvasToPngBlob(canvas);
+  const { blob } = await getSelectedReportAsset();
   if (blob && navigator.clipboard && window.ClipboardItem) {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
@@ -2608,9 +2742,7 @@ async function copyReportImage() {
 }
 
 async function downloadReportImage() {
-  const filename = getReportFilename();
-  const canvas = await buildReportCanvas();
-  const blob = await canvasToPngBlob(canvas);
+  const { filename, blob } = await getSelectedReportAsset();
   if (!blob) {
     showToast('Could not generate PNG');
     return;
