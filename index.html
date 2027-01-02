@@ -1181,12 +1181,14 @@
 
 <script>
 const DEFAULT_EXECS = [
-  { id: 'nabeel', name: 'Nabeel Akhtar', planCars: 14, planPot: 8400, pledgeEnq: 14, pledgeAppts: 7, pledgeDeals: 4, pledgeProd: 8, wkCars: 4, wkTgt: 4, wkPot: 2450, finPct: 28, pps: 2.0, deals: 4, dealsTgt: 4, appts: 9, apptsTgt: 7, enq: 16, enqTgt: 14, prod: 8, prodTgt: 8, mtdCars: 15, mtdPot: 9350, pledgeHit: 114, enqToAppt: 56, apptToDeal: 44, citNow: 88, winning: 'Volume & Product', workOn: 'Keep Finance % High', wtdInMo: 3, wtdFwd: 1, wtdRen: 2, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
-  { id: 'tim', name: 'Tim Dunstone', planCars: 12, planPot: 7800, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 7, wkCars: 3, wkTgt: 3, wkPot: 1950, finPct: 35, pps: 2.3, deals: 3, dealsTgt: 3, appts: 7, apptsTgt: 6, enq: 12, enqTgt: 12, prod: 7, prodTgt: 7, mtdCars: 14, mtdPot: 9100, pledgeHit: 100, enqToAppt: 58, apptToDeal: 43, citNow: 92, winning: 'PPU & PPS Leader', workOn: 'Enquiry Volume', wtdInMo: 5, wtdFwd: 0, wtdRen: 1, wtdFin: 2, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
-  { id: 'mia', name: 'Mia Lipscombe', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 3, wkTgt: 3, wkPot: 1900, finPct: 30, pps: 2.0, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 13, enqTgt: 12, prod: 6, prodTgt: 6, mtdCars: 12, mtdPot: 7500, pledgeHit: 100, enqToAppt: 46, apptToDeal: 50, citNow: 81, winning: 'Clinical Closing', workOn: 'CitNOW Consistency', wtdInMo: 2, wtdFwd: 1, wtdRen: 1, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
-  { id: 'artur', name: 'Artur', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 3, wkTgt: 3, wkPot: 1620, finPct: 24, pps: 1.9, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 11, enqTgt: 12, prod: 5, prodTgt: 6, mtdCars: 11, mtdPot: 5970, pledgeHit: 88, enqToAppt: 55, apptToDeal: 50, citNow: 74, winning: 'Steady Weekly Hit', workOn: 'Product Attachment', wtdInMo: 2, wtdFwd: 1, wtdRen: 0, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
-  { id: 'haseeb', name: 'Haseeb Rashid', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 2, wkTgt: 3, wkPot: 1020, finPct: 50, pps: 2.0, deals: 2, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 10, mtdPot: 5210, pledgeHit: 67, enqToAppt: 55, apptToDeal: 50, citNow: 68, winning: 'Finance Pen (50%)', workOn: 'F&I PPU & Deals', wtdInMo: 1, wtdFwd: 1, wtdRen: 1, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
-  { id: 'nick', name: 'Nick Stacey', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 2, wkTgt: 3, wkPot: 1000, finPct: 22, pps: 2.0, deals: 2, dealsTgt: 3, appts: 5, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 9, mtdPot: 4500, pledgeHit: 63, enqToAppt: 50, apptToDeal: 40, citNow: 65, winning: 'PPS Standard', workOn: 'Daily Appointments', wtdInMo: 1, wtdFwd: 1, wtdRen: 0, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false }
+  { id: 'nabeel_akhtar', name: 'Nabeel Akhtar', email: 'nabeel.akhtar@waylands.co.uk', planCars: 14, planPot: 8400, pledgeEnq: 14, pledgeAppts: 7, pledgeDeals: 4, pledgeProd: 8, wkCars: 4, wkTgt: 4, wkPot: 2450, finPct: 28, pps: 2.0, deals: 4, dealsTgt: 4, appts: 9, apptsTgt: 7, enq: 16, enqTgt: 14, prod: 8, prodTgt: 8, mtdCars: 15, mtdPot: 9350, pledgeHit: 114, enqToAppt: 56, apptToDeal: 44, citNow: 88, winning: 'Volume & Product', workOn: 'Keep Finance % High', wtdInMo: 3, wtdFwd: 1, wtdRen: 2, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'artur_chamera', name: 'Artur Chamera', email: 'artur.chamera@waylands.co.uk', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 3, wkTgt: 3, wkPot: 1620, finPct: 24, pps: 1.9, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 11, enqTgt: 12, prod: 5, prodTgt: 6, mtdCars: 11, mtdPot: 5970, pledgeHit: 88, enqToAppt: 55, apptToDeal: 50, citNow: 74, winning: 'Steady Weekly Hit', workOn: 'Product Attachment', wtdInMo: 2, wtdFwd: 1, wtdRen: 0, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'tim_dunstone', name: 'Tim Dunstone', email: 'Tim.Dunstone@waylands.co.uk', planCars: 12, planPot: 7800, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 7, wkCars: 3, wkTgt: 3, wkPot: 1950, finPct: 35, pps: 2.3, deals: 3, dealsTgt: 3, appts: 7, apptsTgt: 6, enq: 12, enqTgt: 12, prod: 7, prodTgt: 7, mtdCars: 14, mtdPot: 9100, pledgeHit: 100, enqToAppt: 58, apptToDeal: 43, citNow: 92, winning: 'PPU & PPS Leader', workOn: 'Enquiry Volume', wtdInMo: 5, wtdFwd: 0, wtdRen: 1, wtdFin: 2, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'cory_grant', name: 'Cory Grant', email: 'cory.grant@waylands.co.uk', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 2, wkTgt: 3, wkPot: 1100, finPct: 24, pps: 1.8, deals: 2, dealsTgt: 3, appts: 5, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 8, mtdPot: 4400, pledgeHit: 67, enqToAppt: 50, apptToDeal: 40, citNow: 75, winning: 'Steady Follow-Up', workOn: 'Deal Closing Pace', wtdInMo: 1, wtdFwd: 1, wtdRen: 0, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'mia_lipscombe', name: 'Mia Lipscombe', email: 'mia.lipscombe@waylands.co.uk', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 3, wkTgt: 3, wkPot: 1900, finPct: 30, pps: 2.0, deals: 3, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 13, enqTgt: 12, prod: 6, prodTgt: 6, mtdCars: 12, mtdPot: 7500, pledgeHit: 100, enqToAppt: 46, apptToDeal: 50, citNow: 81, winning: 'Clinical Closing', workOn: 'CitNOW Consistency', wtdInMo: 2, wtdFwd: 1, wtdRen: 1, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'haseeb_rashid', name: 'Haseeb Rashid', email: 'haseeb.rashid@waylands.co.uk', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 2, wkTgt: 3, wkPot: 1020, finPct: 50, pps: 2.0, deals: 2, dealsTgt: 3, appts: 6, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 10, mtdPot: 5210, pledgeHit: 67, enqToAppt: 55, apptToDeal: 50, citNow: 68, winning: 'Finance Pen (50%)', workOn: 'F&I PPU & Deals', wtdInMo: 1, wtdFwd: 1, wtdRen: 1, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'nick_stacey', name: 'Nick Stacey', email: 'nick.stacey@waylands.co.uk', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 2, wkTgt: 3, wkPot: 1000, finPct: 22, pps: 2.0, deals: 2, dealsTgt: 3, appts: 5, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 9, mtdPot: 4500, pledgeHit: 63, enqToAppt: 50, apptToDeal: 40, citNow: 65, winning: 'PPS Standard', workOn: 'Daily Appointments', wtdInMo: 1, wtdFwd: 1, wtdRen: 0, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false },
+  { id: 'charles_jesus', name: 'Charles Jesus', email: 'charles.jesus@waylands.co.uk', planCars: 12, planPot: 7200, pledgeEnq: 12, pledgeAppts: 6, pledgeDeals: 3, pledgeProd: 6, wkCars: 2, wkTgt: 3, wkPot: 1150, finPct: 25, pps: 1.9, deals: 2, dealsTgt: 3, appts: 5, apptsTgt: 6, enq: 10, enqTgt: 12, prod: 4, prodTgt: 6, mtdCars: 8, mtdPot: 4600, pledgeHit: 67, enqToAppt: 50, apptToDeal: 40, citNow: 76, winning: 'Consistent Activity', workOn: 'F&I Pot & Products', wtdInMo: 1, wtdFwd: 1, wtdRen: 0, wtdFin: 1, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false }
 ];
 
 const DEFAULT_TARGETS = { wkCars: 3, deals: 3, appts: 6, enq: 12, prod: 6, ppu: 600, fin: 20, ppsTarget: 1.7, renewals: 4, club200: 200, buffer: 5, pin: '2027' };
@@ -1198,10 +1200,10 @@ function loadStored(key, fallback) {
   } catch (e) { return fallback; }
 }
 
-let EXECS = loadStored('waylands_execs_v8', JSON.parse(JSON.stringify(DEFAULT_EXECS)));
-let TARGETS = loadStored('waylands_targets_v8', Object.assign({}, DEFAULT_TARGETS));
-let BIM_BY_MONTH = loadStored('waylands_bim_v8', {});
-let ROSTER_BY_MONTH = loadStored('waylands_roster_v8', {});
+let EXECS = loadStored('waylands_execs_v12', JSON.parse(JSON.stringify(DEFAULT_EXECS)));
+let TARGETS = loadStored('waylands_targets_v12', Object.assign({}, DEFAULT_TARGETS));
+let BIM_BY_MONTH = loadStored('waylands_bim_v12', {});
+let ROSTER_BY_MONTH = loadStored('waylands_roster_v12', {});
 
 let state = {
   profile: localStorage.getItem('waylands_manager_profile') || 'GP',
@@ -1276,7 +1278,7 @@ function populateWeeks() {
 function getMonthRoster(mKey) {
   if (!ROSTER_BY_MONTH[mKey]) {
     ROSTER_BY_MONTH[mKey] = EXECS.map(e => e.id);
-    localStorage.setItem('waylands_roster_v8', JSON.stringify(ROSTER_BY_MONTH));
+    localStorage.setItem('waylands_roster_v12', JSON.stringify(ROSTER_BY_MONTH));
   }
   const ids = ROSTER_BY_MONTH[mKey];
   return ids.map(id => EXECS.find(e => e.id === id)).filter(Boolean);
@@ -1772,7 +1774,7 @@ function saveDailyEntry() {
     const tgt = TARGETS.wkCars || e.wkTgt;
     e.pledgeHit = Math.round((e.wkCars / Math.max(1, tgt)) * 100);
   });
-  localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
   closeModal('entryModal');
   render();
   showToast('Showroom entry saved');
@@ -1853,7 +1855,7 @@ function savePledgesTab() {
     const e = EXECS.find(x => x.id === inp.dataset.plProd);
     if (e) e.pledgeProd = Math.max(0, Number(inp.value) || 0);
   });
-  localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
   closeModal('settingsModal');
   render();
   showToast('Individual pledges saved');
@@ -1862,7 +1864,7 @@ function savePledgesTab() {
 function saveGeneralSettings() {
   const newPin = document.getElementById('pinInput').value.trim();
   if (newPin) TARGETS.pin = newPin;
-  localStorage.setItem('waylands_targets_v8', JSON.stringify(TARGETS));
+  localStorage.setItem('waylands_targets_v12', JSON.stringify(TARGETS));
   closeModal('settingsModal');
   render();
   showToast('General settings saved');
@@ -1883,8 +1885,8 @@ function saveTargetsTab() {
   TARGETS.ppsTarget = Number(document.getElementById('tgtPps').value) || 1.7;
   TARGETS.club200 = Number(document.getElementById('tgt200Club').value) || 200;
   TARGETS.buffer = Number(document.getElementById('tgtBuffer').value) || 5;
-  localStorage.setItem('waylands_targets_v8', JSON.stringify(TARGETS));
-  localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_targets_v12', JSON.stringify(TARGETS));
+  localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
   closeModal('settingsModal');
   render();
   showToast('Payplan targets & benchmarks saved');
@@ -1912,7 +1914,7 @@ function applyRosterChange(mKey, fn) {
     const current = [...(ROSTER_BY_MONTH[k] || EXECS.map(x => x.id))];
     ROSTER_BY_MONTH[k] = fn(current);
   });
-  localStorage.setItem('waylands_roster_v8', JSON.stringify(ROSTER_BY_MONTH));
+  localStorage.setItem('waylands_roster_v12', JSON.stringify(ROSTER_BY_MONTH));
 }
 
 function addMonthlyStarter() {
@@ -1929,7 +1931,7 @@ function addMonthlyStarter() {
     winning: 'New Starter Onboarding', workOn: 'Daily Activity & Enquiries',
     wtdInMo: 0, wtdFwd: 0, wtdRen: 0, wtdFin: 0, bimCars: 0, bimRen: 0, bimFin: 0, bimProd: 0, bimPot: 0, dayOff: false
   });
-  localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
   applyRosterChange(mKey, arr => arr.includes(id) ? arr : [...arr, id]);
   inp.value = '';
   renderStaffTab();
@@ -2014,13 +2016,13 @@ function clearBimTab() {
 function saveBimTab() {
   const mKey = document.getElementById('bimMonthSelect').value;
   BIM_BY_MONTH[mKey] = JSON.parse(JSON.stringify(bimDraft));
-  localStorage.setItem('waylands_bim_v8', JSON.stringify(BIM_BY_MONTH));
+  localStorage.setItem('waylands_bim_v12', JSON.stringify(BIM_BY_MONTH));
   if (document.getElementById('monthSelect').value === mKey) {
     EXECS.forEach(e => {
       const d = bimDraft[e.id];
       if (d) { e.bimCars = d.cars; e.bimRen = d.ren; e.bimFin = d.fin; e.bimProd = d.prod; e.bimPot = d.pot; }
     });
-    localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
+    localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
   }
   closeModal('settingsModal');
   render();
@@ -2032,10 +2034,10 @@ function loadDemoData() {
   TARGETS = Object.assign({}, DEFAULT_TARGETS);
   ROSTER_BY_MONTH = {};
   BIM_BY_MONTH = {};
-  localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
-  localStorage.setItem('waylands_targets_v8', JSON.stringify(TARGETS));
-  localStorage.removeItem('waylands_roster_v8');
-  localStorage.removeItem('waylands_bim_v8');
+  localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_targets_v12', JSON.stringify(TARGETS));
+  localStorage.removeItem('waylands_roster_v12');
+  localStorage.removeItem('waylands_bim_v12');
   closeModal('settingsModal');
   render();
   showToast('Demo data restored');
@@ -2050,7 +2052,7 @@ function resetMonthData() {
   EXECS.forEach(e => {
     e.wkCars = 0; e.wkPot = 0; e.deals = 0; e.appts = 0; e.enq = 0; e.prod = 0; e.pledgeHit = 0; e.bimCars = 0;
   });
-  localStorage.setItem('waylands_execs_v8', JSON.stringify(EXECS));
+  localStorage.setItem('waylands_execs_v12', JSON.stringify(EXECS));
   closeModal('settingsModal');
   render();
   showToast('Figures reset to 0');
@@ -2067,10 +2069,6 @@ function getEmailText() {
     ? `Sales Pledge Oxford — Good Day (${period})`
     : `Sales Pledge Oxford — Focus (${period})`;
   return { subj, body };
-}
-function updateEmailPreview() {
-  const { subj, body } = getEmailText();
-  document.getElementById('emailPreview').textContent = `Subject: ${subj}\n\n${body}`;
 }
 function openShareHub() {
   state.shareMode = state.mode;
@@ -2283,9 +2281,50 @@ async function downloadReportImage() {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   showToast(`Saved ${filename}`);
 }
+const SALES_EXEC_EMAILS = [
+  'nabeel.akhtar@waylands.co.uk',
+  'artur.chamera@waylands.co.uk',
+  'Tim.Dunstone@waylands.co.uk',
+  'cory.grant@waylands.co.uk',
+  'mia.lipscombe@waylands.co.uk',
+  'haseeb.rashid@waylands.co.uk',
+  'nick.stacey@waylands.co.uk',
+  'charles.jesus@waylands.co.uk'
+];
+
+const CC_EMAIL_RECIPIENTS = [
+  'paul.walls@waylands.co.uk',
+  'peter.hitchman@waylands.co.uk',
+  'simon.bishop@waylands.co.uk',
+  'gareth.potter@waylands.co.uk',
+  'richard.grose@waylands.co.uk'
+];
+
+function getSalesExecRecipients() {
+  const fromExecs = EXECS.map(e => e.email).filter(Boolean);
+  return fromExecs.length ? fromExecs : SALES_EXEC_EMAILS;
+}
+
+function getCcRecipients() {
+  return CC_EMAIL_RECIPIENTS;
+}
+
+function updateEmailPreview() {
+  const { subj, body } = getEmailText();
+  const toList = getSalesExecRecipients().join(', ');
+  const ccList = getCcRecipients().join(', ');
+  document.getElementById('emailPreview').textContent = `To: ${toList}
+Cc: ${ccList}
+Subject: ${subj}
+
+${body}`;
+}
+
 function sendOutlookEmail() {
   const { subj, body } = getEmailText();
-  window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const toParam = encodeURIComponent(getSalesExecRecipients().join(','));
+  const ccParam = encodeURIComponent(getCcRecipients().join(','));
+  window.location.href = `mailto:${toParam}?cc=${ccParam}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
 
 if ('serviceWorker' in navigator) {
