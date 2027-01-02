@@ -2063,8 +2063,14 @@ function getEmailText() {
   const sender = state.profile === 'GP' ? 'Gareth' : 'Rich';
   const period = state.shareMode === 'week' ? 'the week' : state.shareMode === 'month' ? 'the month' : 'the 90 Day Form';
   const body = state.tone === 'good'
-    ? `Good day — please see where you stand for ${period}.\n\nCheers,\n${sender}`
-    : `Focus needed — please see where you stand for ${period}. Let's tighten up and push on tomorrow.\n\nCheers,\n${sender}`;
+    ? `Good day — please see where you stand for ${period}.
+
+Cheers,
+${sender}`
+    : `Focus needed — please see where you stand for ${period}. Let's tighten up and push on tomorrow.
+
+Cheers,
+${sender}`;
   const subj = state.tone === 'good'
     ? `Sales Pledge Oxford — Good Day (${period})`
     : `Sales Pledge Oxford — Focus (${period})`;
@@ -2097,21 +2103,36 @@ function getReportFilename() {
   const dd = String(now.getDate()).padStart(2, '0');
   const mm = String(now.getMonth() + 1).padStart(2, '0');
   const yyyy = now.getFullYear();
-  const tag = state.shareMode === '90d' ? '90-day-form' : state.shareMode;
-  return `${dd}-${mm}-${yyyy}-${tag}.png`;
+  const layoutTag = state.shareLayout === 'table' ? 'table' : 'card';
+  const periodTag = state.shareMode === '90d' ? '90-day-form' : state.shareMode;
+  return `${dd}-${mm}-${yyyy}-${periodTag}-${layoutTag}.png`;
 }
 
-function buildReportCanvas() {
+function drawRoundRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+async function buildReportCanvas() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
   const mKey = document.getElementById('monthSelect').value;
   const monthLabel = document.getElementById('monthSelect').options[document.getElementById('monthSelect').selectedIndex]?.text || mKey;
   const wkLabel = document.getElementById('weekSelect').options[document.getElementById('weekSelect').selectedIndex]?.text || '';
-  const periodTitle = state.shareMode === 'week'
-    ? `${monthLabel} • ${wkLabel} (Week)`
-    : state.shareMode === 'month'
-      ? `${monthLabel} (Month)`
-      : `${monthLabel} (90 Day Form)`;
   const sender = state.profile === 'GP' ? 'Gareth' : 'Rich';
+  const modeTitle = state.shareMode === 'week'
+    ? `${monthLabel} • ${wkLabel} • WEEK`
+    : state.shareMode === 'month'
+      ? `${monthLabel} • MONTH`
+      : `${monthLabel} • 90-DAY FORM`;
+  const layoutTitle = state.shareLayout === 'table' ? 'TABLE' : 'CARDS';
   const mult = state.shareMode === 'week' ? 1 : state.shareMode === 'month' ? 4 : 12;
+  const isTable = state.shareLayout === 'table';
 
   const execs = [...getMonthRoster(mKey)].sort((a, b) => {
     const qa = (a.wkPot || 0) * mult + (a.finPct || 0) * 25 + (a.prod || 0) * 180 + (a.pps || 0) * 250;
@@ -2128,13 +2149,60 @@ function buildReportCanvas() {
   const totalPot = state.shareMode === 'month'
     ? execs.reduce((a, e) => a + (e.mtdPot || 0) + (e.bimPot || 0), 0)
     : execs.reduce((a, e) => a + (e.wkPot || 0) * mult, 0);
+  const pct = Math.min(100, Math.round((totalCars / Math.max(1, totalTgt)) * 100));
+  const avgPpu = Math.round(totalPot / Math.max(1, totalCars));
+  const ppuTgt = Number(TARGETS.ppu) || 600;
+  const avgPps = execs.length ? (execs.reduce((a, e) => a + (e.pps || 0), 0) / execs.length) : 0;
+  const ppsTgt = Number(TARGETS.ppsTarget) || 1.7;
+  const avgFin = execs.length ? Math.round(execs.reduce((a, e) => a + (e.finPct || 0), 0) / execs.length) : 0;
+  const finTgt = Number(TARGETS.fin) || 20;
+  const totalRen = execs.reduce((a, e) => a + (e.wtdRen || 0) + (e.bimRen || 0), 0);
+  const renTgt = Number(TARGETS.renewals) || 4;
+  const potTgt = state.shareMode === 'month'
+    ? execs.reduce((a, e) => a + (Number(e.planPot) || 7200), 0)
+    : totalTgt * ppuTgt;
 
-  const rowH = 58;
-  const headerH = 195;
-  const footerH = 44;
-  const height = headerH + execs.length * rowH + footerH;
-  const width = 760;
+  const pal = isLight ? {
+    pageBg: '#edf2f7',
+    bannerBg: '#0f172a',
+    cardBg: '#ffffff',
+    subBg: '#f8fafc',
+    border: '#cbd5e1',
+    text: '#0f172a',
+    muted: '#64748b',
+    green: '#059669',
+    amber: '#d97706',
+    red: '#dc2626',
+    row1: '#fef9c3',
+    row2: '#f1f5f9',
+    row3: '#ffedd5',
+    rowLast: '#fef2f2'
+  } : {
+    pageBg: '#070d18',
+    bannerBg: '#0b1526',
+    cardBg: '#111c2f',
+    subBg: '#17243b',
+    border: 'rgba(148, 163, 184, 0.22)',
+    text: '#f8fafc',
+    muted: '#94a3b8',
+    green: '#10b981',
+    amber: '#f59e0b',
+    red: '#f87171',
+    row1: '#1d2418',
+    row2: '#162033',
+    row3: '#241b16',
+    rowLast: '#241218'
+  };
+
+  const width = isTable ? 1140 : 580;
   const scale = 2;
+  const topH = 82;
+  const kpiStripH = 104;
+  const summaryBarH = 52;
+  const tableHeadH = isTable ? 44 : 0;
+  const itemH = isTable ? 50 : 288;
+  const bottomH = 24;
+  const height = topH + kpiStripH + summaryBarH + tableHeadH + execs.length * itemH + bottomH;
 
   const canvas = document.createElement('canvas');
   canvas.width = width * scale;
@@ -2142,68 +2210,345 @@ function buildReportCanvas() {
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
 
-  // Background
-  ctx.fillStyle = '#0b1526';
+  // Outer background
+  ctx.fillStyle = pal.pageBg;
   ctx.fillRect(0, 0, width, height);
 
-  // Top banner card
-  ctx.fillStyle = '#111c2f';
-  ctx.fillRect(24, 24, width - 48, 148);
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(24, 24, width - 48, 148);
+  // Top Header Banner
+  ctx.fillStyle = pal.bannerBg;
+  ctx.fillRect(0, 0, width, topH);
 
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText('WAYLANDS VOLVO OXFORD • SALES PLEDGE', 44, 54);
-
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = '900 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(periodTitle, 44, 86);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 21px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+  ctx.fillText(`SALES PLEDGE OXFORD — ${modeTitle} • ${layoutTitle}`, 24, 35);
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '700 15px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`Site Cars: ${totalCars} / ${totalTgt}`, 44, 126);
+  ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+  ctx.fillText(`${monthLabel} • Updated by ${sender}`, 24, 60);
 
-  ctx.fillStyle = '#10b981';
-  ctx.font = '900 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`F&I Pot: £${totalPot.toLocaleString()}`, 44, 156);
+  // 4 Summary KPI Boxes (matching 79017_3.jpg)
+  const kpiGap = 12;
+  const kpiW = (width - 48 - kpiGap * 3) / 4;
+  const kpiY = topH + 14;
+  const kpisTop = [
+    {
+      lbl: 'SITE TARGET',
+      val: `${totalCars}/${totalTgt}`,
+      sub: `${pct}%`,
+      valCol: pal.text,
+      subCol: pal.muted
+    },
+    {
+      lbl: 'SITE F&I POT',
+      val: `£${totalPot.toLocaleString()}`,
+      sub: `Tgt £${potTgt.toLocaleString()}`,
+      valCol: pal.text,
+      subCol: pal.muted
+    },
+    {
+      lbl: 'AVG F&I PPU',
+      val: `£${avgPpu}`,
+      sub: `Tgt £${ppuTgt}`,
+      valCol: pal.text,
+      subCol: pal.muted
+    },
+    {
+      lbl: 'AVG PPS',
+      val: avgPps.toFixed(1),
+      sub: avgPps >= ppsTgt ? 'Good' : 'Watch',
+      valCol: pal.text,
+      subCol: pal.green
+    }
+  ];
 
-  // Exec rows
-  execs.forEach((e, idx) => {
-    const y = headerH + idx * rowH;
-    const cars = state.shareMode === 'month' ? (e.mtdCars || 0) + (e.bimCars || 0) : (e.wkCars || 0) * mult;
-    const tgt = state.shareMode === 'month' ? (Number(e.planCars) || 12) : (Number(e.pledgeDeals) || e.wkTgt || 3) * mult;
-    const pot = state.shareMode === 'month' ? (e.mtdPot || 0) + (e.bimPot || 0) : (e.wkPot || 0) * mult;
-    const ppu = Math.round(pot / Math.max(1, cars));
+  kpisTop.forEach((box, i) => {
+    const x = 24 + i * (kpiW + kpiGap);
+    drawRoundRect(ctx, x, kpiY, kpiW, 82, 10);
+    ctx.fillStyle = pal.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
 
-    ctx.fillStyle = idx % 2 === 0 ? '#111c2f' : '#152238';
-    ctx.fillRect(24, y, width - 48, rowH - 6);
+    ctx.fillStyle = pal.muted;
+    ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+    ctx.fillText(box.lbl, x + 14, kpiY + 22);
 
-    ctx.fillStyle = idx === 0 ? '#fbbf24' : idx === 1 ? '#e2e8f0' : idx === 2 ? '#fb923c' : '#94a3b8';
-    ctx.font = '900 16px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(`#${idx + 1}`, 40, y + 32);
+    ctx.fillStyle = box.valCol;
+    ctx.font = '900 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+    ctx.fillText(box.val, x + 14, kpiY + 50);
 
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '800 16px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(e.name, 86, y + 32);
-
-    ctx.fillStyle = cars >= tgt ? '#10b981' : '#f59e0b';
-    ctx.font = '800 15px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(`${cars}/${tgt} Cars`, 360, y + 32);
-
-    ctx.fillStyle = '#10b981';
-    ctx.font = '900 16px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(`£${pot.toLocaleString()}`, 490, y + 32);
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '700 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-    ctx.fillText(`£${ppu} PPU • ${e.pps.toFixed(1)} PPS`, 600, y + 32);
+    ctx.fillStyle = box.subCol;
+    ctx.font = '700 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+    ctx.fillText(box.sub, x + 14, kpiY + 70);
   });
 
-  ctx.fillStyle = '#64748b';
-  ctx.font = '700 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
-  ctx.fillText(`Generated by ${sender} • Waylands Sales Pledge`, 44, height - 14);
+  // Dark Renewals & Finance Pen Banner
+  const barY = kpiY + 92;
+  drawRoundRect(ctx, 24, barY, width - 48, 40, 8);
+  ctx.fillStyle = pal.bannerBg;
+  ctx.fill();
+
+  const renStatus = totalRen >= renTgt ? ' (Target Hit!)' : '';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+  ctx.fillText(`Site Renewals: ${totalRen}/${renTgt}${renStatus}`, 38, barY + 25);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+  ctx.fillText(`Finance Pen: ${avgFin}% (Tgt ${finTgt}%)`, width - 235, barY + 25);
+
+  let curY = barY + 50;
+
+  if (isTable) {
+    // 12-Column Table matching 79017_3.jpg structure & dark/light theme
+    drawRoundRect(ctx, 24, curY, width - 48, 38, 8);
+    ctx.fillStyle = pal.bannerBg;
+    ctx.fill();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '800 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+    ctx.fillText('#', 38, curY + 23);
+    ctx.fillText('EXEC', 78, curY + 23);
+    ctx.fillText('CARS', 280, curY + 23);
+    ctx.fillText('F&I POT', 365, curY + 23);
+    ctx.fillText('PPU', 475, curY + 23);
+    ctx.fillText('PPS', 550, curY + 23);
+    ctx.fillText('REN', 620, curY + 23);
+    ctx.fillText('DEALS', 685, curY + 23);
+    ctx.fillText('APPTS', 780, curY + 23);
+    ctx.fillText('ENQ', 875, curY + 23);
+    ctx.fillText('PROD', 970, curY + 23);
+    ctx.fillText('PLG%', 1055, curY + 23);
+
+    curY += 42;
+    execs.forEach((e, idx) => {
+      const y = curY + idx * itemH;
+      const cars = state.shareMode === 'month' ? (e.mtdCars || 0) + (e.bimCars || 0) : (e.wkCars || 0) * mult;
+      const tgt = state.shareMode === 'month' ? (Number(e.planCars) || 12) : (Number(e.pledgeDeals) || e.wkTgt || 3) * mult;
+      const pot = state.shareMode === 'month' ? (e.mtdPot || 0) + (e.bimPot || 0) : (e.wkPot || 0) * mult;
+      const ppu = Math.round(pot / Math.max(1, cars));
+      const pEnq = (Number(e.pledgeEnq) || 12) * mult;
+      const pAppts = (Number(e.pledgeAppts) || 6) * mult;
+      const pDeals = (Number(e.pledgeDeals) || 3) * mult;
+      const pProd = (Number(e.pledgeProd) || 6) * mult;
+      const plgPct = Math.round((cars / Math.max(1, tgt)) * 100);
+
+      let rowBg = pal.cardBg;
+      if (idx === 0) rowBg = pal.row1;
+      else if (idx === 1) rowBg = pal.row2;
+      else if (idx === execs.length - 1) rowBg = pal.rowLast;
+
+      ctx.fillStyle = rowBg;
+      ctx.fillRect(24, y, width - 48, itemH);
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(24, y + itemH);
+      ctx.lineTo(width - 24, y + itemH);
+      ctx.stroke();
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`#${idx + 1}`, 38, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(e.name, 78, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${cars}`, 280, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`£${pot.toLocaleString()}`, 365, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`£${ppu}`, 475, y + 30);
+
+      ctx.fillStyle = e.pps >= ppsTgt ? pal.green : pal.amber;
+      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(e.pps.toFixed(1), 550, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.wtdRen || 0}`, 620, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.deals}/${pDeals}`, 685, y + 30);
+
+      ctx.fillStyle = pal.green;
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.appts}/${pAppts}`, 780, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.enq}/${pEnq}`, 875, y + 30);
+
+      ctx.fillStyle = pal.green;
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${e.prod}/${pProd}`, 970, y + 30);
+
+      ctx.fillStyle = plgPct >= 100 ? pal.green : pal.text;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${plgPct}%`, 1055, y + 30);
+    });
+  } else {
+    // Detailed Exec Cards matching main Cards layout + dark/light theme
+    execs.forEach((e, idx) => {
+      const y = curY + idx * itemH;
+      const cars = state.shareMode === 'month' ? (e.mtdCars || 0) + (e.bimCars || 0) : (e.wkCars || 0) * mult;
+      const tgt = state.shareMode === 'month' ? (Number(e.planCars) || 12) : (Number(e.pledgeDeals) || e.wkTgt || 3) * mult;
+      const pot = state.shareMode === 'month' ? (e.mtdPot || 0) + (e.bimPot || 0) : (e.wkPot || 0) * mult;
+      const ppu = Math.round(pot / Math.max(1, cars));
+      const pEnq = (Number(e.pledgeEnq) || 12) * mult;
+      const pAppts = (Number(e.pledgeAppts) || 6) * mult;
+      const pDeals = (Number(e.pledgeDeals) || 3) * mult;
+      const pProd = (Number(e.pledgeProd) || 6) * mult;
+      const shortPrefix = state.shareMode === 'week' ? 'WK' : state.shareMode === 'month' ? 'MTD' : '90D';
+      const nextExec = execs[idx - 1];
+      const secondExec = execs[1];
+      const callout = idx === 0 && secondExec
+        ? `👑 Leading ${secondExec.name.split(' ')[0]} by ${Math.max(0, cars - ((state.shareMode === 'month' ? (secondExec.mtdCars || 0) + (secondExec.bimCars || 0) : (secondExec.wkCars || 0) * mult)))} car • £${Math.abs(pot - ((state.shareMode === 'month' ? (secondExec.mtdPot || 0) + (secondExec.bimPot || 0) : (secondExec.wkPot || 0) * mult)))} pot`
+        : nextExec
+          ? `🎯 Chasing ${nextExec.name.split(' ')[0]}: £${Math.abs(((state.shareMode === 'month' ? (nextExec.mtdPot || 0) + (nextExec.bimPot || 0) : (nextExec.wkPot || 0) * mult)) - pot)} pot diff`
+          : `🎯 Pledge Hit: ${e.pledgeHit || 100}%`;
+
+      let cardBg = pal.cardBg;
+      let borderCol = pal.border;
+      let badgeBg = '#334155';
+      if (idx === 0) { cardBg = pal.row1; borderCol = '#eab308'; badgeBg = '#d97706'; }
+      else if (idx === 1) { cardBg = pal.row2; borderCol = '#94a3b8'; badgeBg = '#64748b'; }
+      else if (idx === 2) { cardBg = pal.row3; borderCol = '#fb923c'; badgeBg = '#ea580c'; }
+      else if (idx === execs.length - 1) { cardBg = pal.rowLast; borderCol = pal.red; badgeBg = '#dc2626'; }
+
+      drawRoundRect(ctx, 20, y, width - 40, itemH - 12, 18);
+      ctx.fillStyle = cardBg;
+      ctx.fill();
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      drawRoundRect(ctx, 34, y + 14, 34, 24, 7);
+      ctx.fillStyle = badgeBg;
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`#${idx + 1}`, 42, y + 30);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '900 17px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(e.name, 78, y + 31);
+
+      let pillX = 34;
+      const pillY = y + 44;
+      if (e.pps >= 2.0) {
+        drawRoundRect(ctx, pillX, pillY, 82, 20, 999);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
+        ctx.fill();
+        ctx.fillStyle = pal.amber;
+        ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText('★ 2.0+ PPS', pillX + 10, pillY + 13);
+        pillX += 90;
+      }
+      if (ppu >= ppuTgt) {
+        drawRoundRect(ctx, pillX, pillY, 84, 20, 999);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+        ctx.fill();
+        ctx.fillStyle = pal.green;
+        ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText(`£${ppuTgt}+ Club`, pillX + 10, pillY + 13);
+      }
+
+      const potY = y + 72;
+      drawRoundRect(ctx, 34, potY, width - 68, 38, 10);
+      ctx.fillStyle = pal.subBg;
+      ctx.fill();
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`${shortPrefix} F&I PROFIT`, 46, potY + 23);
+
+      ctx.fillStyle = pal.green;
+      ctx.font = '900 19px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`£${pot.toLocaleString()}`, 225, potY + 25);
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`Pledge ${tgt} cars`, width - 130, potY + 23);
+
+      const kpiW = (width - 68 - 16) / 3;
+      const kpiY = potY + 46;
+      drawRoundRect(ctx, 34, kpiY, width - 68, 62, 12);
+      ctx.fillStyle = pal.subBg;
+      ctx.fill();
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const kpis = [
+        { lbl: `${shortPrefix} CARS`, val: `${cars}`, sub: `Pledge ${tgt}`, c: cars >= tgt ? pal.green : pal.amber },
+        { lbl: 'F&I PPU', val: `£${ppu}`, sub: `Fin ${e.finPct}%`, c: ppu >= ppuTgt ? pal.green : pal.amber },
+        { lbl: `PPS (TGT ${ppsTgt.toFixed(1)})`, val: e.pps.toFixed(1), sub: e.pps >= ppsTgt ? 'On Target' : 'Amber Watch', c: e.pps >= ppsTgt ? pal.green : pal.amber }
+      ];
+      kpis.forEach((k, ki) => {
+        const kx = 34 + ki * (kpiW + 8);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '800 9px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText(k.lbl, kx + 14, kpiY + 17);
+        ctx.fillStyle = k.c;
+        ctx.font = '900 19px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText(k.val, kx + 14, kpiY + 38);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '700 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText(k.sub, kx + 14, kpiY + 53);
+      });
+
+      const actW = (width - 68 - 18) / 4;
+      const actY = kpiY + 70;
+      const acts = [
+        { lbl: 'ENQ', val: `${e.enq}/${pEnq}`, c: e.enq >= pEnq ? pal.green : pal.amber },
+        { lbl: 'APPTS', val: `${e.appts}/${pAppts}`, c: e.appts >= pAppts ? pal.green : pal.amber },
+        { lbl: 'DEALS', val: `${e.deals}/${pDeals}`, c: e.deals >= pDeals ? pal.green : pal.amber },
+        { lbl: 'PROD', val: `${e.prod}/${pProd}`, c: e.prod >= pProd ? pal.green : pal.amber }
+      ];
+      acts.forEach((a, ai) => {
+        const ax = 34 + ai * (actW + 6);
+        drawRoundRect(ctx, ax, actY, actW, 38, 10);
+        ctx.fillStyle = pal.subBg;
+        ctx.fill();
+        ctx.strokeStyle = a.c;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.fillStyle = pal.muted;
+        ctx.font = '800 8px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText(a.lbl, ax + 10, actY + 13);
+        ctx.fillStyle = a.c;
+        ctx.font = '900 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.fillText(a.val, ax + 10, actY + 29);
+      });
+
+      const footY = actY + 46;
+      ctx.fillStyle = pal.muted;
+      ctx.font = '700 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(`Plan: ${e.planCars || 12} Cars • £${(e.planPot || 7200).toLocaleString()}`, 34, footY + 6);
+      ctx.fillText(`MTD: ${e.mtdCars || 0} Cars • £${(e.mtdPot || 0).toLocaleString()}`, width - 190, footY + 6);
+
+      drawRoundRect(ctx, 34, footY + 13, width - 68, 24, 8);
+      ctx.fillStyle = pal.subBg;
+      ctx.fill();
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.fillText(callout, 44, footY + 29);
+    });
+  }
 
   return canvas;
 }
@@ -2216,7 +2561,7 @@ function canvasToPngBlob(canvas) {
 
 async function shareWhatsAppImageOnly() {
   const filename = getReportFilename();
-  const canvas = buildReportCanvas();
+  const canvas = await buildReportCanvas();
   const blob = await canvasToPngBlob(canvas);
   if (!blob) {
     showToast('Could not generate PNG');
@@ -2237,7 +2582,6 @@ async function shareWhatsAppImageOnly() {
     }
   }
 
-  // Fallback for browsers that do not support sharing PNG files directly: download PNG and open WhatsApp
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -2251,7 +2595,7 @@ async function shareWhatsAppImageOnly() {
 }
 
 async function copyReportImage() {
-  const canvas = buildReportCanvas();
+  const canvas = await buildReportCanvas();
   const blob = await canvasToPngBlob(canvas);
   if (blob && navigator.clipboard && window.ClipboardItem) {
     try {
@@ -2265,7 +2609,7 @@ async function copyReportImage() {
 
 async function downloadReportImage() {
   const filename = getReportFilename();
-  const canvas = buildReportCanvas();
+  const canvas = await buildReportCanvas();
   const blob = await canvasToPngBlob(canvas);
   if (!blob) {
     showToast('Could not generate PNG');
