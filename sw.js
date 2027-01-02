@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waylands-sales-pledge-v31';
+const CACHE_NAME = 'waylands-sales-pledge-v36';
 const ASSETS = [
   './',
   './index.html',
