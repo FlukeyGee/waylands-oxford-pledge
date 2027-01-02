@@ -1062,6 +1062,222 @@
     line-height: 1.3;
   }
 
+
+  /* Desktop / PC single-line rows for Pledges & Daily Entry + 3-4-1 Cards layout */
+  @media (min-width: 768px) {
+    html:not([data-view-mode="mobile"]) .sheet {
+      max-width: 1180px;
+    }
+    html:not([data-view-mode="mobile"]) .exec-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    html:not([data-view-mode="mobile"]) .exec-cards-grid > .exec-card,
+    html:not([data-view-mode="mobile"]) .exec-cards-grid > .coach-back {
+      grid-column: span 3;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    html:not([data-view-mode="mobile"]) .exec-cards-grid > :nth-child(-n+3) {
+      grid-column: span 4;
+    }
+    html:not([data-view-mode="mobile"]) .exec-cards-grid > :nth-child(n+8) {
+      grid-column: span 12;
+    }
+
+    html:not([data-view-mode="mobile"]) #pledgesTabContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html:not([data-view-mode="mobile"]) #pledgesTabContainer .stepper-card {
+      display: grid;
+      grid-template-columns: 185px repeat(4, minmax(0, 1fr));
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 0;
+    }
+    html:not([data-view-mode="mobile"]) #pledgesTabContainer .entry-exec-name {
+      margin-bottom: 0 !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html:not([data-view-mode="mobile"]) #pledgesTabContainer .field-grid {
+      display: contents;
+    }
+    html:not([data-view-mode="mobile"]) #pledgesTabContainer .field-box {
+      padding: 6px 8px;
+      margin-bottom: 0;
+    }
+
+    html:not([data-view-mode="mobile"]) #entryFormContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .stepper-card {
+      padding: 9px 12px;
+      margin-bottom: 0;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .stepper-card > div[style*="display:block"] {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .step-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 0;
+      flex: 1 1 auto;
+      overflow-x: auto;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .step-box {
+      min-width: 94px;
+      padding: 5px 6px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .step-box-lbl {
+      font-size: 8.5px;
+      margin-bottom: 3px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .step-btn {
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+      border-radius: 7px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .step-val {
+      font-size: 13px;
+      min-width: 16px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .step-appts-input {
+      padding: 3px 4px;
+      font-size: 13px;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .pot-step-box {
+      padding: 5px 8px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    html:not([data-view-mode="mobile"]) #entryFormContainer .pot-step-box input {
+      width: 84px;
+      padding: 4px 6px;
+      font-size: 13px;
+    }
+  }
+
+  html[data-view-mode="desktop"] .sheet {
+    max-width: 1180px;
+  }
+  html[data-view-mode="desktop"] .exec-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+  html[data-view-mode="desktop"] .exec-cards-grid > .exec-card,
+  html[data-view-mode="desktop"] .exec-cards-grid > .coach-back {
+    grid-column: span 3;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  html[data-view-mode="desktop"] .exec-cards-grid > :nth-child(-n+3) {
+    grid-column: span 4;
+  }
+  html[data-view-mode="desktop"] .exec-cards-grid > :nth-child(n+8) {
+    grid-column: span 12;
+  }
+  html[data-view-mode="desktop"] #pledgesTabContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  html[data-view-mode="desktop"] #pledgesTabContainer .stepper-card {
+    display: grid;
+    grid-template-columns: 185px repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    margin-bottom: 0;
+  }
+  html[data-view-mode="desktop"] #pledgesTabContainer .entry-exec-name {
+    margin-bottom: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-view-mode="desktop"] #pledgesTabContainer .field-grid {
+    display: contents;
+  }
+  html[data-view-mode="desktop"] #pledgesTabContainer .field-box {
+    padding: 6px 8px;
+    margin-bottom: 0;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .stepper-card {
+    padding: 9px 12px;
+    margin-bottom: 0;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .stepper-card > div[style*="display:block"] {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .step-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-bottom: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .step-box {
+    min-width: 94px;
+    padding: 5px 6px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .step-box-lbl {
+    font-size: 8.5px;
+    margin-bottom: 3px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .step-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .step-val {
+    font-size: 13px;
+    min-width: 16px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .step-appts-input {
+    padding: 3px 4px;
+    font-size: 13px;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .pot-step-box {
+    padding: 5px 8px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  html[data-view-mode="desktop"] #entryFormContainer .pot-step-box input {
+    width: 84px;
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+
 </style>
 </head>
 <body>
@@ -1275,7 +1491,10 @@
     <div id="panelPledges" style="display:none;">
       <div class="section-lbl" style="margin-top:4px;">Individual Weekly Pledges (A–Z)</div>
       <div id="pledgesTabContainer"></div>
-      <button type="button" class="btn-solid green" style="width:100%;margin-top:6px;" onclick="savePledgesTab()">Save Pledges</button>
+            <div class="btn-row-2" style="margin-top:8px;">
+        <button type="button" class="btn-solid" onclick="clearPledgesTab()">Clear Pledges</button>
+        <button type="button" class="btn-solid green" onclick="savePledgesTab()">Save Pledges</button>
+      </div>
     </div>
 
     <!-- TAB 4: STAFF (Per-Month Add / Delete) -->
@@ -2089,6 +2308,11 @@ function renderPledgesTab() {
       </div>
     </div>
   `).join('');
+}
+
+function clearPledgesTab() {
+  document.querySelectorAll('#pledgesTabContainer input').forEach(inp => { inp.value = 0; });
+  showToast('Pledge inputs cleared (tap Save Pledges to apply)');
 }
 
 function savePledgesTab() {
