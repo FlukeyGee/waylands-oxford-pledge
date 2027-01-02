@@ -831,7 +831,7 @@
   }
   .flip-face.back {
     margin-bottom: 0;
-    min-height: 220px;
+    min-height: 450px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1624,6 +1624,12 @@ function render() {
     });
   }
   document.getElementById('appContent').innerHTML = html;
+  const fronts = document.querySelectorAll('.exec-card');
+  const backs = document.querySelectorAll('.coach-back');
+  if (fronts.length > 0 && backs.length > 0) {
+    const avgH = Math.round(Array.from(fronts).reduce((s, el) => s + el.offsetHeight, 0) / fronts.length);
+    backs.forEach(b => { b.style.minHeight = Math.max(450, avgH) + 'px'; });
+  }
 }
 
 /* Daily Showroom Entry (Fixed Showroom Order) */
