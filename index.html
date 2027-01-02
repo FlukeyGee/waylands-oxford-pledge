@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b1526" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -74,11 +74,42 @@
 
   body {
     margin: 0 auto;
+    width: 100%;
+    max-width: 680px;
+    min-height: 100dvh;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     background: var(--bg);
     color: var(--text);
     padding: 12px 12px 84px;
-    max-width: 520px;
+  }
+  @media (max-width: 540px) {
+    body {
+      max-width: 100%;
+      padding: 10px 10px 84px;
+    }
+    .sheet {
+      max-width: 100%;
+      border-radius: 20px;
+    }
+  }
+  @media (min-width: 768px) {
+    body {
+      max-width: 1120px;
+      padding: 16px 20px 84px;
+    }
+    .exec-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .exec-cards-grid .exec-card,
+    .exec-cards-grid .coach-back {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
   }
 
   /* Header Card */
@@ -1577,6 +1608,7 @@ function render() {
     html += `</tbody></table></div>`;
   } else {
     const lowestId = sorted.length > 0 ? sorted[sorted.length - 1].id : null;
+    html += `<div class="exec-cards-grid">`;
     sorted.forEach((e, i) => {
       const rank = i + 1;
       const isLowest = e.id === lowestId && rank > 3;
@@ -1702,6 +1734,7 @@ function render() {
         </div>`;
       }
     });
+    html += `</div>`;
   }
   document.getElementById('appContent').innerHTML = html;
   const fronts = document.querySelectorAll('.exec-card');
